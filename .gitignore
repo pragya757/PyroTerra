@@ -1,0 +1,83 @@
+# --- Environments & Caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- OS / Editor Files ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# --- Secrets, Credentials & Private Config ---
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*
+*token*
+
+# --- Model Checkpoints & Large Binaries ---
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# --- Geospatial Rasters, Archives & Bulk Arrays ---
+*.tif
+*.tiff
+*.vrt
+*.img
+*.jp2
+*.nc
+*.zarr
+*.npz
+*.npy
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.bz2
+*.7z
+*.part
+*.geojson
+*.shp
+*.dbf
+*.shx
+*.prj
+*.gpkg
+
+# --- Extracted V2 Data Directories (keep code/configs/manifests, NOT bulk data) ---
+wildfire_v2/data/
+
+# --- Legacy Raw Datasets (allowlist tiny provenance metadata only) ---
+/datasets/*
+!/datasets/phase5_patches/
+/datasets/phase5_patches/*
+!/datasets/phase5_patches/norm_stats.json
+!/datasets/burn2scar/
+/datasets/burn2scar/*
+!/datasets/burn2scar/phase1_selected_tiles.csv
+!/datasets/burn2scar/subset_manifest.json
+!/datasets/floga/
+/datasets/floga/*
+!/datasets/floga/FLOGA_github_README.md
+
+# --- Logs ---
+*.log

@@ -1,0 +1,3755 @@
+{
+  "total_items": 49,
+  "items_ok": 49,
+  "items_failed": [],
+  "total_size_bytes": 2282826433,
+  "total_size_gb": 2.2828,
+  "expected_crs": "EPSG:32645",
+  "expected_extent_m": [
+    390000.0,
+    2371500.0,
+    475500.0,
+    2461500.0
+  ],
+  "items": [
+    {
+      "item_id": "DEM_2024",
+      "event": "static_terrain",
+      "sensor": "Copernicus DEM GLO-30 2024",
+      "role": "elevation_slope_aspect",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/ancillary/copernicus_dem_glo30_2024_similipal_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 113692056,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        4,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "slope_crs": "EPSG:32645",
+        "source_dataset": "COPERNICUS/DEM/GLO30_2024_1",
+        "vertical_datum": "EGM2008",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "elevation",
+          "valid_px": 8550000,
+          "min": 13.5,
+          "max": 1186.32104,
+          "mean": 362.19299
+        },
+        {
+          "band": "slope",
+          "valid_px": 8550000,
+          "min": 0.0,
+          "max": 67.02689,
+          "mean": 7.0216
+        },
+        {
+          "band": "aspect_sin",
+          "valid_px": 8550000,
+          "min": -1.0,
+          "max": 1.0,
+          "mean": 0.02279
+        },
+        {
+          "band": "aspect_cos",
+          "valid_px": 8550000,
+          "min": -1.0,
+          "max": 1.0,
+          "mean": -0.00234
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "HYDRO_L12",
+      "event": "static_hydro",
+      "sensor": "HydroBASINS Level 12",
+      "role": "watershed_polygons",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/ancillary/hydrobasins_l12_similipal.geojson",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 243799,
+      "feature_count": 76,
+      "property_keys": [
+        "HYBAS_ID",
+        "MAIN_BAS",
+        "NEXT_DOWN",
+        "ORDER",
+        "SUB_AREA",
+        "UP_AREA"
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2021_PRE_SR",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "pre_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_pre_sr_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 263019310,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        10,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-02-06",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.55,
+      "valid_any_band_pct": 95.55,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "B2",
+          "valid_px": 18381817,
+          "min": 0.0,
+          "max": 6331.0,
+          "mean": 548.97522
+        },
+        {
+          "band": "B3",
+          "valid_px": 18381817,
+          "min": 0.0,
+          "max": 5669.0,
+          "mean": 750.26128
+        },
+        {
+          "band": "B4",
+          "valid_px": 18381817,
+          "min": 83.0,
+          "max": 5352.0,
+          "mean": 854.4586
+        },
+        {
+          "band": "B5",
+          "valid_px": 18381817,
+          "min": 168.0,
+          "max": 5707.0,
+          "mean": 1218.30574
+        },
+        {
+          "band": "B6",
+          "valid_px": 18381817,
+          "min": 97.0,
+          "max": 6238.0,
+          "mean": 1767.68719
+        },
+        {
+          "band": "B7",
+          "valid_px": 18381817,
+          "min": 110.0,
+          "max": 7420.0,
+          "mean": 1991.4152
+        },
+        {
+          "band": "B8",
+          "valid_px": 18381817,
+          "min": 0.0,
+          "max": 8598.0,
+          "mean": 2139.82315
+        },
+        {
+          "band": "B8A",
+          "valid_px": 18381817,
+          "min": 0.0,
+          "max": 8155.0,
+          "mean": 2243.42733
+        },
+        {
+          "band": "B11",
+          "valid_px": 18381817,
+          "min": 55.0,
+          "max": 14206.0,
+          "mean": 2232.98801
+        },
+        {
+          "band": "B12",
+          "valid_px": 18381817,
+          "min": 85.0,
+          "max": 15461.0,
+          "mean": 1468.87998
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2021_PRE_SCL",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "pre_scl",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_pre_scl_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 961914,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint8"
+      ],
+      "descriptions": [
+        "SCL"
+      ],
+      "nodata": 0.0,
+      "tags": {
+        "dates": "2021-02-06",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.55,
+      "valid_any_band_pct": 95.55,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SCL",
+          "valid_px": 18381817,
+          "min": 2.0,
+          "max": 10.0,
+          "mean": 4.61852
+        }
+      ],
+      "extra": {
+        "scl_counts": {
+          "0": 855683,
+          "2": 171962,
+          "3": 284,
+          "4": 6654221,
+          "5": 11443246,
+          "6": 66511,
+          "7": 45103,
+          "8": 383,
+          "9": 101,
+          "10": 6
+        }
+      }
+    },
+    {
+      "item_id": "S2_2021_PRE_IDX",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "pre_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_pre_indices_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 118143532,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-02-06",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.55,
+      "valid_any_band_pct": 95.55,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 18381043,
+          "min": -1.0,
+          "max": 0.8975,
+          "mean": 0.47047
+        },
+        {
+          "band": "NBR",
+          "valid_px": 18381043,
+          "min": -1.0,
+          "max": 0.80017,
+          "mean": 0.2513
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2021_POST_SR",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "post_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_post_sr_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 271485444,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        10,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 96.53,
+      "valid_any_band_pct": 96.53,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "B2",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 24208.0,
+          "mean": 513.35068
+        },
+        {
+          "band": "B3",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 21544.0,
+          "mean": 850.05906
+        },
+        {
+          "band": "B4",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 19668.0,
+          "mean": 1063.87296
+        },
+        {
+          "band": "B5",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 19485.0,
+          "mean": 1500.36578
+        },
+        {
+          "band": "B6",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 18847.0,
+          "mean": 2000.90309
+        },
+        {
+          "band": "B7",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 18147.0,
+          "mean": 2230.61267
+        },
+        {
+          "band": "B8",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 18088.0,
+          "mean": 2361.17666
+        },
+        {
+          "band": "B8A",
+          "valid_px": 18569294,
+          "min": 0.0,
+          "max": 17700.0,
+          "mean": 2508.41126
+        },
+        {
+          "band": "B11",
+          "valid_px": 18569294,
+          "min": 135.0,
+          "max": 16579.0,
+          "mean": 2719.96924
+        },
+        {
+          "band": "B12",
+          "valid_px": 18569294,
+          "min": 65.0,
+          "max": 16097.0,
+          "mean": 1912.03254
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2021_POST_SCL",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "post_scl",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_post_scl_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 798091,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint8"
+      ],
+      "descriptions": [
+        "SCL"
+      ],
+      "nodata": 0.0,
+      "tags": {
+        "dates": "2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 96.53,
+      "valid_any_band_pct": 96.53,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SCL",
+          "valid_px": 18569294,
+          "min": 2.0,
+          "max": 10.0,
+          "mean": 4.87987
+        }
+      ],
+      "extra": {
+        "scl_counts": {
+          "0": 668206,
+          "2": 41090,
+          "3": 36902,
+          "4": 2376152,
+          "5": 15952158,
+          "6": 62035,
+          "7": 47743,
+          "8": 29524,
+          "9": 22115,
+          "10": 1575
+        }
+      }
+    },
+    {
+      "item_id": "S2_2021_POST_IDX",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "post_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_post_indices_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 121489489,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 96.06,
+      "valid_any_band_pct": 96.06,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 18479178,
+          "min": -1.0,
+          "max": 1.0,
+          "mean": 0.41707
+        },
+        {
+          "band": "NBR",
+          "valid_px": 18479178,
+          "min": -1.0,
+          "max": 0.93324,
+          "mean": 0.15357
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2021_DNBR",
+      "event": "similipal_2021",
+      "sensor": "Sentinel-2 L2A",
+      "role": "dnbr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/sentinel2/s2_dnbr_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 63313486,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32"
+      ],
+      "descriptions": [
+        "dNBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-02-06_to_2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.08,
+      "valid_any_band_pct": 95.08,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "dNBR",
+          "valid_px": 18290934,
+          "min": -0.95178,
+          "max": 1.34895,
+          "mean": 0.0954
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L8_2021_PRE_SR",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "pre_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_pre_sr_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 40115225,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        6,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "SR_B2",
+        "SR_B3",
+        "SR_B4",
+        "SR_B5",
+        "SR_B6",
+        "SR_B7"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-02-02",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "0.0001",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 54.81,
+      "valid_any_band_pct": 54.81,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SR_B2",
+          "valid_px": 4685878,
+          "min": 0.0,
+          "max": 1848.0,
+          "mean": 365.64913
+        },
+        {
+          "band": "SR_B3",
+          "valid_px": 4685878,
+          "min": 77.0,
+          "max": 2734.0,
+          "mean": 603.99654
+        },
+        {
+          "band": "SR_B4",
+          "valid_px": 4685878,
+          "min": 46.0,
+          "max": 3421.0,
+          "mean": 685.36572
+        },
+        {
+          "band": "SR_B5",
+          "valid_px": 4685878,
+          "min": 114.0,
+          "max": 4426.0,
+          "mean": 2093.41305
+        },
+        {
+          "band": "SR_B6",
+          "valid_px": 4685878,
+          "min": 11.0,
+          "max": 5112.0,
+          "mean": 1988.63004
+        },
+        {
+          "band": "SR_B7",
+          "valid_px": 4685878,
+          "min": 43.0,
+          "max": 6234.0,
+          "mean": 1281.17581
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L8_2021_PRE_QA",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "pre_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_pre_qa_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 103526,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "QA_PIXEL"
+      ],
+      "nodata": 1.0,
+      "tags": {
+        "dates": "2021-02-02",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 54.81,
+      "valid_any_band_pct": 54.81,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "QA_PIXEL",
+          "valid_px": 4685878,
+          "min": 21824.0,
+          "max": 22280.0,
+          "mean": 21824.53613
+        }
+      ],
+      "extra": {
+        "fill_px": 3864122,
+        "cloud_px": 103,
+        "shadow_px": 0
+      }
+    },
+    {
+      "item_id": "L8_2021_PRE_IDX",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "pre_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_pre_indices_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 30276527,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-02-02",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 54.8,
+      "valid_any_band_pct": 54.8,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 4685775,
+          "min": -0.60279,
+          "max": 0.8737,
+          "mean": 0.53313
+        },
+        {
+          "band": "NBR",
+          "valid_px": 4685775,
+          "min": -0.55997,
+          "max": 0.88856,
+          "mean": 0.29166
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L8_2021_POST_SR",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "post_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_post_sr_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 73362582,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        6,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "SR_B2",
+        "SR_B3",
+        "SR_B4",
+        "SR_B5",
+        "SR_B6",
+        "SR_B7"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-03-22;2021-03-15",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "0.0001",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SR_B2",
+          "valid_px": 8549997,
+          "min": 0.0,
+          "max": 8110.0,
+          "mean": 511.25323
+        },
+        {
+          "band": "SR_B3",
+          "valid_px": 8550000,
+          "min": 0.0,
+          "max": 7959.0,
+          "mean": 822.62679
+        },
+        {
+          "band": "SR_B4",
+          "valid_px": 8550000,
+          "min": 0.0,
+          "max": 8103.0,
+          "mean": 970.96469
+        },
+        {
+          "band": "SR_B5",
+          "valid_px": 8550000,
+          "min": 44.0,
+          "max": 8620.0,
+          "mean": 2323.72148
+        },
+        {
+          "band": "SR_B6",
+          "valid_px": 8550000,
+          "min": 33.0,
+          "max": 8481.0,
+          "mean": 2565.34056
+        },
+        {
+          "band": "SR_B7",
+          "valid_px": 8550000,
+          "min": 18.0,
+          "max": 16000.0,
+          "mean": 1788.15702
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L8_2021_POST_QA",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "post_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_post_qa_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 127655,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "QA_PIXEL"
+      ],
+      "nodata": 1.0,
+      "tags": {
+        "dates": "2021-03-22;2021-03-15",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "QA_PIXEL",
+          "valid_px": 8550000,
+          "min": 21762.0,
+          "max": 55052.0,
+          "mean": 21834.65716
+        }
+      ],
+      "extra": {
+        "fill_px": 0,
+        "cloud_px": 12145,
+        "shadow_px": 24778
+      }
+    },
+    {
+      "item_id": "L8_2021_POST_IDX",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "post_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_post_indices_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 55677581,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-03-22;2021-03-15",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 99.44,
+      "valid_any_band_pct": 99.44,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 8501969,
+          "min": -0.56773,
+          "max": 0.90943,
+          "mean": 0.42118
+        },
+        {
+          "band": "NBR",
+          "valid_px": 8501969,
+          "min": -0.79416,
+          "max": 0.93576,
+          "mean": 0.15173
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L8_2021_DNBR",
+      "event": "similipal_2021",
+      "sensor": "Landsat 8 C2 L2",
+      "role": "dnbr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/landsat8/l8_dnbr_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 15919490,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32"
+      ],
+      "descriptions": [
+        "dNBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-02-02_to_2021-03-22;2021-03-15",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 54.55,
+      "valid_any_band_pct": 54.55,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "dNBR",
+          "valid_px": 4663733,
+          "min": -0.78278,
+          "max": 1.34096,
+          "mean": 0.13784
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_PRE_SR",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "pre_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_pre_sr_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 304829,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        7,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "sur_refl_b01",
+        "sur_refl_b02",
+        "sur_refl_b03",
+        "sur_refl_b04",
+        "sur_refl_b05",
+        "sur_refl_b06",
+        "sur_refl_b07"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-01-28_to_2021-02-08",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "sur_refl_b01",
+          "valid_px": 30780,
+          "min": 160.0,
+          "max": 2024.0,
+          "mean": 776.92476
+        },
+        {
+          "band": "sur_refl_b02",
+          "valid_px": 30780,
+          "min": 340.0,
+          "max": 2781.0,
+          "mean": 2101.36891
+        },
+        {
+          "band": "sur_refl_b03",
+          "valid_px": 30780,
+          "min": 2.0,
+          "max": 878.0,
+          "mean": 384.13356
+        },
+        {
+          "band": "sur_refl_b04",
+          "valid_px": 30780,
+          "min": 154.0,
+          "max": 1496.0,
+          "mean": 659.80906
+        },
+        {
+          "band": "sur_refl_b05",
+          "valid_px": 30780,
+          "min": 397.0,
+          "max": 3628.0,
+          "mean": 2527.13535
+        },
+        {
+          "band": "sur_refl_b06",
+          "valid_px": 30780,
+          "min": 278.0,
+          "max": 3960.0,
+          "mean": 2100.16914
+        },
+        {
+          "band": "sur_refl_b07",
+          "valid_px": 30780,
+          "min": 114.0,
+          "max": 3665.0,
+          "mean": 1236.39847
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_PRE_QA",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "pre_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_pre_qa_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 7750,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "state_1km"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-01-28_to_2021-02-08",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "state_1km",
+          "valid_px": 30780,
+          "min": 72.0,
+          "max": 8394.0,
+          "mean": 173.8397
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_PRE_IDX",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "pre_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_pre_indices_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 198545,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-01-28_to_2021-02-08",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 30780,
+          "min": 0.03913,
+          "max": 0.83329,
+          "mean": 0.47774
+        },
+        {
+          "band": "NBR",
+          "valid_px": 30780,
+          "min": -0.14657,
+          "max": 0.71288,
+          "mean": 0.29796
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_POST_SR",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "post_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_post_sr_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 307266,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        7,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "sur_refl_b01",
+        "sur_refl_b02",
+        "sur_refl_b03",
+        "sur_refl_b04",
+        "sur_refl_b05",
+        "sur_refl_b06",
+        "sur_refl_b07"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-03-14_to_2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "sur_refl_b01",
+          "valid_px": 30780,
+          "min": 331.0,
+          "max": 1870.0,
+          "mean": 1020.96904
+        },
+        {
+          "band": "sur_refl_b02",
+          "valid_px": 30780,
+          "min": 897.0,
+          "max": 3845.0,
+          "mean": 2412.91855
+        },
+        {
+          "band": "sur_refl_b03",
+          "valid_px": 30780,
+          "min": 152.0,
+          "max": 1060.0,
+          "mean": 480.01566
+        },
+        {
+          "band": "sur_refl_b04",
+          "valid_px": 30780,
+          "min": 404.0,
+          "max": 1581.0,
+          "mean": 844.70984
+        },
+        {
+          "band": "sur_refl_b05",
+          "valid_px": 30780,
+          "min": 945.0,
+          "max": 3714.0,
+          "mean": 2993.39305
+        },
+        {
+          "band": "sur_refl_b06",
+          "valid_px": 30780,
+          "min": 728.0,
+          "max": 3904.0,
+          "mean": 2730.98145
+        },
+        {
+          "band": "sur_refl_b07",
+          "valid_px": 30780,
+          "min": 373.0,
+          "max": 3272.0,
+          "mean": 1781.91693
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_POST_QA",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "post_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_post_qa_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 4277,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "state_1km"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2021-03-14_to_2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "state_1km",
+          "valid_px": 30780,
+          "min": 72.0,
+          "max": 8392.0,
+          "mean": 255.78411
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_POST_IDX",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "post_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_post_indices_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 202199,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-03-14_to_2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 30780,
+          "min": 0.07143,
+          "max": 0.82568,
+          "mean": 0.41129
+        },
+        {
+          "band": "NBR",
+          "valid_px": 30780,
+          "min": -0.10577,
+          "max": 0.67749,
+          "mean": 0.16486
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2021_DNBR",
+      "event": "similipal_2021",
+      "sensor": "MODIS MOD09GA",
+      "role": "dnbr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/modis/modis_dnbr_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 107202,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32"
+      ],
+      "descriptions": [
+        "dNBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2021-01-28_to_2021-03-28",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "dNBR",
+          "valid_px": 30780,
+          "min": -0.23215,
+          "max": 0.51885,
+          "mean": 0.1331
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MCD64_2021_02",
+      "event": "similipal_2021",
+      "sensor": "MODIS MCD64A1",
+      "role": "coarse_ref_ba_only",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/reference/mcd64a1_2021_02_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 3458,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        3,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "int16",
+        "int16",
+        "int16"
+      ],
+      "descriptions": [
+        "BurnDate",
+        "Uncertainty",
+        "QA"
+      ],
+      "nodata": -32768.0,
+      "tags": {
+        "month": "2021-02",
+        "source_dataset": "MODIS/061/MCD64A1",
+        "usage": "coarse_validation_only_NOT_10_30m_GT",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 0.82,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "BurnDate",
+          "valid_px": 253,
+          "min": 45.0,
+          "max": 59.0,
+          "mean": 55.68379
+        },
+        {
+          "band": "Uncertainty",
+          "valid_px": 253,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.18182
+        },
+        {
+          "band": "QA",
+          "valid_px": 30780,
+          "min": 0.0,
+          "max": 131.0,
+          "mean": 3.0207
+        }
+      ],
+      "extra": {
+        "burned_px_gt0": 253,
+        "burndate_doy_min": 45,
+        "burndate_doy_max": 59
+      }
+    },
+    {
+      "item_id": "MCD64_2021_03",
+      "event": "similipal_2021",
+      "sensor": "MODIS MCD64A1",
+      "role": "coarse_ref_ba_only",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/reference/mcd64a1_2021_03_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 5759,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        3,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "int16",
+        "int16",
+        "int16"
+      ],
+      "descriptions": [
+        "BurnDate",
+        "Uncertainty",
+        "QA"
+      ],
+      "nodata": -32768.0,
+      "tags": {
+        "month": "2021-03",
+        "source_dataset": "MODIS/061/MCD64A1",
+        "usage": "coarse_validation_only_NOT_10_30m_GT",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 4.17,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "BurnDate",
+          "valid_px": 1285,
+          "min": 60.0,
+          "max": 72.0,
+          "mean": 63.78288
+        },
+        {
+          "band": "Uncertainty",
+          "valid_px": 1285,
+          "min": 1.0,
+          "max": 4.0,
+          "mean": 1.17432
+        },
+        {
+          "band": "QA",
+          "valid_px": 30780,
+          "min": 0.0,
+          "max": 131.0,
+          "mean": 3.04357
+        }
+      ],
+      "extra": {
+        "burned_px_gt0": 1285,
+        "burndate_doy_min": 60,
+        "burndate_doy_max": 72
+      }
+    },
+    {
+      "item_id": "GLOBFIRE_2021",
+      "event": "similipal_2021",
+      "sensor": "GlobFire v2",
+      "role": "coarse_ref_perimeter_only",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2021/reference/globfire_2021_valid.geojson",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 156246,
+      "feature_count": 137,
+      "property_keys": [
+        "FDate",
+        "IDate",
+        "Id",
+        "area_km2_utm45n"
+      ],
+      "extra": {
+        "total_area_km2": 553.82,
+        "max_event_area_km2": 168.72
+      }
+    },
+    {
+      "item_id": "S2_2023_PRE_SR",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "pre_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_pre_sr_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 263592576,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        10,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-01-27",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 96.47,
+      "valid_any_band_pct": 96.47,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "B2",
+          "valid_px": 18558690,
+          "min": 0.0,
+          "max": 2589.0,
+          "mean": 628.95831
+        },
+        {
+          "band": "B3",
+          "valid_px": 18558690,
+          "min": 8.0,
+          "max": 3417.0,
+          "mean": 841.93372
+        },
+        {
+          "band": "B4",
+          "valid_px": 18558690,
+          "min": 17.0,
+          "max": 4118.0,
+          "mean": 922.89418
+        },
+        {
+          "band": "B5",
+          "valid_px": 18558690,
+          "min": 139.0,
+          "max": 4639.0,
+          "mean": 1308.37416
+        },
+        {
+          "band": "B6",
+          "valid_px": 18558690,
+          "min": 163.0,
+          "max": 6273.0,
+          "mean": 1856.82078
+        },
+        {
+          "band": "B7",
+          "valid_px": 18558690,
+          "min": 160.0,
+          "max": 7380.0,
+          "mean": 2084.30534
+        },
+        {
+          "band": "B8",
+          "valid_px": 18558690,
+          "min": 0.0,
+          "max": 7104.0,
+          "mean": 2142.80825
+        },
+        {
+          "band": "B8A",
+          "valid_px": 18558690,
+          "min": 19.0,
+          "max": 8317.0,
+          "mean": 2324.2197
+        },
+        {
+          "band": "B11",
+          "valid_px": 18558690,
+          "min": 91.0,
+          "max": 12446.0,
+          "mean": 2192.13416
+        },
+        {
+          "band": "B12",
+          "valid_px": 18558690,
+          "min": 57.0,
+          "max": 15552.0,
+          "mean": 1405.47411
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2023_PRE_SCL",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "pre_scl",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_pre_scl_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 627772,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint8"
+      ],
+      "descriptions": [
+        "SCL"
+      ],
+      "nodata": 0.0,
+      "tags": {
+        "dates": "2023-01-27",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 96.47,
+      "valid_any_band_pct": 96.47,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SCL",
+          "valid_px": 18558690,
+          "min": 2.0,
+          "max": 8.0,
+          "mean": 4.72939
+        }
+      ],
+      "extra": {
+        "scl_counts": {
+          "0": 678810,
+          "2": 13689,
+          "4": 5092970,
+          "5": 13356689,
+          "6": 79488,
+          "7": 15189,
+          "8": 665
+        }
+      }
+    },
+    {
+      "item_id": "S2_2023_PRE_IDX",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "pre_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_pre_indices_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 118026281,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-01-27",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 96.47,
+      "valid_any_band_pct": 96.47,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 18558025,
+          "min": -0.94286,
+          "max": 0.98289,
+          "mean": 0.45668
+        },
+        {
+          "band": "NBR",
+          "valid_px": 18558025,
+          "min": -0.80612,
+          "max": 0.82149,
+          "mean": 0.29196
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2023_POST_SR",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "post_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_post_sr_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 265503169,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        10,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-03-13",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.46,
+      "valid_any_band_pct": 95.46,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "B2",
+          "valid_px": 18364106,
+          "min": 0.0,
+          "max": 18104.0,
+          "mean": 708.51346
+        },
+        {
+          "band": "B3",
+          "valid_px": 18364106,
+          "min": 0.0,
+          "max": 16284.0,
+          "mean": 879.81384
+        },
+        {
+          "band": "B4",
+          "valid_px": 18364106,
+          "min": 0.0,
+          "max": 15452.0,
+          "mean": 1046.03612
+        },
+        {
+          "band": "B5",
+          "valid_px": 18364106,
+          "min": 0.0,
+          "max": 16169.0,
+          "mean": 1423.52091
+        },
+        {
+          "band": "B6",
+          "valid_px": 18364106,
+          "min": 129.0,
+          "max": 14826.0,
+          "mean": 1858.14239
+        },
+        {
+          "band": "B7",
+          "valid_px": 18364106,
+          "min": 139.0,
+          "max": 14094.0,
+          "mean": 2100.02316
+        },
+        {
+          "band": "B8",
+          "valid_px": 18364106,
+          "min": 61.0,
+          "max": 14000.0,
+          "mean": 2218.50632
+        },
+        {
+          "band": "B8A",
+          "valid_px": 18364106,
+          "min": 15.0,
+          "max": 13392.0,
+          "mean": 2361.07309
+        },
+        {
+          "band": "B11",
+          "valid_px": 18364106,
+          "min": 33.0,
+          "max": 11609.0,
+          "mean": 2613.33171
+        },
+        {
+          "band": "B12",
+          "valid_px": 18364106,
+          "min": 13.0,
+          "max": 15833.0,
+          "mean": 1867.03623
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2023_POST_SCL",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "post_scl",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_post_scl_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 716787,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint8"
+      ],
+      "descriptions": [
+        "SCL"
+      ],
+      "nodata": 0.0,
+      "tags": {
+        "dates": "2023-03-13",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.46,
+      "valid_any_band_pct": 95.46,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SCL",
+          "valid_px": 18364106,
+          "min": 2.0,
+          "max": 10.0,
+          "mean": 4.85709
+        }
+      ],
+      "extra": {
+        "scl_counts": {
+          "0": 873394,
+          "2": 98902,
+          "3": 29381,
+          "4": 2493859,
+          "5": 15609820,
+          "6": 74325,
+          "7": 31627,
+          "8": 18016,
+          "9": 7620,
+          "10": 556
+        }
+      }
+    },
+    {
+      "item_id": "S2_2023_POST_IDX",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "post_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_post_indices_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 119550230,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-03-13",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.17,
+      "valid_any_band_pct": 95.17,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 18308533,
+          "min": -0.95025,
+          "max": 1.0,
+          "mean": 0.39836
+        },
+        {
+          "band": "NBR",
+          "valid_px": 18308533,
+          "min": -0.88417,
+          "max": 0.95779,
+          "mean": 0.14579
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "S2_2023_DNBR",
+      "event": "similipal_2023",
+      "sensor": "Sentinel-2 L2A",
+      "role": "dnbr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/sentinel2/s2_dnbr_20m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 60345541,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        4500,
+        4275
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32"
+      ],
+      "descriptions": [
+        "dNBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-01-27_to_2023-03-13",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "COPERNICUS/S2_SR_HARMONIZED",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 95.17,
+      "valid_any_band_pct": 95.17,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "dNBR",
+          "valid_px": 18308531,
+          "min": -0.87467,
+          "max": 1.41433,
+          "mean": 0.1466
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L89_2023_PRE_SR",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "pre_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_pre_sr_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 72647356,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        6,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "SR_B2",
+        "SR_B3",
+        "SR_B4",
+        "SR_B5",
+        "SR_B6",
+        "SR_B7"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-01-23;2023-01-24",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "0.0001",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SR_B2",
+          "valid_px": 8550000,
+          "min": 0.0,
+          "max": 1488.0,
+          "mean": 385.59671
+        },
+        {
+          "band": "SR_B3",
+          "valid_px": 8550000,
+          "min": 127.0,
+          "max": 2632.0,
+          "mean": 696.17496
+        },
+        {
+          "band": "SR_B4",
+          "valid_px": 8550000,
+          "min": 11.0,
+          "max": 2866.0,
+          "mean": 743.004
+        },
+        {
+          "band": "SR_B5",
+          "valid_px": 8550000,
+          "min": 96.0,
+          "max": 4278.0,
+          "mean": 2274.12426
+        },
+        {
+          "band": "SR_B6",
+          "valid_px": 8550000,
+          "min": 4.0,
+          "max": 5606.0,
+          "mean": 2074.5372
+        },
+        {
+          "band": "SR_B7",
+          "valid_px": 8550000,
+          "min": 26.0,
+          "max": 15160.0,
+          "mean": 1295.71426
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L89_2023_PRE_QA",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "pre_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_pre_qa_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 181793,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "QA_PIXEL"
+      ],
+      "nodata": 1.0,
+      "tags": {
+        "dates": "2023-01-23;2023-01-24",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "QA_PIXEL",
+          "valid_px": 8550000,
+          "min": 21762.0,
+          "max": 24144.0,
+          "mean": 21828.87991
+        }
+      ],
+      "extra": {
+        "fill_px": 0,
+        "cloud_px": 2440,
+        "shadow_px": 7865
+      }
+    },
+    {
+      "item_id": "L89_2023_PRE_IDX",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "pre_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_pre_indices_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 54105268,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-01-23;2023-01-24",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 99.82,
+      "valid_any_band_pct": 99.82,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 8534937,
+          "min": -0.45935,
+          "max": 0.97506,
+          "mean": 0.53024
+        },
+        {
+          "band": "NBR",
+          "valid_px": 8534937,
+          "min": -0.67116,
+          "max": 0.94927,
+          "mean": 0.31809
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L89_2023_POST_SR",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "post_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_post_sr_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 72373074,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        6,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "SR_B2",
+        "SR_B3",
+        "SR_B4",
+        "SR_B5",
+        "SR_B6",
+        "SR_B7"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-03-12;2023-03-13",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "0.0001",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "SR_B2",
+          "valid_px": 8550000,
+          "min": 0.0,
+          "max": 2987.0,
+          "mean": 501.99553
+        },
+        {
+          "band": "SR_B3",
+          "valid_px": 8550000,
+          "min": 305.0,
+          "max": 3193.0,
+          "mean": 841.87975
+        },
+        {
+          "band": "SR_B4",
+          "valid_px": 8550000,
+          "min": 79.0,
+          "max": 3099.0,
+          "mean": 934.92092
+        },
+        {
+          "band": "SR_B5",
+          "valid_px": 8550000,
+          "min": 191.0,
+          "max": 4309.0,
+          "mean": 2258.61429
+        },
+        {
+          "band": "SR_B6",
+          "valid_px": 8550000,
+          "min": 80.0,
+          "max": 13228.0,
+          "mean": 2462.7409
+        },
+        {
+          "band": "SR_B7",
+          "valid_px": 8550000,
+          "min": 51.0,
+          "max": 16000.0,
+          "mean": 1680.30464
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L89_2023_POST_QA",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "post_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_post_qa_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 136303,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "QA_PIXEL"
+      ],
+      "nodata": 1.0,
+      "tags": {
+        "dates": "2023-03-12;2023-03-13",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "QA_PIXEL",
+          "valid_px": 8550000,
+          "min": 21762.0,
+          "max": 24144.0,
+          "mean": 21825.68469
+        }
+      ],
+      "extra": {
+        "fill_px": 0,
+        "cloud_px": 711,
+        "shadow_px": 1689
+      }
+    },
+    {
+      "item_id": "L89_2023_POST_IDX",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "post_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_post_indices_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 55590224,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-03-12;2023-03-13",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 99.96,
+      "valid_any_band_pct": 99.96,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 8546404,
+          "min": -0.33487,
+          "max": 0.9126,
+          "mean": 0.42653
+        },
+        {
+          "band": "NBR",
+          "valid_px": 8546404,
+          "min": -0.80933,
+          "max": 0.81429,
+          "mean": 0.17362
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "L89_2023_DNBR",
+      "event": "similipal_2023",
+      "sensor": "Landsat 8/9 C2 L2",
+      "role": "dnbr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/landsat89/l89_dnbr_30m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 28270243,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        30.0,
+        30.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        3000,
+        2850
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32"
+      ],
+      "descriptions": [
+        "dNBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-01-23;2023-01-24_to_2023-03-12;2023-03-13",
+        "offset": "0.0",
+        "original_c2_formula": "0.0000275*DN-0.2",
+        "scale_factor": "1.0",
+        "source_dataset": "LANDSAT/LC08/C02/T1_L2;LANDSAT/LC09/C02/T1_L2",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 99.78,
+      "valid_any_band_pct": 99.78,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "dNBR",
+          "valid_px": 8531421,
+          "min": -0.81148,
+          "max": 1.39381,
+          "mean": 0.14462
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_PRE_SR",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "pre_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_pre_sr_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 317140,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        7,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "sur_refl_b01",
+        "sur_refl_b02",
+        "sur_refl_b03",
+        "sur_refl_b04",
+        "sur_refl_b05",
+        "sur_refl_b06",
+        "sur_refl_b07"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-01-20_to_2023-02-04",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "sur_refl_b01",
+          "valid_px": 30780,
+          "min": 177.0,
+          "max": 1912.0,
+          "mean": 783.32901
+        },
+        {
+          "band": "sur_refl_b02",
+          "valid_px": 30780,
+          "min": 487.0,
+          "max": 3313.0,
+          "mean": 2265.71254
+        },
+        {
+          "band": "sur_refl_b03",
+          "valid_px": 30780,
+          "min": 8.0,
+          "max": 960.0,
+          "mean": 396.31465
+        },
+        {
+          "band": "sur_refl_b04",
+          "valid_px": 30780,
+          "min": 235.0,
+          "max": 1462.0,
+          "mean": 686.37485
+        },
+        {
+          "band": "sur_refl_b05",
+          "valid_px": 30780,
+          "min": 442.0,
+          "max": 3960.0,
+          "mean": 2696.03389
+        },
+        {
+          "band": "sur_refl_b06",
+          "valid_px": 30780,
+          "min": 317.0,
+          "max": 4007.0,
+          "mean": 2195.63795
+        },
+        {
+          "band": "sur_refl_b07",
+          "valid_px": 30780,
+          "min": 126.0,
+          "max": 3296.0,
+          "mean": 1244.38148
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_PRE_QA",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "pre_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_pre_qa_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 5806,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "state_1km"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-01-20_to_2023-02-04",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "state_1km",
+          "valid_px": 30780,
+          "min": 72.0,
+          "max": 8394.0,
+          "mean": 300.2088
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_PRE_IDX",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "pre_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_pre_indices_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 199271,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-01-20_to_2023-02-04",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 30780,
+          "min": -0.03128,
+          "max": 0.84661,
+          "mean": 0.50067
+        },
+        {
+          "band": "NBR",
+          "valid_px": 30780,
+          "min": -0.13411,
+          "max": 0.73832,
+          "mean": 0.32352
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_POST_SR",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "post_sr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_post_sr_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 295483,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        7,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "descriptions": [
+        "sur_refl_b01",
+        "sur_refl_b02",
+        "sur_refl_b03",
+        "sur_refl_b04",
+        "sur_refl_b05",
+        "sur_refl_b06",
+        "sur_refl_b07"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-03-09_to_2023-03-19",
+        "offset": "0.0",
+        "scale_factor": "0.0001",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "sur_refl_b01",
+          "valid_px": 30780,
+          "min": 109.0,
+          "max": 1759.0,
+          "mean": 843.19542
+        },
+        {
+          "band": "sur_refl_b02",
+          "valid_px": 30780,
+          "min": 567.0,
+          "max": 3605.0,
+          "mean": 2158.59389
+        },
+        {
+          "band": "sur_refl_b03",
+          "valid_px": 30780,
+          "min": 0.0,
+          "max": 2195.0,
+          "mean": 408.09721
+        },
+        {
+          "band": "sur_refl_b04",
+          "valid_px": 30780,
+          "min": 125.0,
+          "max": 1974.0,
+          "mean": 697.15793
+        },
+        {
+          "band": "sur_refl_b05",
+          "valid_px": 30780,
+          "min": 597.0,
+          "max": 4098.0,
+          "mean": 2636.24409
+        },
+        {
+          "band": "sur_refl_b06",
+          "valid_px": 30780,
+          "min": 413.0,
+          "max": 4241.0,
+          "mean": 2383.89955
+        },
+        {
+          "band": "sur_refl_b07",
+          "valid_px": 30780,
+          "min": 160.0,
+          "max": 3255.0,
+          "mean": 1474.19961
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_POST_QA",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "post_qa",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_post_qa_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 4464,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "uint16"
+      ],
+      "descriptions": [
+        "state_1km"
+      ],
+      "nodata": 65535.0,
+      "tags": {
+        "dates": "2023-03-09_to_2023-03-19",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "state_1km",
+          "valid_px": 30780,
+          "min": 80.0,
+          "max": 8398.0,
+          "mean": 556.97131
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_POST_IDX",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "post_idx",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_post_indices_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 196229,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        2,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32",
+        "float32"
+      ],
+      "descriptions": [
+        "NDVI",
+        "NBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-03-09_to_2023-03-19",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "NDVI",
+          "valid_px": 30780,
+          "min": 0.05633,
+          "max": 0.92068,
+          "mean": 0.44297
+        },
+        {
+          "band": "NBR",
+          "valid_px": 30780,
+          "min": -0.1405,
+          "max": 0.74983,
+          "mean": 0.20531
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MOD_2023_DNBR",
+      "event": "similipal_2023",
+      "sensor": "MODIS MOD09GA",
+      "role": "dnbr",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/modis/modis_dnbr_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 108367,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        1,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "float32"
+      ],
+      "descriptions": [
+        "dNBR"
+      ],
+      "nodata": -9999.0,
+      "tags": {
+        "dates": "2023-01-20_to_2023-03-19",
+        "offset": "0.0",
+        "scale_factor": "1.0",
+        "source_dataset": "MODIS/061/MOD09GA",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 100.0,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "dNBR",
+          "valid_px": 30780,
+          "min": -0.30065,
+          "max": 0.50323,
+          "mean": 0.11821
+        }
+      ],
+      "extra": {}
+    },
+    {
+      "item_id": "MCD64_2023_02",
+      "event": "similipal_2023",
+      "sensor": "MODIS MCD64A1",
+      "role": "coarse_ref_ba_only",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/reference/mcd64a1_2023_02_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 2542,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        3,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "int16",
+        "int16",
+        "int16"
+      ],
+      "descriptions": [
+        "BurnDate",
+        "Uncertainty",
+        "QA"
+      ],
+      "nodata": -32768.0,
+      "tags": {
+        "month": "2023-02",
+        "source_dataset": "MODIS/061/MCD64A1",
+        "usage": "coarse_validation_only_NOT_10_30m_GT",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 0.11,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "BurnDate",
+          "valid_px": 33,
+          "min": 33.0,
+          "max": 59.0,
+          "mean": 51.72727
+        },
+        {
+          "band": "Uncertainty",
+          "valid_px": 33,
+          "min": 1.0,
+          "max": 2.0,
+          "mean": 1.18182
+        },
+        {
+          "band": "QA",
+          "valid_px": 30780,
+          "min": 0.0,
+          "max": 131.0,
+          "mean": 3.01446
+        }
+      ],
+      "extra": {
+        "burned_px_gt0": 33,
+        "burndate_doy_min": 33,
+        "burndate_doy_max": 59
+      }
+    },
+    {
+      "item_id": "MCD64_2023_03",
+      "event": "similipal_2023",
+      "sensor": "MODIS MCD64A1",
+      "role": "coarse_ref_ba_only",
+      "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/similipal_gee/similipal_2023/reference/mcd64a1_2023_03_500m.tif",
+      "exists": true,
+      "manifest_status": "ok",
+      "ok": true,
+      "size_bytes": 3276,
+      "crs": "EPSG:32645",
+      "crs_ok": true,
+      "origin": [
+        390000.0,
+        2461500.0
+      ],
+      "origin_ok": true,
+      "res_m": [
+        500.0,
+        500.0
+      ],
+      "res_ok": true,
+      "shape": [
+        3,
+        180,
+        171
+      ],
+      "dims_ok": true,
+      "dtypes": [
+        "int16",
+        "int16",
+        "int16"
+      ],
+      "descriptions": [
+        "BurnDate",
+        "Uncertainty",
+        "QA"
+      ],
+      "nodata": -32768.0,
+      "tags": {
+        "month": "2023-03",
+        "source_dataset": "MODIS/061/MCD64A1",
+        "usage": "coarse_validation_only_NOT_10_30m_GT",
+        "AREA_OR_POINT": "Area"
+      },
+      "valid_all_bands_pct": 0.87,
+      "valid_any_band_pct": 100.0,
+      "nan_count": 0,
+      "inf_count": 0,
+      "band_stats": [
+        {
+          "band": "BurnDate",
+          "valid_px": 267,
+          "min": 60.0,
+          "max": 67.0,
+          "mean": 62.99625
+        },
+        {
+          "band": "Uncertainty",
+          "valid_px": 267,
+          "min": 1.0,
+          "max": 3.0,
+          "mean": 1.22846
+        },
+        {
+          "band": "QA",
+          "valid_px": 30780,
+          "min": 0.0,
+          "max": 131.0,
+          "mean": 3.01602
+        }
+      ],
+      "extra": {
+        "burned_px_gt0": 267,
+        "burndate_doy_min": 60,
+        "burndate_doy_max": 67
+      }
+    }
+  ]
+}

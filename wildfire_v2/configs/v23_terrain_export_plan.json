@@ -1,0 +1,2115 @@
+{
+  "version": "v2.3",
+  "dem_source": "COPERNICUS/DEM/GLO30_2024_1",
+  "hydro_source": "WWF/HydroSHEDS/v1/Basins/hybas_12",
+  "native_dem_res_m": 30.0,
+  "vertical_datum": "EGM2008",
+  "tpi_radius_m": 990.0,
+  "raw_buffer_m": 1200.0,
+  "terrain_bands": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "relative_elevation"
+  ],
+  "overall_bounds_lonlat": [
+    19.750550898371195,
+    34.183848662500175,
+    28.284566168081955,
+    41.60184466961708
+  ],
+  "region_dem_tiles": 65,
+  "region_hydro_polygons": 1842,
+  "hybas_id_min": 2120002420,
+  "hybas_id_max": 2121267090,
+  "n_events": 46,
+  "n_unique_s2_grids": 30,
+  "n_unique_footprints": 25,
+  "estimated_total_gib": 4.492,
+  "footprints": [
+    {
+      "footprint_key": "fp_19p80_40p56_21p12_41p55",
+      "min_lon": 19.800550898371196,
+      "min_lat": 40.55665355257438,
+      "max_lon": 21.117323241016493,
+      "max_lat": 41.55184421038289,
+      "center_lon": 20.458937069693846,
+      "center_lat": 41.054248881478635,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2017/519057_417"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397230.0,
+        4488330.0,
+        511140.0,
+        4601940.0
+      ],
+      "width_30m": 3797,
+      "height_30m": 3787
+    },
+    {
+      "footprint_key": "fp_19p82_39p66_21p12_40p00",
+      "min_lon": 19.81682739340116,
+      "min_lat": 39.655979086452525,
+      "max_lon": 21.11545000512775,
+      "max_lat": 39.99808596334321,
+      "center_lon": 20.466138699264455,
+      "center_lat": 39.82703252489787,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2017/499999_8"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397290.0,
+        4388370.0,
+        511110.0,
+        4429440.0
+      ],
+      "width_30m": 3794,
+      "height_30m": 1369
+    },
+    {
+      "footprint_key": "fp_19p82_40p00_21p12_40p65",
+      "min_lon": 19.81682739340116,
+      "min_lat": 40.00123032802051,
+      "max_lon": 21.11545000512775,
+      "max_lat": 40.65085607035154,
+      "center_lon": 20.466138699264455,
+      "center_lat": 40.326043199186024,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2017/501230_16"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397800.0,
+        4426680.0,
+        511080.0,
+        4501890.0
+      ],
+      "width_30m": 3776,
+      "height_30m": 2507
+    },
+    {
+      "footprint_key": "fp_19p83_38p76_21p11_39p75",
+      "min_lon": 19.832375272473175,
+      "min_lat": 38.75541221123088,
+      "max_lon": 21.114148068142125,
+      "max_lat": 39.750267495460555,
+      "center_lon": 20.47326167030765,
+      "center_lat": 39.25283985334572,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2020/786775_345"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397320.0,
+        4288410.0,
+        511140.0,
+        4401900.0
+      ],
+      "width_30m": 3794,
+      "height_30m": 3783
+    },
+    {
+      "footprint_key": "fp_19p85_37p85_21p11_38p85",
+      "min_lon": 19.8472486492509,
+      "min_lat": 37.8538959501345,
+      "max_lon": 21.112373812172123,
+      "max_lat": 38.848998475151944,
+      "center_lon": 20.479811230711512,
+      "center_lat": 38.35144721264322,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2017/517631_378"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_20_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397380.0,
+        4188390.0,
+        511110.0,
+        4301880.0
+      ],
+      "width_30m": 3791,
+      "height_30m": 3783
+    },
+    {
+      "footprint_key": "fp_21p00_36p95_22p25_37p95",
+      "min_lon": 20.999772364545226,
+      "min_lat": 36.95158983291971,
+      "max_lon": 22.249366132584733,
+      "max_lat": 37.947589571562965,
+      "center_lon": 21.62456924856498,
+      "center_lat": 37.44958970224134,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2020/742837_34"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        498750.0,
+        4088280.0,
+        612450.0,
+        4201950.0
+      ],
+      "width_30m": 3790,
+      "height_30m": 3789
+    },
+    {
+      "footprint_key": "fp_21p00_38p75_22p28_39p75",
+      "min_lon": 20.99976654562274,
+      "min_lat": 38.754211627695646,
+      "max_lon": 22.28120976158256,
+      "max_lat": 39.75026792656398,
+      "center_lon": 21.64048815360265,
+      "center_lat": 39.252239777129816,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2020/743489_37",
+        "2021/869091_219"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        498750.0,
+        4288290.0,
+        612540.0,
+        4402050.0
+      ],
+      "width_30m": 3793,
+      "height_30m": 3792
+    },
+    {
+      "footprint_key": "fp_21p00_40p56_22p32_41p55",
+      "min_lon": 20.999760180836585,
+      "min_lat": 40.55529532078694,
+      "max_lon": 22.31606474241756,
+      "max_lat": 41.55184466961708,
+      "center_lon": 21.65791246162707,
+      "center_lat": 41.05356999520201,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2020/744130_40"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        498750.0,
+        4488180.0,
+        612630.0,
+        4602060.0
+      ],
+      "width_30m": 3796,
+      "height_30m": 3796
+    },
+    {
+      "footprint_key": "fp_22p12_36p93_23p39_37p94",
+      "min_lon": 22.123180314837523,
+      "min_lat": 36.93444564959116,
+      "max_lon": 23.386699392165834,
+      "max_lat": 37.94208531976598,
+      "center_lon": 22.75493985350168,
+      "center_lat": 37.43826548467857,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2020/786481_337"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        597480.0,
+        4086960.0,
+        713760.0,
+        4203300.0
+      ],
+      "width_30m": 3876,
+      "height_30m": 3878
+    },
+    {
+      "footprint_key": "fp_23p19_35p11_24p44_36p12",
+      "min_lon": 23.19473128436794,
+      "min_lat": 35.10699483381141,
+      "max_lon": 24.44035501150364,
+      "max_lat": 36.12428425495987,
+      "center_lon": 23.81754314793579,
+      "center_lat": 35.615639544385644,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2017/506481_93",
+        "2021/870788_276",
+        "2018/545865_38",
+        "2018/545868_43",
+        "2020/777338_196"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        696300.0,
+        3885900.0,
+        814800.0,
+        4004430.0
+      ],
+      "width_30m": 3950,
+      "height_30m": 3951
+    },
+    {
+      "footprint_key": "fp_23p25_36p91_24p52_37p93",
+      "min_lon": 23.24532328963919,
+      "min_lat": 36.906729309978935,
+      "max_lon": 24.522247349244957,
+      "max_lat": 37.925590547243026,
+      "center_lon": 23.883785319442076,
+      "center_lat": 37.41615992861098,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2021/881961_635"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        696120.0,
+        4085670.0,
+        815040.0,
+        4204620.0
+      ],
+      "width_30m": 3964,
+      "height_30m": 3965
+    },
+    {
+      "footprint_key": "fp_23p27_37p81_24p57_38p83",
+      "min_lon": 23.272364192591976,
+      "min_lat": 37.8065814400171,
+      "max_lon": 24.566599148451292,
+      "max_lat": 38.826281708269896,
+      "center_lon": 23.919481670521634,
+      "center_lat": 38.31643157414349,
+      "utm_crs": "EPSG:32634",
+      "event_ids": [
+        "2019/662850_102",
+        "2021/869475_233",
+        "2021/882005_641"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_20_mod_500",
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        696030.0,
+        4185570.0,
+        815220.0,
+        4304760.0
+      ],
+      "width_30m": 3973,
+      "height_30m": 3973
+    },
+    {
+      "footprint_key": "fp_23p36_40p50_24p71_41p53",
+      "min_lon": 23.36110904209142,
+      "min_lat": 40.5047850688905,
+      "max_lon": 24.7106519536776,
+      "max_lat": 41.526862291004825,
+      "center_lon": 24.035880497884513,
+      "center_lat": 41.01582367994766,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2019/637342_48",
+        "2021/887929_754"
+      ],
+      "splits": [
+        "test"
+      ],
+      "collections": [
+        "sen2_20_mod_500",
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        190440.0,
+        4485090.0,
+        310200.0,
+        4604850.0
+      ],
+      "width_30m": 3992,
+      "height_30m": 3992
+    },
+    {
+      "footprint_key": "fp_23p67_35p11_24p91_36p13",
+      "min_lon": 23.66759341241415,
+      "min_lat": 35.110158492489234,
+      "max_lon": 24.912174917145094,
+      "max_lat": 36.12624261158598,
+      "center_lon": 24.28988416477962,
+      "center_lat": 35.61820055203761,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2021/868916_210",
+        "2018/567878_88",
+        "2018/571879_115"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_20_mod_500",
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        195060.0,
+        3886050.0,
+        313320.0,
+        4004310.0
+      ],
+      "width_30m": 3942,
+      "height_30m": 3942
+    },
+    {
+      "footprint_key": "fp_24p60_40p54_25p93_41p55",
+      "min_lon": 24.602817380788913,
+      "min_lat": 40.538710094614636,
+      "max_lon": 25.934790787620635,
+      "max_lat": 41.54675876944572,
+      "center_lon": 25.268804084204774,
+      "center_lat": 41.04273443203017,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2020/766939_86"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        295770.0,
+        4486890.0,
+        412380.0,
+        4603440.0
+      ],
+      "width_30m": 3887,
+      "height_30m": 3885
+    },
+    {
+      "footprint_key": "fp_24p67_38p74_25p96_39p75",
+      "min_lon": 24.666367169446243,
+      "min_lat": 38.73825942557145,
+      "max_lon": 25.961948378163495,
+      "max_lat": 39.74549354519054,
+      "center_lon": 25.31415777380487,
+      "center_lat": 39.241876485381,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2020/794018_404"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_20_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        295950.0,
+        4287030.0,
+        412290.0,
+        4403340.0
+      ],
+      "width_30m": 3878,
+      "height_30m": 3877
+    },
+    {
+      "footprint_key": "fp_24p72_36p94_25p99_37p94",
+      "min_lon": 24.72447176380312,
+      "min_lat": 36.93655189534615,
+      "max_lon": 25.987134198589832,
+      "max_lat": 37.94311117417417,
+      "center_lon": 25.355802981196476,
+      "center_lat": 37.43983153476016,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2018/553243_65",
+        "2017/516267_353"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        296130.0,
+        4087110.0,
+        412230.0,
+        4203150.0
+      ],
+      "width_30m": 3870,
+      "height_30m": 3868
+    },
+    {
+      "footprint_key": "fp_24p75_36p04_26p00_37p04",
+      "min_lon": 24.751620096053287,
+      "min_lat": 36.036418002768215,
+      "max_lon": 25.998823909427724,
+      "max_lat": 37.04224724177572,
+      "center_lon": 25.375222002740507,
+      "center_lat": 36.53933262227197,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2017/517401_373"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        296220.0,
+        3987240.0,
+        412170.0,
+        4103130.0
+      ],
+      "width_30m": 3865,
+      "height_30m": 3863
+    },
+    {
+      "footprint_key": "fp_24p78_35p13_26p01_36p14",
+      "min_lon": 24.77760353347995,
+      "min_lat": 35.13472697693629,
+      "max_lon": 26.009892595620233,
+      "max_lat": 36.14070199664509,
+      "center_lon": 25.393748064550092,
+      "center_lat": 35.63771448679069,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2021/880695_614"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        296310.0,
+        3887220.0,
+        412140.0,
+        4003050.0
+      ],
+      "width_30m": 3861,
+      "height_30m": 3861
+    },
+    {
+      "footprint_key": "fp_24p80_34p23_26p02_35p24",
+      "min_lon": 24.8024583466017,
+      "min_lat": 34.23384866250017,
+      "max_lon": 26.020351866043008,
+      "max_lat": 35.23901758403807,
+      "center_lon": 25.411405106322356,
+      "center_lat": 34.73643312326912,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2021/873612_305"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        296400.0,
+        3787290.0,
+        412080.0,
+        3902970.0
+      ],
+      "width_30m": 3856,
+      "height_30m": 3856
+    },
+    {
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "min_lon": 25.800550898371203,
+      "min_lat": 40.55665355257438,
+      "max_lon": 27.117323241016503,
+      "max_lat": 41.55184466056191,
+      "center_lon": 26.458937069693853,
+      "center_lat": 41.05424910656815,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2017/516868_365",
+        "2021/876677_405",
+        "2021/876936_416",
+        "2020/786097_329",
+        "2020/782088_247",
+        "2020/782102_251",
+        "2020/786861_351"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_20_mod_500",
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397230.0,
+        4488330.0,
+        511140.0,
+        4601940.0
+      ],
+      "width_30m": 3797,
+      "height_30m": 3787
+    },
+    {
+      "footprint_key": "fp_25p86_36p95_27p11_37p95",
+      "min_lon": 25.86147092120455,
+      "min_lat": 36.95259193159082,
+      "max_lon": 27.11135942394434,
+      "max_lat": 37.94758916718711,
+      "center_lon": 26.486415172574446,
+      "center_lat": 37.45009054938896,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2019/678689_249",
+        "2021/871351_293"
+      ],
+      "splits": [
+        "val"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397410.0,
+        4088400.0,
+        511140.0,
+        4201830.0
+      ],
+      "width_30m": 3791,
+      "height_30m": 3781
+    },
+    {
+      "footprint_key": "fp_25p90_34p25_27p11_35p24",
+      "min_lon": 25.900519643376022,
+      "min_lat": 34.248084645875885,
+      "max_lon": 27.107264114259124,
+      "max_lat": 35.24307734519824,
+      "center_lon": 26.503891878817573,
+      "center_lat": 34.74558099553706,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2018/569630_92"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        397530.0,
+        3788460.0,
+        511080.0,
+        3901770.0
+      ],
+      "width_30m": 3785,
+      "height_30m": 3777
+    },
+    {
+      "footprint_key": "fp_27p00_35p15_28p22_36p14",
+      "min_lon": 26.999777685050173,
+      "min_lat": 35.149178783013525,
+      "max_lon": 28.220259270508173,
+      "max_lat": 36.14489841312975,
+      "center_lon": 27.61001847777917,
+      "center_lat": 35.64703859807164,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2021/893637_821",
+        "2019/662350_98",
+        "2021/893697_825"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        498750.0,
+        3888360.0,
+        612360.0,
+        4001910.0
+      ],
+      "width_30m": 3787,
+      "height_30m": 3785
+    },
+    {
+      "footprint_key": "fp_27p00_36p05_28p23_37p05",
+      "min_lon": 26.999775083171187,
+      "min_lat": 36.05023438154504,
+      "max_lon": 28.234566168081955,
+      "max_lat": 37.04658305005925,
+      "center_lon": 27.61717062562657,
+      "center_lat": 36.54840871580214,
+      "utm_crs": "EPSG:32635",
+      "event_ids": [
+        "2017/506434_86",
+        "2021/877515_493"
+      ],
+      "splits": [
+        "train"
+      ],
+      "collections": [
+        "sen2_20_mod_500",
+        "sen2_60_mod_500"
+      ],
+      "utm_bounds_buffered": [
+        498750.0,
+        3988320.0,
+        612420.0,
+        4101960.0
+      ],
+      "width_30m": 3789,
+      "height_30m": 3788
+    }
+  ],
+  "events": [
+    {
+      "event_id": "2017/501230_16",
+      "year": 2017,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_19p82_40p00_21p12_40p65",
+      "crs": "EPSG:4326",
+      "width": 2065,
+      "height": 1033,
+      "res_x": 0.0006288729354608194,
+      "res_y": 0.0006288729354608212,
+      "transform": [
+        0.0006288729354608194,
+        0.0,
+        19.81682739340116,
+        0.0,
+        -0.0006288729354608212,
+        40.65085607035154
+      ],
+      "bounds_lonlat": [
+        19.81682739340116,
+        40.00123032802051,
+        21.11545000512775,
+        40.65085607035154
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2017_501230_16/501230_16_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2017/519057_417",
+      "year": 2017,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_19p80_40p56_21p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449401,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449401,
+        0.0,
+        19.800550898371196,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        19.800550898371196,
+        40.55665355257438,
+        21.117323241016493,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2017_519057_417/519057_417_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2019/662850_102",
+      "year": 2019,
+      "split": "train",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "original_local",
+      "footprint_key": "fp_23p27_37p81_24p57_38p83",
+      "crs": "EPSG:4326",
+      "width": 6335,
+      "height": 4991,
+      "res_x": 0.00020426688065961426,
+      "res_y": 0.00020426688065961417,
+      "transform": [
+        0.00020426688065961426,
+        0.0,
+        23.272364192591976,
+        0.0,
+        -0.00020426688065961417,
+        38.826281708269896
+      ],
+      "bounds_lonlat": [
+        23.272364192591976,
+        37.80678570689776,
+        24.56639488157063,
+        38.826281708269896
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_20_mod_500/event_2019_662850_102/662850_102_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/742837_34",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_21p00_36p95_22p25_37p95",
+      "crs": "EPSG:4326",
+      "width": 2040,
+      "height": 1626,
+      "res_x": 0.0006125459647252487,
+      "res_y": 0.0006125459647252482,
+      "transform": [
+        0.0006125459647252487,
+        0.0,
+        20.999772364545226,
+        0.0,
+        -0.0006125459647252482,
+        37.947589571562965
+      ],
+      "bounds_lonlat": [
+        20.999772364545226,
+        36.95158983291971,
+        22.249366132584733,
+        37.947589571562965
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2020_742837_34/742837_34_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/744130_40",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_21p00_40p56_22p32_41p55",
+      "crs": "EPSG:4326",
+      "width": 2083,
+      "height": 1577,
+      "res_x": 0.0006319272979265354,
+      "res_y": 0.0006319272979265351,
+      "transform": [
+        0.0006319272979265354,
+        0.0,
+        20.999760180836585,
+        0.0,
+        -0.0006319272979265351,
+        41.55184466961708
+      ],
+      "bounds_lonlat": [
+        20.999760180836585,
+        40.55529532078694,
+        22.31606474241756,
+        41.55184466961708
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2020_744130_40/744130_40_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/786481_337",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_22p12_36p93_23p39_37p94",
+      "crs": "EPSG:4326",
+      "width": 2069,
+      "height": 1650,
+      "res_x": 0.0006106907091968632,
+      "res_y": 0.0006106907091968607,
+      "transform": [
+        0.0006106907091968632,
+        0.0,
+        22.123180314837523,
+        0.0,
+        -0.0006106907091968607,
+        37.94208531976598
+      ],
+      "bounds_lonlat": [
+        22.123180314837523,
+        36.93444564959116,
+        23.386699392165834,
+        37.94208531976598
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2020_786481_337/786481_337_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2021/869475_233",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_23p27_37p81_24p57_38p83",
+      "crs": "EPSG:4326",
+      "width": 2112,
+      "height": 1664,
+      "res_x": 0.0006128006419788435,
+      "res_y": 0.0006128006419788434,
+      "transform": [
+        0.0006128006419788435,
+        0.0,
+        23.272364192591976,
+        0.0,
+        -0.0006128006419788434,
+        38.826281708269896
+      ],
+      "bounds_lonlat": [
+        23.272364192591976,
+        37.8065814400171,
+        24.566599148451292,
+        38.826281708269896
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2021_869475_233/869475_233_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2021/881961_635",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_23p25_36p91_24p52_37p93",
+      "crs": "EPSG:4326",
+      "width": 2098,
+      "height": 1674,
+      "res_x": 0.0006086387319379249,
+      "res_y": 0.0006086387319379262,
+      "transform": [
+        0.0006086387319379249,
+        0.0,
+        23.24532328963919,
+        0.0,
+        -0.0006086387319379262,
+        37.925590547243026
+      ],
+      "bounds_lonlat": [
+        23.24532328963919,
+        36.906729309978935,
+        24.522247349244957,
+        37.925590547243026
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2021/882005_641",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_23p27_37p81_24p57_38p83",
+      "crs": "EPSG:4326",
+      "width": 2112,
+      "height": 1664,
+      "res_x": 0.0006128006419788435,
+      "res_y": 0.0006128006419788434,
+      "transform": [
+        0.0006128006419788435,
+        0.0,
+        23.272364192591976,
+        0.0,
+        -0.0006128006419788434,
+        38.826281708269896
+      ],
+      "bounds_lonlat": [
+        23.272364192591976,
+        37.8065814400171,
+        24.566599148451292,
+        38.826281708269896
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2021_882005_641/882005_641_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2017/499999_8",
+      "year": 2017,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_19p82_39p66_21p12_40p00",
+      "crs": "EPSG:4326",
+      "width": 2065,
+      "height": 544,
+      "res_x": 0.0006288729354608194,
+      "res_y": 0.0006288729354608179,
+      "transform": [
+        0.0006288729354608194,
+        0.0,
+        19.81682739340116,
+        0.0,
+        -0.0006288729354608179,
+        39.99808596334321
+      ],
+      "bounds_lonlat": [
+        19.81682739340116,
+        39.655979086452525,
+        21.11545000512775,
+        39.99808596334321
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2017_499999_8/499999_8_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/743489_37",
+      "year": 2020,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_21p00_38p75_22p28_39p75",
+      "crs": "EPSG:4326",
+      "width": 2061,
+      "height": 1602,
+      "res_x": 0.0006217579893060732,
+      "res_y": 0.000621757989306074,
+      "transform": [
+        0.0006217579893060732,
+        0.0,
+        20.99976654562274,
+        0.0,
+        -0.000621757989306074,
+        39.75026792656398
+      ],
+      "bounds_lonlat": [
+        20.99976654562274,
+        38.754211627695646,
+        22.28120976158256,
+        39.75026792656398
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2020_743489_37/743489_37_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/786775_345",
+      "year": 2020,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_19p83_38p76_21p11_39p75",
+      "crs": "EPSG:4326",
+      "width": 2055,
+      "height": 1595,
+      "res_x": 0.0006237337205201702,
+      "res_y": 0.0006237337205201685,
+      "transform": [
+        0.0006237337205201702,
+        0.0,
+        19.832375272473175,
+        0.0,
+        -0.0006237337205201685,
+        39.750267495460555
+      ],
+      "bounds_lonlat": [
+        19.832375272473175,
+        38.75541221123088,
+        21.114148068142125,
+        39.750267495460555
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2020_786775_345/786775_345_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/794018_404",
+      "year": 2020,
+      "split": "val",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "original_local",
+      "footprint_key": "fp_24p67_38p74_25p96_39p75",
+      "crs": "EPSG:4326",
+      "width": 6214,
+      "height": 4831,
+      "res_x": 0.00020849391836454,
+      "res_y": 0.00020849391836453982,
+      "transform": [
+        0.00020849391836454,
+        0.0,
+        24.666367169446243,
+        0.0,
+        -0.00020849391836453982,
+        39.74549354519054
+      ],
+      "bounds_lonlat": [
+        24.666367169446243,
+        38.73825942557145,
+        25.961948378163495,
+        39.74549354519054
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_20_mod_500/event_2020_794018_404/794018_404_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/869091_219",
+      "year": 2021,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_21p00_38p75_22p28_39p75",
+      "crs": "EPSG:4326",
+      "width": 2061,
+      "height": 1602,
+      "res_x": 0.0006217579893060732,
+      "res_y": 0.000621757989306074,
+      "transform": [
+        0.0006217579893060732,
+        0.0,
+        20.99976654562274,
+        0.0,
+        -0.000621757989306074,
+        39.75026792656398
+      ],
+      "bounds_lonlat": [
+        20.99976654562274,
+        38.754211627695646,
+        22.28120976158256,
+        39.75026792656398
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2021_869091_219/869091_219_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2019/637342_48",
+      "year": 2019,
+      "split": "test",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "original_local",
+      "footprint_key": "fp_23p36_40p50_24p71_41p53",
+      "crs": "EPSG:4326",
+      "width": 2154,
+      "height": 1631,
+      "res_x": 0.000626528742611969,
+      "res_y": 0.0006265287426119675,
+      "transform": [
+        0.000626528742611969,
+        0.0,
+        23.36110904209142,
+        0.0,
+        -0.0006265287426119675,
+        41.526862291004825
+      ],
+      "bounds_lonlat": [
+        23.36110904209142,
+        40.5049939118047,
+        24.7106519536776,
+        41.526862291004825
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_60_mod_500/event_2019_637342_48/637342_48_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/887929_754",
+      "year": 2021,
+      "split": "test",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "original_local",
+      "footprint_key": "fp_23p36_40p50_24p71_41p53",
+      "crs": "EPSG:4326",
+      "width": 6462,
+      "height": 4894,
+      "res_x": 0.00020884291420398938,
+      "res_y": 0.00020884291420398968,
+      "transform": [
+        0.00020884291420398938,
+        0.0,
+        23.36110904209142,
+        0.0,
+        -0.00020884291420398968,
+        41.526862291004825
+      ],
+      "bounds_lonlat": [
+        23.36110904209142,
+        40.5047850688905,
+        24.7106519536776,
+        41.526862291004825
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sen2_20_mod_500/event_2021_887929_754/887929_754_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2017/516868_365",
+      "year": 2017,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449419,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449419,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.55665355257438,
+        27.117323241016503,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2017_516868_365/516868_365_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/876677_405",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449419,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449419,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.55665355257438,
+        27.117323241016503,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_876677_405/876677_405_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/876936_416",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449419,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449419,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.55665355257438,
+        27.117323241016503,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_876936_416/876936_416_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2020/786097_329",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449419,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449419,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.55665355257438,
+        27.117323241016503,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2020_786097_329/786097_329_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2020/782088_247",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449419,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449419,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.55665355257438,
+        27.117323241016503,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2020_782088_247/782088_247_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2020/782102_251",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 2076,
+      "height": 1569,
+      "res_x": 0.0006342834020449419,
+      "res_y": 0.0006342834020449389,
+      "transform": [
+        0.0006342834020449419,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.0006342834020449389,
+        41.55184421038289
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.55665355257438,
+        27.117323241016503,
+        41.55184421038289
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2020_782102_251/782102_251_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2019/678689_249",
+      "year": 2019,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p86_36p95_27p11_37p95",
+      "crs": "EPSG:4326",
+      "width": 2035,
+      "height": 1620,
+      "res_x": 0.0006141958244421565,
+      "res_y": 0.0006141958244421583,
+      "transform": [
+        0.0006141958244421565,
+        0.0,
+        25.86147092120455,
+        0.0,
+        -0.0006141958244421583,
+        37.94758916718711
+      ],
+      "bounds_lonlat": [
+        25.86147092120455,
+        36.95259193159082,
+        27.11135942394434,
+        37.94758916718711
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2019_678689_249/678689_249_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/871351_293",
+      "year": 2021,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p86_36p95_27p11_37p95",
+      "crs": "EPSG:4326",
+      "width": 2035,
+      "height": 1620,
+      "res_x": 0.0006141958244421565,
+      "res_y": 0.0006141958244421583,
+      "transform": [
+        0.0006141958244421565,
+        0.0,
+        25.86147092120455,
+        0.0,
+        -0.0006141958244421583,
+        37.94758916718711
+      ],
+      "bounds_lonlat": [
+        25.86147092120455,
+        36.95259193159082,
+        27.11135942394434,
+        37.94758916718711
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_871351_293/871351_293_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2020/766939_86",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_24p60_40p54_25p93_41p55",
+      "crs": "EPSG:4326",
+      "width": 2093,
+      "height": 1584,
+      "res_x": 0.0006363943654236614,
+      "res_y": 0.0006363943654236628,
+      "transform": [
+        0.0006363943654236614,
+        0.0,
+        24.602817380788913,
+        0.0,
+        -0.0006363943654236628,
+        41.54675876944572
+      ],
+      "bounds_lonlat": [
+        24.602817380788913,
+        40.538710094614636,
+        25.934790787620635,
+        41.54675876944572
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2020_766939_86/766939_86_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2018/569630_92",
+      "year": 2018,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p90_34p25_27p11_35p24",
+      "crs": "EPSG:4326",
+      "width": 2006,
+      "height": 1654,
+      "res_x": 0.0006015675328430217,
+      "res_y": 0.0006015675328430205,
+      "transform": [
+        0.0006015675328430217,
+        0.0,
+        25.900519643376022,
+        0.0,
+        -0.0006015675328430205,
+        35.24307734519824
+      ],
+      "bounds_lonlat": [
+        25.900519643376022,
+        34.248084645875885,
+        27.107264114259124,
+        35.24307734519824
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2018_569630_92/569630_92_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2017/506434_86",
+      "year": 2017,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_27p00_36p05_28p23_37p05",
+      "crs": "EPSG:4326",
+      "width": 2030,
+      "height": 1638,
+      "res_x": 0.0006082714703993937,
+      "res_y": 0.0006082714703993957,
+      "transform": [
+        0.0006082714703993937,
+        0.0,
+        26.999775083171187,
+        0.0,
+        -0.0006082714703993957,
+        37.04658305005925
+      ],
+      "bounds_lonlat": [
+        26.999775083171187,
+        36.05023438154504,
+        28.234566168081955,
+        37.04658305005925
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2017_506434_86/506434_86_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/893637_821",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_27p00_35p15_28p22_36p14",
+      "crs": "EPSG:4326",
+      "width": 2020,
+      "height": 1648,
+      "res_x": 0.000604198804682179,
+      "res_y": 0.0006041988046821777,
+      "transform": [
+        0.000604198804682179,
+        0.0,
+        26.999777685050173,
+        0.0,
+        -0.0006041988046821777,
+        36.14489841312975
+      ],
+      "bounds_lonlat": [
+        26.999777685050173,
+        35.149178783013525,
+        28.220259270508173,
+        36.14489841312975
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_893637_821/893637_821_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2019/662350_98",
+      "year": 2019,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_27p00_35p15_28p22_36p14",
+      "crs": "EPSG:4326",
+      "width": 2020,
+      "height": 1648,
+      "res_x": 0.000604198804682179,
+      "res_y": 0.0006041988046821777,
+      "transform": [
+        0.000604198804682179,
+        0.0,
+        26.999777685050173,
+        0.0,
+        -0.0006041988046821777,
+        36.14489841312975
+      ],
+      "bounds_lonlat": [
+        26.999777685050173,
+        35.149178783013525,
+        28.220259270508173,
+        36.14489841312975
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2019_662350_98/662350_98_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/893697_825",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_27p00_35p15_28p22_36p14",
+      "crs": "EPSG:4326",
+      "width": 2020,
+      "height": 1648,
+      "res_x": 0.000604198804682179,
+      "res_y": 0.0006041988046821777,
+      "transform": [
+        0.000604198804682179,
+        0.0,
+        26.999777685050173,
+        0.0,
+        -0.0006041988046821777,
+        36.14489841312975
+      ],
+      "bounds_lonlat": [
+        26.999777685050173,
+        35.149178783013525,
+        28.220259270508173,
+        36.14489841312975
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_893697_825/893697_825_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2018/553243_65",
+      "year": 2018,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_24p72_36p94_25p99_37p94",
+      "crs": "EPSG:4326",
+      "width": 2051,
+      "height": 1635,
+      "res_x": 0.000615632586439158,
+      "res_y": 0.0006156325864391574,
+      "transform": [
+        0.000615632586439158,
+        0.0,
+        24.72447176380312,
+        0.0,
+        -0.0006156325864391574,
+        37.94311117417417
+      ],
+      "bounds_lonlat": [
+        24.72447176380312,
+        36.93655189534615,
+        25.987134198589832,
+        37.94311117417417
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2018_553243_65/553243_65_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2017/516267_353",
+      "year": 2017,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_24p72_36p94_25p99_37p94",
+      "crs": "EPSG:4326",
+      "width": 2051,
+      "height": 1635,
+      "res_x": 0.000615632586439158,
+      "res_y": 0.0006156325864391574,
+      "transform": [
+        0.000615632586439158,
+        0.0,
+        24.72447176380312,
+        0.0,
+        -0.0006156325864391574,
+        37.94311117417417
+      ],
+      "bounds_lonlat": [
+        24.72447176380312,
+        36.93655189534615,
+        25.987134198589832,
+        37.94311117417417
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2017_516267_353/516267_353_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2017/517401_373",
+      "year": 2017,
+      "split": "val",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_24p75_36p04_26p00_37p04",
+      "crs": "EPSG:4326",
+      "width": 2041,
+      "height": 1646,
+      "res_x": 0.00061107487181501,
+      "res_y": 0.0006110748718150097,
+      "transform": [
+        0.00061107487181501,
+        0.0,
+        24.751620096053287,
+        0.0,
+        -0.0006110748718150097,
+        37.04224724177572
+      ],
+      "bounds_lonlat": [
+        24.751620096053287,
+        36.036418002768215,
+        25.998823909427724,
+        37.04224724177572
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2017_517401_373/517401_373_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/880695_614",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_24p78_35p13_26p01_36p14",
+      "crs": "EPSG:4326",
+      "width": 2031,
+      "height": 1658,
+      "res_x": 0.0006067400601380016,
+      "res_y": 0.0006067400601379988,
+      "transform": [
+        0.0006067400601380016,
+        0.0,
+        24.77760353347995,
+        0.0,
+        -0.0006067400601379988,
+        36.14070199664509
+      ],
+      "bounds_lonlat": [
+        24.77760353347995,
+        35.13472697693629,
+        26.009892595620233,
+        36.14070199664509
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_880695_614/880695_614_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/873612_305",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_24p80_34p23_26p02_35p24",
+      "crs": "EPSG:4326",
+      "width": 2021,
+      "height": 1668,
+      "res_x": 0.0006026192575167281,
+      "res_y": 0.0006026192575167294,
+      "transform": [
+        0.0006026192575167281,
+        0.0,
+        24.8024583466017,
+        0.0,
+        -0.0006026192575167294,
+        35.23901758403807
+      ],
+      "bounds_lonlat": [
+        24.8024583466017,
+        34.23384866250017,
+        26.020351866043008,
+        35.23901758403807
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_873612_305/873612_305_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2021/868916_210",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p67_35p11_24p91_36p13",
+      "crs": "EPSG:4326",
+      "width": 2048,
+      "height": 1672,
+      "res_x": 0.0006077058128569048,
+      "res_y": 0.0006077058128569073,
+      "transform": [
+        0.0006077058128569048,
+        0.0,
+        23.66759341241415,
+        0.0,
+        -0.0006077058128569073,
+        36.12624261158598
+      ],
+      "bounds_lonlat": [
+        23.66759341241415,
+        35.110158492489234,
+        24.91217491714509,
+        36.12624261158598
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_868916_210/868916_210_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2018/567878_88",
+      "year": 2018,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p67_35p11_24p91_36p13",
+      "crs": "EPSG:4326",
+      "width": 2048,
+      "height": 1672,
+      "res_x": 0.0006077058128569048,
+      "res_y": 0.0006077058128569073,
+      "transform": [
+        0.0006077058128569048,
+        0.0,
+        23.66759341241415,
+        0.0,
+        -0.0006077058128569073,
+        36.12624261158598
+      ],
+      "bounds_lonlat": [
+        23.66759341241415,
+        35.110158492489234,
+        24.91217491714509,
+        36.12624261158598
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2018_567878_88/567878_88_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2017/506481_93",
+      "year": 2017,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p19_35p11_24p44_36p12",
+      "crs": "EPSG:4326",
+      "width": 2073,
+      "height": 1693,
+      "res_x": 0.0006008797525980235,
+      "res_y": 0.0006008797525980249,
+      "transform": [
+        0.0006008797525980235,
+        0.0,
+        23.19473128436794,
+        0.0,
+        -0.0006008797525980249,
+        36.12428425495987
+      ],
+      "bounds_lonlat": [
+        23.19473128436794,
+        35.10699483381141,
+        24.44035501150364,
+        36.12428425495987
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2017_506481_93/506481_93_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2021/870788_276",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p19_35p11_24p44_36p12",
+      "crs": "EPSG:4326",
+      "width": 2073,
+      "height": 1693,
+      "res_x": 0.0006008797525980235,
+      "res_y": 0.0006008797525980249,
+      "transform": [
+        0.0006008797525980235,
+        0.0,
+        23.19473128436794,
+        0.0,
+        -0.0006008797525980249,
+        36.12428425495987
+      ],
+      "bounds_lonlat": [
+        23.19473128436794,
+        35.10699483381141,
+        24.44035501150364,
+        36.12428425495987
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2021_870788_276/870788_276_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2018/545865_38",
+      "year": 2018,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p19_35p11_24p44_36p12",
+      "crs": "EPSG:4326",
+      "width": 2073,
+      "height": 1693,
+      "res_x": 0.0006008797525980235,
+      "res_y": 0.0006008797525980249,
+      "transform": [
+        0.0006008797525980235,
+        0.0,
+        23.19473128436794,
+        0.0,
+        -0.0006008797525980249,
+        36.12428425495987
+      ],
+      "bounds_lonlat": [
+        23.19473128436794,
+        35.10699483381141,
+        24.44035501150364,
+        36.12428425495987
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2018_545865_38/545865_38_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2018/545868_43",
+      "year": 2018,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p19_35p11_24p44_36p12",
+      "crs": "EPSG:4326",
+      "width": 2073,
+      "height": 1693,
+      "res_x": 0.0006008797525980235,
+      "res_y": 0.0006008797525980249,
+      "transform": [
+        0.0006008797525980235,
+        0.0,
+        23.19473128436794,
+        0.0,
+        -0.0006008797525980249,
+        36.12428425495987
+      ],
+      "bounds_lonlat": [
+        23.19473128436794,
+        35.10699483381141,
+        24.44035501150364,
+        36.12428425495987
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2018_545868_43/545868_43_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/777338_196",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_60_mod_500",
+      "resolution_label": "60m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p19_35p11_24p44_36p12",
+      "crs": "EPSG:4326",
+      "width": 2073,
+      "height": 1693,
+      "res_x": 0.0006008797525980235,
+      "res_y": 0.0006008797525980249,
+      "transform": [
+        0.0006008797525980235,
+        0.0,
+        23.19473128436794,
+        0.0,
+        -0.0006008797525980249,
+        36.12428425495987
+      ],
+      "bounds_lonlat": [
+        23.19473128436794,
+        35.10699483381141,
+        24.44035501150364,
+        36.12428425495987
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_60_mod_500/event_2020_777338_196/777338_196_SEN2_2a_60_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2020/786861_351",
+      "year": 2020,
+      "split": "train",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_25p80_40p56_27p12_41p55",
+      "crs": "EPSG:4326",
+      "width": 6227,
+      "height": 4707,
+      "res_x": 0.0002114278006816468,
+      "res_y": 0.00021142780068164653,
+      "transform": [
+        0.0002114278006816468,
+        0.0,
+        25.800550898371203,
+        0.0,
+        -0.00021142780068164653,
+        41.55184466056191
+      ],
+      "bounds_lonlat": [
+        25.800550898371203,
+        40.556654002753405,
+        27.117111813215818,
+        41.55184466056191
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_20_mod_500/event_2020_786861_351/786861_351_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2017/517631_378",
+      "year": 2017,
+      "split": "train",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_19p85_37p85_21p11_38p85",
+      "crs": "EPSG:4326",
+      "width": 6133,
+      "height": 4824,
+      "res_x": 0.00020628161795552293,
+      "res_y": 0.0002062816179555231,
+      "transform": [
+        0.00020628161795552293,
+        0.0,
+        19.8472486492509,
+        0.0,
+        -0.0002062816179555231,
+        38.848998475151944
+      ],
+      "bounds_lonlat": [
+        19.8472486492509,
+        37.8538959501345,
+        21.112373812172123,
+        38.848998475151944
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_20_mod_500/event_2017_517631_378/517631_378_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32634"
+    },
+    {
+      "event_id": "2021/877515_493",
+      "year": 2021,
+      "split": "train",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_27p00_36p05_28p23_37p05",
+      "crs": "EPSG:4326",
+      "width": 6089,
+      "height": 4913,
+      "res_x": 0.0002027571567997984,
+      "res_y": 0.00020275715679979846,
+      "transform": [
+        0.0002027571567997984,
+        0.0,
+        26.999775083171187,
+        0.0,
+        -0.00020275715679979846,
+        37.04658305005925
+      ],
+      "bounds_lonlat": [
+        26.999775083171187,
+        36.05043713870184,
+        28.23436341092516,
+        37.04658305005925
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_20_mod_500/event_2021_877515_493/877515_493_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32635"
+    },
+    {
+      "event_id": "2018/571879_115",
+      "year": 2018,
+      "split": "train",
+      "collection": "sen2_20_mod_500",
+      "resolution_label": "20m",
+      "origin": "v22_tier_b",
+      "footprint_key": "fp_23p67_35p11_24p91_36p13",
+      "crs": "EPSG:4326",
+      "width": 6144,
+      "height": 5016,
+      "res_x": 0.0002025686042856354,
+      "res_y": 0.00020256860428563488,
+      "transform": [
+        0.0002025686042856354,
+        0.0,
+        23.66759341241415,
+        0.0,
+        -0.00020256860428563488,
+        36.12624261158598
+      ],
+      "bounds_lonlat": [
+        23.66759341241415,
+        35.110158492489234,
+        24.912174917145094,
+        36.12624261158598
+      ],
+      "s2_header_path": "/Users/pragya/Downloads/Papers major/wildfire_project/wildfire_v2/data/floga_expansion_tier_b/sen2_20_mod_500/event_2018_571879_115/571879_115_SEN2_2a_20_before.tiff",
+      "slope_crs": "EPSG:32635"
+    }
+  ]
+}

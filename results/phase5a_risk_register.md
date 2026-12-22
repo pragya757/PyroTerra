@@ -1,0 +1,22 @@
+# Phase 5A: Data, Modeling & Research Integrity Risk Register
+
+**Date:** 2026-12-20
+**Status:** Pre-Phase-5B Risk Audit (Zero pipeline execution or training started)
+
+| ID | Risk Description | Severity | Affected Data / Stage | Concrete Mitigation |
+| :--- | :--- | :---: | :--- | :--- |
+| **R1** | **Processing-level mismatch (L1C TOA vs. L2A BOA)** | **HIGH** | `burn2scar` (L1C) vs. `FLOGA` & Similipal (L2A) | Train/evaluate L1C and L2A models **separately** (or apply explicit atmospheric/domain normalization & report shift honestly); never mix raw DN values silently. |
+| **R2** | **Band count & index mismatch across collections** | **HIGH** | `burn2scar` (13), `FLOGA sen2_60` (11), `FLOGA sen2_20` (10), Similipal S2 (10) | **Always load bands by exact band name** using [phase5a_band_mapping.csv](file:///Users/pragya/Downloads/Papers%20major/wildfire_project/results/phase5a_band_mapping.csv) (`B8A` sits at index `8`, `9`, `10`, and `7`!). |
+| **R3** | **Geographic leakage in `FLOGA` across years (`IoU = 1.00` & edge `0.0756`)** | **HIGH** | 5 overlapping event pairs (`662850`/`869475`/`882005`, `887929`/`637342`, `743489`/`869091`) + `2017/499999_8` edge overlap | Enforce updated **strict zero-overlap split** (`9 train / 5 val / 2 test`, **`max IoU = 0.000000`** across ALL 3 split pairs). Report **per-event metrics** on the 2-event test split and document its limited statistical representativeness. |
+| **R4** | **Severe `FLOGA` class imbalance (`0.0236%` target burn)** | **HIGH** | All 16 `FLOGA` events (`1,843/1,933` `floor` patches have zero burn) | Drop all-sea & `cloud>50%`, mask `label==2`, use **fire-centered positive sampling + 1:1–1:3 land negatives + Focal/Tversky/Dice loss**. Consider downloading more 20 m events later if variance is high. |
+| **R5** | **No independent Indian pixel-level ground truth** | **HIGH** | Similipal 2021 & 2023 | Keep Similipal strictly **out of supervised training**; report cross-sensor agreement & coarse `MCD64A1`/`GlobFire` checks — **never** claim pixel-level Indian generalization without field/expert Indian polygons. |
+| **R6** | **`FLOGA` MODIS pre-resampled onto 20 m / 60 m grid** | **MEDIUM** | `FLOGA` `MODIS_500_*.tiff` | Always label MODIS native resolution as **500 m** (`MOD09GA`); never claim upsampled bands are high-resolution 20/60 m imagery. |
+| **R7** | **`FLOGA` cloud mask uses S2 `SCL` (`0–11`), not binary `0/1`** | **MEDIUM** | All 16 `FLOGA` events | Mask strictly `SCL ∈ {0, 1, 3, 8, 9, 10}`; **do not** treat `SCL != 0` as cloudy (`4`=veg, `5`=bare, `6`=water!). |
+| **R8** | **Label semantic collision (`1` unused in `burn2scar`, burnt in `FLOGA`)** | **MEDIUM** | Cross-dataset evaluation | Keep separate label decoders per dataset; never concatenate raw integer masks. |
+| **R9** | **`3` completely empty `burn2scar` tiles** | **MEDIUM** | `effis_19794`, `effis_207480`, `effis_289770` | Hard-filter in Phase 5B loader (`597 / 600` valid tiles remain; keep raw files untouched). |
+| **R10** | **`2` `FLOGA` 2017 `MODIS_500_label.tiff` height mismatches** | **MEDIUM** | `2017/499999_8`, `2017/501230_16` (`H=1582` vs `544`/`1033`) | Pair S2 normally; **clip `MODIS_500_label` by geographic bounds** before MODIS pairing (or exclude from MODIS track). |
+| **R11** | **`L8_2021_PRE` / `DNBR` covers western `54.8%` / `54.6%`** | **MEDIUM** | `similipal_2021/landsat8/` (`P139R045` excluded) | Compute 2021 cross-sensor S2 vs. Landsat metrics **strictly over the common valid mask**; never fabricate fill. |
+| **R12** | **No pre-fire image in `burn2scar` & no purely unburned tiles** | **MEDIUM** | `burn2scar` (`597/597` contain burn `2/3/7`) | Use `burn2scar` strictly for **mono-temporal** segmentation, not bitemporal Siamese/dNBR models; consider adding clear negative tiles for FP calibration later. |
+| **R13** | **Border-drop loss in naive `floor` `256×256` tiling** | **LOW–MED** | `FLOGA 2020/742837_34` (`0` burn patches under `floor`!) | Use **`ceil` padded tiling** or **fire-centered cropping** so 0% of target burn pixels are dropped. |
+| **R14** | **Circular supervision if training on `dNBR` thresholds** | **HIGH** | Similipal `dNBR` GeoTIFFs | Never train models using `dNBR` threshold masks derived from the same input bands. |
+| **R15** | **DEM not yet attached to European Phase 1 datasets** | **LOW** | `burn2scar`, `FLOGA` | Use DEM/slope/aspect strictly for **Similipal terrain-stratified impact analysis** (not cross-region DL inputs) unless European DEM tiles are added later. |

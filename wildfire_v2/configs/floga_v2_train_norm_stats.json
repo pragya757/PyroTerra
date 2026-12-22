@@ -1,0 +1,753 @@
+{
+  "floga_v2_s2_l2a_9band": {
+    "computed_from_split": "train_only",
+    "description": "Expanded FLOGA V2 train-only (34 events, 31 unique SHA-256 scene pairs, pre+post paired valid pixels, zero val/test leakage)",
+    "bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "unique_scene_pairs": 31,
+    "valid_pair_pixels": 60702265,
+    "total_band_observations_pre_plus_post": 121404530,
+    "mean": [
+      0.166353,
+      0.194063,
+      0.209007,
+      0.253072,
+      0.32912,
+      0.35896,
+      0.384038,
+      0.356114,
+      0.274781
+    ],
+    "std": [
+      0.048218,
+      0.054404,
+      0.073319,
+      0.072988,
+      0.079177,
+      0.089875,
+      0.096167,
+      0.105047,
+      0.087268
+    ],
+    "observed_min": [
+      0.0001,
+      0.0,
+      0.0066,
+      0.0001,
+      0.0001,
+      0.0068,
+      0.0138,
+      0.0871,
+      0.076
+    ],
+    "observed_max": [
+      2.3369,
+      2.1576,
+      2.0091,
+      1.9626,
+      1.9195,
+      1.899,
+      1.8587,
+      1.6837,
+      1.6443
+    ],
+    "pct_gt_1_0": [
+      0.0169,
+      0.0161,
+      0.0156,
+      0.0195,
+      0.0146,
+      0.0134,
+      0.0126,
+      0.005,
+      0.0022
+    ],
+    "pct_lt_0_0": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_manifest": "wildfire_v2/results/v22_data_expansion/expanded_event_manifest.csv",
+    "total_train_events": 34,
+    "deduplication_method": "Exact SHA-256 of before/after S2 GeoTIFFs; intersection of companion valid masks excludes sibling label==2 pixels",
+    "shared_scene_companion_pairs": [
+      [
+        "2018/545865_38",
+        "2018/545868_43"
+      ],
+      [
+        "2020/782088_247",
+        "2020/782102_251"
+      ],
+      [
+        "2021/893637_821",
+        "2021/893697_825"
+      ]
+    ],
+    "reflectance_scale_factor": 0.0001,
+    "nodata_value": 65535,
+    "scl_exclude": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      10
+    ],
+    "excludes_sea_nonzero": true,
+    "excludes_label_2": true,
+    "uses_val_or_test_pixels": false
+  },
+  "comparison_only": {
+    "sen2_20_only": {
+      "computed_from_split": "train_only",
+      "description": "Comparison-only: 5 unique sen2_20_mod_500 train pairs",
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "unique_scene_pairs": 5,
+      "valid_pair_pixels": 34721311,
+      "total_band_observations_pre_plus_post": 69442622,
+      "mean": [
+        0.169481,
+        0.19798,
+        0.215786,
+        0.259989,
+        0.33139,
+        0.360195,
+        0.386018,
+        0.36326,
+        0.281693
+      ],
+      "std": [
+        0.05138,
+        0.057753,
+        0.077101,
+        0.076163,
+        0.079225,
+        0.087925,
+        0.09382,
+        0.107177,
+        0.089634
+      ],
+      "observed_min": [
+        0.0001,
+        0.0,
+        0.0066,
+        0.0001,
+        0.0001,
+        0.0068,
+        0.0138,
+        0.0871,
+        0.0907
+      ],
+      "observed_max": [
+        2.1428,
+        1.9608,
+        1.8917,
+        1.8511,
+        1.8318,
+        1.805,
+        1.778,
+        1.6837,
+        1.6315
+      ],
+      "pct_gt_1_0": [
+        0.019,
+        0.017,
+        0.0167,
+        0.0199,
+        0.0184,
+        0.0191,
+        0.0185,
+        0.0074,
+        0.0032
+      ],
+      "pct_lt_0_0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "sen2_60_only": {
+      "computed_from_split": "train_only",
+      "description": "Comparison-only: 26 unique sen2_60_mod_500 train pairs (29 events)",
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "unique_scene_pairs": 26,
+      "valid_pair_pixels": 25980954,
+      "total_band_observations_pre_plus_post": 51961908,
+      "mean": [
+        0.162173,
+        0.188829,
+        0.199947,
+        0.243827,
+        0.326086,
+        0.35731,
+        0.381392,
+        0.346563,
+        0.265544
+      ],
+      "std": [
+        0.043286,
+        0.049091,
+        0.066873,
+        0.067418,
+        0.07901,
+        0.092391,
+        0.099156,
+        0.101347,
+        0.08311
+      ],
+      "observed_min": [
+        0.0101,
+        0.0446,
+        0.048,
+        0.0765,
+        0.0689,
+        0.0682,
+        0.0684,
+        0.0901,
+        0.076
+      ],
+      "observed_max": [
+        2.3369,
+        2.1576,
+        2.0091,
+        1.9626,
+        1.9195,
+        1.899,
+        1.8587,
+        1.6697,
+        1.6443
+      ],
+      "pct_gt_1_0": [
+        0.0141,
+        0.015,
+        0.0142,
+        0.019,
+        0.0096,
+        0.0058,
+        0.0047,
+        0.0017,
+        0.0008
+      ],
+      "pct_lt_0_0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "without_2018_571879_115": {
+      "computed_from_split": "train_only",
+      "description": "Sensitivity-only: 30 unique train pairs (33 events) excluding high-cloud 2018/571879_115",
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "unique_scene_pairs": 30,
+      "valid_pair_pixels": 57255747,
+      "total_band_observations_pre_plus_post": 114511494,
+      "mean": [
+        0.164746,
+        0.192627,
+        0.207368,
+        0.251905,
+        0.329178,
+        0.359269,
+        0.384535,
+        0.354783,
+        0.273012
+      ],
+      "std": [
+        0.046183,
+        0.053017,
+        0.072744,
+        0.072629,
+        0.079662,
+        0.090741,
+        0.097249,
+        0.105885,
+        0.087431
+      ],
+      "observed_min": [
+        0.0001,
+        0.0,
+        0.0066,
+        0.0001,
+        0.0001,
+        0.0068,
+        0.0138,
+        0.0871,
+        0.076
+      ],
+      "observed_max": [
+        2.3369,
+        2.1576,
+        2.0091,
+        1.9626,
+        1.9195,
+        1.899,
+        1.8587,
+        1.6837,
+        1.6443
+      ],
+      "pct_gt_1_0": [
+        0.0074,
+        0.0077,
+        0.0077,
+        0.0105,
+        0.0062,
+        0.0047,
+        0.0045,
+        0.0037,
+        0.0021
+      ],
+      "pct_lt_0_0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "legacy_phase5_floga_s2_l2a_9band": {
+      "computed_from_split": "train_only",
+      "valid_pixels": 48014134,
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "mean": [
+        0.167035,
+        0.197966,
+        0.210191,
+        0.260209,
+        0.350449,
+        0.383174,
+        0.407532,
+        0.365278,
+        0.282643
+      ],
+      "std": [
+        0.051284,
+        0.054463,
+        0.072308,
+        0.066293,
+        0.058747,
+        0.065771,
+        0.066677,
+        0.081599,
+        0.078017
+      ]
+    }
+  },
+  "unique_scene_pairs_audit": [
+    {
+      "representative_event": "2017/501230_16",
+      "companion_events": [
+        "2017/501230_16"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 532629,
+      "before_sha256_prefix": "a0a9dbdd20d26cbd",
+      "after_sha256_prefix": "912d06635814d9fd"
+    },
+    {
+      "representative_event": "2017/506434_86",
+      "companion_events": [
+        "2017/506434_86"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 683461,
+      "before_sha256_prefix": "2578af5f5254d57e",
+      "after_sha256_prefix": "dbea8fc8c7cfa151"
+    },
+    {
+      "representative_event": "2017/506481_93",
+      "companion_events": [
+        "2017/506481_93"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 683767,
+      "before_sha256_prefix": "cb4a8f8431812b01",
+      "after_sha256_prefix": "8b64c099ae031c26"
+    },
+    {
+      "representative_event": "2017/516868_365",
+      "companion_events": [
+        "2017/516868_365"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 2175209,
+      "before_sha256_prefix": "b938b54dc3fd96cd",
+      "after_sha256_prefix": "3ffb04b386c2430e"
+    },
+    {
+      "representative_event": "2017/517631_378",
+      "companion_events": [
+        "2017/517631_378"
+      ],
+      "collection": "sen2_20_mod_500",
+      "b8a_idx_0based_before": 9,
+      "valid_pair_px": 4659885,
+      "before_sha256_prefix": "8415149de2d639ae",
+      "after_sha256_prefix": "595a27297f52cff2"
+    },
+    {
+      "representative_event": "2017/519057_417",
+      "companion_events": [
+        "2017/519057_417"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 2178249,
+      "before_sha256_prefix": "a1ebd27b93072767",
+      "after_sha256_prefix": "2acc9194284bf0ad"
+    },
+    {
+      "representative_event": "2018/545865_38",
+      "companion_events": [
+        "2018/545865_38",
+        "2018/545868_43"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 635204,
+      "before_sha256_prefix": "094f977558ad792d",
+      "after_sha256_prefix": "1f49e3ef041e9ddf"
+    },
+    {
+      "representative_event": "2018/567878_88",
+      "companion_events": [
+        "2018/567878_88"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 301681,
+      "before_sha256_prefix": "988303441f21f6f6",
+      "after_sha256_prefix": "16abd267336b942e"
+    },
+    {
+      "representative_event": "2018/569630_92",
+      "companion_events": [
+        "2018/569630_92"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 196730,
+      "before_sha256_prefix": "7542f3da6138e3df",
+      "after_sha256_prefix": "410cb6710d90ee8c"
+    },
+    {
+      "representative_event": "2018/571879_115",
+      "companion_events": [
+        "2018/571879_115"
+      ],
+      "collection": "sen2_20_mod_500",
+      "b8a_idx_0based_before": 9,
+      "valid_pair_px": 3446518,
+      "before_sha256_prefix": "7b9829248c5fa96a",
+      "after_sha256_prefix": "cdc2f34b697ce265"
+    },
+    {
+      "representative_event": "2019/662350_98",
+      "companion_events": [
+        "2019/662350_98"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 564079,
+      "before_sha256_prefix": "ab977d6c030346cf",
+      "after_sha256_prefix": "53cab63bfa64a235"
+    },
+    {
+      "representative_event": "2019/662850_102",
+      "companion_events": [
+        "2019/662850_102"
+      ],
+      "collection": "sen2_20_mod_500",
+      "b8a_idx_0based_before": 9,
+      "valid_pair_px": 13545882,
+      "before_sha256_prefix": "6cfc635d9fe3c48d",
+      "after_sha256_prefix": "81657efdf9758051"
+    },
+    {
+      "representative_event": "2020/742837_34",
+      "companion_events": [
+        "2020/742837_34"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1592439,
+      "before_sha256_prefix": "fe02fa236dce95cf",
+      "after_sha256_prefix": "06f1aa384fe29826"
+    },
+    {
+      "representative_event": "2020/744130_40",
+      "companion_events": [
+        "2020/744130_40"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1922826,
+      "before_sha256_prefix": "0e4641c2f0cc4230",
+      "after_sha256_prefix": "317442755c192151"
+    },
+    {
+      "representative_event": "2020/766939_86",
+      "companion_events": [
+        "2020/766939_86"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1827881,
+      "before_sha256_prefix": "a59be58d8ea425b8",
+      "after_sha256_prefix": "50b0f889b27b0b04"
+    },
+    {
+      "representative_event": "2020/777338_196",
+      "companion_events": [
+        "2020/777338_196"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 450563,
+      "before_sha256_prefix": "741b72de7192c06b",
+      "after_sha256_prefix": "474da4d4da2cbd47"
+    },
+    {
+      "representative_event": "2020/782088_247",
+      "companion_events": [
+        "2020/782088_247",
+        "2020/782102_251"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1365730,
+      "before_sha256_prefix": "0b99e75574aedf29",
+      "after_sha256_prefix": "b1d703036c451502"
+    },
+    {
+      "representative_event": "2020/786097_329",
+      "companion_events": [
+        "2020/786097_329"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 716947,
+      "before_sha256_prefix": "e2daba5d4094a206",
+      "after_sha256_prefix": "948a94bdbd5c9a01"
+    },
+    {
+      "representative_event": "2020/786481_337",
+      "companion_events": [
+        "2020/786481_337"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1691939,
+      "before_sha256_prefix": "3222f4254bd713c4",
+      "after_sha256_prefix": "89d25a8cc5138613"
+    },
+    {
+      "representative_event": "2020/786861_351",
+      "companion_events": [
+        "2020/786861_351"
+      ],
+      "collection": "sen2_20_mod_500",
+      "b8a_idx_0based_before": 9,
+      "valid_pair_px": 6827758,
+      "before_sha256_prefix": "9f3e2ab70129bb2b",
+      "after_sha256_prefix": "a7344e7d93769c93"
+    },
+    {
+      "representative_event": "2021/868916_210",
+      "companion_events": [
+        "2021/868916_210"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 285190,
+      "before_sha256_prefix": "bd66aa009436b33a",
+      "after_sha256_prefix": "edc05099c051e958"
+    },
+    {
+      "representative_event": "2021/869475_233",
+      "companion_events": [
+        "2021/869475_233"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 793107,
+      "before_sha256_prefix": "1fc2888074a856ce",
+      "after_sha256_prefix": "77d4f3de72d6e4f5"
+    },
+    {
+      "representative_event": "2021/870788_276",
+      "companion_events": [
+        "2021/870788_276"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 380637,
+      "before_sha256_prefix": "fdfa937d82009077",
+      "after_sha256_prefix": "25b5e816879489d2"
+    },
+    {
+      "representative_event": "2021/873612_305",
+      "companion_events": [
+        "2021/873612_305"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 762246,
+      "before_sha256_prefix": "d6a3c444c9d8e0af",
+      "after_sha256_prefix": "adb832be3e066878"
+    },
+    {
+      "representative_event": "2021/876677_405",
+      "companion_events": [
+        "2021/876677_405"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1953887,
+      "before_sha256_prefix": "75dfbedee2a47489",
+      "after_sha256_prefix": "73bb5f0840965de7"
+    },
+    {
+      "representative_event": "2021/876936_416",
+      "companion_events": [
+        "2021/876936_416"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 747531,
+      "before_sha256_prefix": "81d5366d93222cbf",
+      "after_sha256_prefix": "5677423294162cc4"
+    },
+    {
+      "representative_event": "2021/877515_493",
+      "companion_events": [
+        "2021/877515_493"
+      ],
+      "collection": "sen2_20_mod_500",
+      "b8a_idx_0based_before": 9,
+      "valid_pair_px": 6241268,
+      "before_sha256_prefix": "db9fa1c71ea51066",
+      "after_sha256_prefix": "c61fb5171fe8f6d1"
+    },
+    {
+      "representative_event": "2021/880695_614",
+      "companion_events": [
+        "2021/880695_614"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 202699,
+      "before_sha256_prefix": "4def8f7026feff1c",
+      "after_sha256_prefix": "8247cd89aa15b67a"
+    },
+    {
+      "representative_event": "2021/881961_635",
+      "companion_events": [
+        "2021/881961_635"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 358589,
+      "before_sha256_prefix": "77f02594b017be81",
+      "after_sha256_prefix": "c1a4fee9e6daefc4"
+    },
+    {
+      "representative_event": "2021/882005_641",
+      "companion_events": [
+        "2021/882005_641"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1391407,
+      "before_sha256_prefix": "290410e2ef348f60",
+      "after_sha256_prefix": "17d0ceadaac9bf2a"
+    },
+    {
+      "representative_event": "2021/893637_821",
+      "companion_events": [
+        "2021/893637_821",
+        "2021/893697_825"
+      ],
+      "collection": "sen2_60_mod_500",
+      "b8a_idx_0based_before": 10,
+      "valid_pair_px": 1586327,
+      "before_sha256_prefix": "b451e4c8b6491f88",
+      "after_sha256_prefix": "07757a72d2e7c313"
+    }
+  ]
+}

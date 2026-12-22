@@ -1,0 +1,17 @@
+canonical_channel,approx_wavelength_nm,burn2scar_s2_l1c,floga_s2_20m_l2a,floga_s2_60m_l2a,floga_modis_mod09ga,similipal_s2_l2a,similipal_landsat89_l2,similipal_modis_mod09ga,scale_to_refl,nodata_rule,in_common_s2_9band,in_cross_sensor_6band,notes
+Coastal_Aerosol,443,B01 (idx 0),B01 (idx 0),B01 (idx 0),ABSENT,ABSENT,ABSENT,ABSENT,0.0001,"b2s:0 | floga:65535",no,no,Atmospheric aerosol band; omitted from Similipal S2 & L8/9 optical set
+Blue,490,B02 (idx 1),B02 (idx 1),B02 (idx 1),Band 3 (idx 2),B2 (idx 0),SR_B2 (idx 0),sur_refl_b03 (idx 2),0.0001,"b2s:0 | floga_mod:-28672 | others:65535",yes,yes,Common across all 7 raster collections
+Green,560,B03 (idx 2),B03 (idx 2),B03 (idx 2),Band 4 (idx 3),B3 (idx 1),SR_B3 (idx 1),sur_refl_b04 (idx 3),0.0001,"b2s:0 | floga_mod:-28672 | others:65535",yes,yes,Common across all 7 raster collections
+Red,665,B04 (idx 3),B04 (idx 3),B04 (idx 3),Band 1 (idx 0),B4 (idx 2),SR_B4 (idx 2),sur_refl_b01 (idx 0),0.0001,"b2s:0 | floga_mod:-28672 | others:65535",yes,yes,Used for NDVI
+Red_Edge_1,705,B05 (idx 4),B05 (idx 4),B05 (idx 4),ABSENT,B5 (idx 3),ABSENT,ABSENT,0.0001,"b2s:0 | others:65535",yes,no,S2-specific vegetation stress band
+Red_Edge_2,740,B06 (idx 5),B06 (idx 5),B06 (idx 5),ABSENT,B6 (idx 4),ABSENT,ABSENT,0.0001,"b2s:0 | others:65535",yes,no,S2-specific chlorophyll/burn-edge band
+Red_Edge_3,783,B07 (idx 6),B07 (idx 6),B07 (idx 6),ABSENT,B7 (idx 5),ABSENT,ABSENT,0.0001,"b2s:0 | others:65535",yes,no,S2-specific red-edge band
+NIR_Broad,842,B08 (idx 7),ABSENT,ABSENT,ABSENT,B8 (idx 6),ABSENT,ABSENT,0.0001,"b2s:0 | sim:65535",no,no,Absent in FLOGA 20m & 60m; use B8A for consistent S2 NIR
+NIR_Narrow,865,B8A (idx 8),B8A (idx 9),B8A (idx 10),Band 2 (idx 1),B8A (idx 7),SR_B5 (idx 3),sur_refl_b02 (idx 1),0.0001,"b2s:0 | floga_mod:-28672 | others:65535",yes,yes,"VERIFIED directly from headers: B8A is idx 8 (b2s), 9 (FLOGA 20m), 10 (FLOGA 60m), 7 (Similipal S2). Always load by name!"
+Water_Vapour,945,B09 (idx 9),ABSENT,B09 (idx 7),ABSENT,ABSENT,ABSENT,ABSENT,0.0001,"b2s:0 | floga:65535",no,no,Absent in FLOGA 20m & Similipal S2
+Cirrus,1375,B10 (idx 10),ABSENT,ABSENT,ABSENT,ABSENT,ABSENT,ABSENT,0.0001,"b2s:0",no,no,L1C TOA only (dropped in L2A BOA)
+SWIR_1,1610,B11 (idx 11),B11 (idx 7),B11 (idx 8),Band 6 (idx 5),B11 (idx 8),SR_B6 (idx 4),sur_refl_b06 (idx 5),0.0001,"b2s:0 | floga_mod:-28672 | others:65535",yes,yes,Moisture/char sensitive; common across all 7
+SWIR_2,2190,B12 (idx 12),B12 (idx 8),B12 (idx 9),Band 7 (idx 6),B12 (idx 9),SR_B7 (idx 5),sur_refl_b07 (idx 6),0.0001,"b2s:0 | floga_mod:-28672 | others:65535",yes,yes,Used for NBR & dNBR; common across all 7
+MODIS_1240,1240,ABSENT,ABSENT,ABSENT,Band 5 (idx 4),ABSENT,ABSENT,sur_refl_b05 (idx 4),0.0001,"floga_mod:-28672 | sim:65535",no,no,MODIS-specific 1240 nm band
+QA_Cloud,N/A,mask classes 4 & 5,SCL 0-11 (cloud_mask),SCL 0-11 (cloud_mask),MODIS_QC skipped in Phase 1,SCL uint8 (0-11),QA_PIXEL uint16 bits 0-4,state_1km uint16 bits 0-2,1.0,"separate file/band",no,no,NEVER treat FLOGA cloud_mask nonzero as cloud
+Label_Burn,N/A,mask uint8 (2=fresh 3=old 7=older),label uint8 (0/1/2),label uint8 (0/1/2),label uint8 (0/1/2),NO GT (inference only),NO GT (inference only),NO GT (MCD64A1 ref only),1.0,"b2s:255 | floga:exclude 2",no,no,DO NOT conflate label meanings across datasets

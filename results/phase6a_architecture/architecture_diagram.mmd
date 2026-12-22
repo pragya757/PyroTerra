@@ -1,0 +1,55 @@
+flowchart TB
+  subgraph Input["Input Tensor & Mask (B, C_in, H, W)"]
+    X["X: [B, 9, 256, 256] (post-fire S2 9-band)\nor [B, 18, 256, 256] (pre+post S2 stacked)\nValid mask M: [B, 1, 256, 256] (bool)"]
+  end
+
+  subgraph Encoder["Shared 4-Stage Encoder (Conv-BN-ReLU x2 + MaxPool2d)"]
+    E1["Stage 1: Conv2d(C_in -> 32, 3x3) x2\ne1: [B, 32, 256, 256]"]
+    P1["MaxPool2d(2) -> [B, 32, 128, 128]"]
+    E2["Stage 2: Conv2d(32 -> 64, 3x3) x2\ne2: [B, 64, 128, 128]"]
+    P2["MaxPool2d(2) -> [B, 64, 64, 64]"]
+    E3["Stage 3: Conv2d(64 -> 128, 3x3) x2\ne3: [B, 128, 64, 64]"]
+    P3["MaxPool2d(2) -> [B, 128, 32, 32]"]
+    E4["Stage 4: Conv2d(128 -> 256, 3x3) x2\ne4: [B, 256, 32, 32]"]
+    P4["MaxPool2d(2) -> [B, 256, 16, 16]"]
+    E1 --> P1 --> E2 --> P2 --> E3 --> P3 --> E4 --> P4
+  end
+
+  subgraph Bottleneck["Bottleneck"]
+    BN["Conv2d(256 -> 512, 3x3) x2 + Dropout2d(0.2)\nb: [B, 512, 16, 16]"]
+  end
+
+  subgraph DecBurn["Task Decoder 1: Burned-Area Segmentation (SUPPORTED: burn2scar & FLOGA)"]
+    DB4["Up(512->256) + cat(e4) -> 512 -> Conv x2 -> [B, 256, 32, 32]"]
+    DB3["Up(256->128) + cat(e3) -> 256 -> Conv x2 -> [B, 128, 64, 64]"]
+    DB2["Up(128->64) + cat(e2) -> 128 -> Conv x2 -> [B, 64, 128, 128]"]
+    DB1["Up(64->32) + cat(e1) -> 64 -> Conv x2 -> [B, 32, 256, 256]"]
+    OB["Conv1x1(32 -> 1) + Sigmoid\nburn_prob: [B, 1, 256, 256]"]
+    DB4 --> DB3 --> DB2 --> DB1 --> OB
+  end
+
+  subgraph DecAge["Task Decoder 2: Post-Fire Scar-Age Class (OPTIONAL: burn2scar ONLY)"]
+    DA4["Up(512->256) + cat(e4) -> 512 -> Conv x2 -> [B, 256, 32, 32]"]
+    DA3["Up(256->128) + cat(e3) -> 256 -> Conv x2 -> [B, 128, 64, 64]"]
+    DA2["Up(128->64) + cat(e2) -> 128 -> Conv x2 -> [B, 64, 128, 128]"]
+    DA1["Up(64->32) + cat(e1) -> 64 -> Conv x2 -> [B, 32, 256, 256]"]
+    OA["Conv1x1(32 -> 4) + Softmax\nscar_age_prob: [B, 4, 256, 256]\n(0=clear, 1=fresh, 2=old, 3=older)"]
+    DA4 --> DA3 --> DA2 --> DA1 --> OA
+  end
+
+  subgraph Future["Unsupported Tasks (NO Dummy Heads Created)"]
+    F1["Severity (CBI): NOT SUPPORTED (no independent GT)\nVegetation Impact: NOT SUPPORTED (no independent GT)\nVegetation Recovery: NOT SUPPORTED (no multi-year field GT)"]
+  end
+
+  X --> E1
+  P4 --> BN
+  BN --> DB4
+  BN --> DA4
+  E4 -. "skip e4 [B,256,32,32]" .-> DB4
+  E3 -. "skip e3 [B,128,64,64]" .-> DB3
+  E2 -. "skip e2 [B,64,128,128]" .-> DB2
+  E1 -. "skip e1 [B,32,256,256]" .-> DB1
+  E4 -. "skip e4" .-> DA4
+  E3 -. "skip e3" .-> DA3
+  E2 -. "skip e2" .-> DA2
+  E1 -. "skip e1" .-> DA1

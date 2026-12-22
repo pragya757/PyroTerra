@@ -1,0 +1,107 @@
+{
+  "distinct_fires": 300,
+  "original_fires": 8,
+  "phase1_new_fires": 292,
+  "total_tiles": 600,
+  "total_geotiffs_expected": 1800,
+  "valid_image_mask_pairs": 597,
+  "missing_files": [],
+  "corrupted_tiles": [],
+  "shape_mismatches": [],
+  "crs_mismatches": [],
+  "nan_inf_files": [],
+  "image_shapes": [
+    "(13, 256, 256)"
+  ],
+  "image_dtypes": [
+    "uint16"
+  ],
+  "image_res_m": [
+    "(10.0, 10.0)"
+  ],
+  "image_epsgs": [
+    32628,
+    32629,
+    32630,
+    32631,
+    32632,
+    32633,
+    32634,
+    32635
+  ],
+  "image_nodatas": [
+    "0.0"
+  ],
+  "band_descriptions": [
+    "('B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08', 'B8A', 'B09', 'B10', 'B11', 'B12')"
+  ],
+  "image_value_range": [
+    0,
+    19247
+  ],
+  "mask_dtypes": [
+    "uint8"
+  ],
+  "mask_nodatas": [
+    "255.0"
+  ],
+  "age_range_days": [
+    0,
+    2878
+  ],
+  "fires_by_country": {
+    "EL": 75,
+    "ES": 75,
+    "FR": 75,
+    "IT": 75
+  },
+  "fires_by_year": {
+    "2020": 49,
+    "2021": 45,
+    "2022": 49,
+    "2023": 41,
+    "2024": 41,
+    "2025": 41,
+    "2026": 34
+  },
+  "fires_by_split": {
+    "test": 60,
+    "train": 180,
+    "val": 60
+  },
+  "tiles_by_split": {
+    "test": 120,
+    "train": 360,
+    "val": 120
+  },
+  "area_ha_min_median_max": [
+    5.0,
+    43.0,
+    1792.0
+  ],
+  "mask_pixel_counts": {
+    "0": 28796161,
+    "2": 3100646,
+    "3": 3265989,
+    "4": 107798,
+    "5": 37195,
+    "6": 719146,
+    "7": 2821231,
+    "255": 473434
+  },
+  "mask_pixel_pct": {
+    "0": 73.232,
+    "2": 7.885,
+    "3": 8.306,
+    "4": 0.274,
+    "5": 0.095,
+    "6": 1.829,
+    "7": 7.175,
+    "255": 1.204
+  },
+  "total_pixels": 39321600,
+  "tiles_with_fresh_burn_2": 312,
+  "tiles_with_fresh_or_old_2_3": 597,
+  "tiles_with_any_burn_2_3_7": 597,
+  "tiles_with_cloud_or_shadow_4_5": 33
+}

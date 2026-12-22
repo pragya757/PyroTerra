@@ -1,0 +1,97 @@
+{
+  "status": "COMPLETE_PASS",
+  "generated_by": "wildfire_v2/notebooks/12_v23_terrain_validation.ipynb",
+  "events_validated": 46,
+  "events_passed": 46,
+  "split_counts": {
+    "train": 34,
+    "val": 10,
+    "test": 2
+  },
+  "locked_test_events": [
+    "2019/637342_48",
+    "2021/887929_754"
+  ],
+  "test_labels_read": false,
+  "sources": {
+    "dem": "COPERNICUS/DEM/GLO30_2024_1",
+    "native_dem_res_m": 30.0,
+    "hydrobasins": "WWF/HydroSHEDS/v1/Basins/hybas_12"
+  },
+  "coverage_summary": {
+    "dem_valid_pct_min": 84.56,
+    "dem_valid_pct_median": 100.0,
+    "dem_valid_pct_max": 100.0,
+    "hydro_valid_pct_min": 1.765,
+    "hydro_valid_pct_median": 28.821,
+    "hydro_valid_pct_max": 100.0,
+    "total_watershed_polygon_overlap_px": 0,
+    "elev_min_m": -10.41,
+    "elev_max_m": 2615.8,
+    "slope_max_deg": 75.56
+  },
+  "normalization": {
+    "output_path": "wildfire_v2/configs/floga_v23_terrain_norm_stats.json",
+    "key": "floga_v23_terrain_5band_land_only",
+    "computed_from_split": "train_only",
+    "uses_val_or_test_pixels": false,
+    "unique_train_grids": 21,
+    "land_valid_pixels": 91635564,
+    "bands": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "relative_elevation"
+    ],
+    "mean": [
+      341.396804,
+      11.529684,
+      -0.000149,
+      0.012617,
+      0.598497
+    ],
+    "std": [
+      377.839279,
+      9.795576,
+      0.654421,
+      0.673186,
+      47.379691
+    ],
+    "aspect_in_unit_range": true,
+    "hybas_id_normalized": false
+  },
+  "storage_gib": {
+    "raw_dem_30m": 2.424,
+    "raw_hydrobasins_geojson": 0.006,
+    "aligned_46_events": 2.367,
+    "total_v23_terrain": 4.797
+  },
+  "protected_hashes_unchanged": {
+    "datasets/phase5_patches/norm_stats.json": {
+      "expected": "94a74dba6ff8d58b38810c93dd221022a3aeafa504b29404967f7ad9a7fdb373",
+      "actual": "94a74dba6ff8d58b38810c93dd221022a3aeafa504b29404967f7ad9a7fdb373",
+      "match": true
+    },
+    "results/phase5b_patch_manifest.csv": {
+      "expected": "d0d31541759b6bcdc2245528362cdb29af1c4b38e1a71cb5a0bd988376141875",
+      "actual": "d0d31541759b6bcdc2245528362cdb29af1c4b38e1a71cb5a0bd988376141875",
+      "match": true
+    },
+    "wildfire_v2/configs/dataset_pointers.json": {
+      "expected": "8d825cb32781d96f10cb5cb576189af7dede8ef24499c299dc2acbba3279c397",
+      "actual": "8d825cb32781d96f10cb5cb576189af7dede8ef24499c299dc2acbba3279c397",
+      "match": true
+    },
+    "wildfire_v2/configs/floga_v2_train_norm_stats.json": {
+      "expected": "de85797904ee2b434cd607cb4ac8318577de3e13f03efa47fbec9e5ac5493f03",
+      "actual": "de85797904ee2b434cd607cb4ac8318577de3e13f03efa47fbec9e5ac5493f03",
+      "match": true
+    },
+    "wildfire_v2/results/v22_data_expansion/expanded_event_manifest.csv": {
+      "expected": "110030964c9129f91f1c1a48076a7a19b9abda3cf550754bb99fa8e2befa21ea",
+      "actual": "110030964c9129f91f1c1a48076a7a19b9abda3cf550754bb99fa8e2befa21ea",
+      "match": true
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "phase": "6B.3_experiment_design_proposal",
+  "status": "awaiting_approval_no_training_started",
+  "test_split_policy": "strictly_locked_never_loaded_or_evaluated",
+  "burn2scar_policy": "excluded_from_phase_6b3",
+  "shared_fixed_config": {
+    "model_name": "MultiTaskUNet",
+    "mode": "floga_1task_burn",
+    "in_channels": 18,
+    "channel_order": "pre:[B02..B12] (0..8); post:[B02..B12] (9..17)",
+    "input_size": [256, 256],
+    "base_filters": 32,
+    "norm": "batch",
+    "dropout": 0.2,
+    "upsample_mode": "conv_transpose",
+    "norm_stats_key": "floga_s2_l2a_9band",
+    "norm_stats_split": "train_only",
+    "loss": "MaskedMultiTaskLoss (0.5 * WeightedBCE + 0.5 * (1 - SoftDice); skip Dice on zero-pos)",
+    "dice_weight": 0.5,
+    "lambda_burn": 1.0,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 4,
+    "num_workers": 0,
+    "max_epochs": 50,
+    "lr_scheduler": {
+      "name": "ReduceLROnPlateau",
+      "mode": "max",
+      "monitor": "val_pooled_pr_auc_continuous",
+      "factor": 0.5,
+      "patience": 6,
+      "min_lr": 1e-06
+    },
+    "early_stopping": {
+      "monitor": "val_pooled_pr_auc_continuous",
+      "mode": "max",
+      "patience": 15,
+      "min_delta": 0.0001,
+      "warmup_epochs": 10
+    },
+    "checkpoint_selection": {
+      "primary": "best_pr_auc.pth (highest val pooled continuous PR-AUC)",
+      "diagnostic": "best_macro_pr_auc.pth (highest mean PR-AUC across 4 burn-present val events)",
+      "final": "last_model.pth"
+    },
+    "post_run_val_threshold_sweep": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.92, 0.94, 0.95, 0.96, 0.98],
+    "device": "mps_if_available_else_cpu",
+    "determinism": "random/numpy/torch/DataLoader generator seeded; torch.use_deterministic_algorithms(True, warn_only=True); MPS index_put_with_accumulate_mps nondeterminism warning documented",
+    "train_events_count": 9,
+    "train_patches_count": 208,
+    "val_events_count": 5,
+    "val_valid_patches_count": 197,
+    "val_cloud_only_event": "2020/743489_37 (0 valid burned px; report FP and FP rate only)",
+    "val_burn_present_events": ["2017/499999_8", "2020/786775_345", "2020/794018_404", "2021/869091_219"],
+    "est_seconds_per_epoch_mps": 19.0
+  },
+  "experiments": {
+    "stage_1_pos_weight_ablation": [
+      {"run_id": "E1_pw1.0", "burn_pos_weight": 1.0, "sampler": "uniform_shuffle", "augmentation": "none", "seed": 42, "changed_variable": "burn_pos_weight"},
+      {"run_id": "E2_pw3.0", "burn_pos_weight": 3.0, "sampler": "uniform_shuffle", "augmentation": "none", "seed": 42, "changed_variable": "burn_pos_weight"},
+      {"run_id": "E3_pw5.0", "burn_pos_weight": 5.0, "sampler": "uniform_shuffle", "augmentation": "none", "seed": 42, "changed_variable": "burn_pos_weight"},
+      {"run_id": "E4_pw10.956", "burn_pos_weight": 10.95633, "sampler": "uniform_shuffle", "augmentation": "none", "seed": 42, "changed_variable": "burn_pos_weight"}
+    ],
+    "stage_2_sampling_ablation": [
+      {"run_id": "S1_strat_pos1", "burn_pos_weight": "STAGE1_WINNER", "sampler": "stratified_1pos_3neg_per_batch", "augmentation": "none", "seed": 42, "changed_variable": "sampler"},
+      {"run_id": "S2_event_bal_pos1", "burn_pos_weight": "STAGE1_WINNER", "sampler": "stratified_1pos_3neg_event_balanced_pos", "augmentation": "none", "seed": 42, "changed_variable": "sampler"}
+    ],
+    "stage_3_aug_and_multiseed": [
+      {"run_id": "A1_d4_aug", "burn_pos_weight": "STAGE1_WINNER", "sampler": "STAGE2_WINNER", "augmentation": "d4_flips_rot90", "seed": 42, "changed_variable": "augmentation"},
+      {"run_id": "R_seed123", "burn_pos_weight": "STAGE1_WINNER", "sampler": "STAGE2_WINNER", "augmentation": "STAGE3_WINNER", "seed": 123, "changed_variable": "seed"},
+      {"run_id": "R_seed2024", "burn_pos_weight": "STAGE1_WINNER", "sampler": "STAGE2_WINNER", "augmentation": "STAGE3_WINNER", "seed": 2024, "changed_variable": "seed"}
+    ]
+  },
+  "required_metrics_reported": [
+    "val_pooled_pr_auc_continuous",
+    "val_macro_4event_pr_auc_continuous",
+    "val_60m_pooled_pr_auc_continuous",
+    "val_per_event_pr_auc_continuous",
+    "val_pooled_dice_f1_iou_precision_recall_at_0.50_and_best_thr",
+    "val_per_event_dice_f1_iou_precision_recall_at_best_thr",
+    "val_confusion_matrix_tp_fp_tn_fn",
+    "val_2020_743489_37_fp_and_fp_rate"
+  ],
+  "estimated_total_runtime_minutes_mps": {
+    "stage_1_4runs": "40-64",
+    "stage_2_2runs": "20-32",
+    "stage_3_3runs": "30-48"
+  }
+}

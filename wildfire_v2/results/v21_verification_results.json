@@ -1,0 +1,24 @@
+{
+  "phase": "V2.0_and_V2.1_verification",
+  "tests_run": 7,
+  "tests_passed": 7,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "test_split_accessed_for_selection": false,
+  "training_performed": false,
+  "downloads_performed": false,
+  "final_architectures_implemented": false,
+  "legacy_isolation": {
+    "legacy_datasets_exists": true,
+    "legacy_floga_exists": true,
+    "legacy_burn2scar_exists": true,
+    "legacy_similipal_exists": true,
+    "legacy_phase5_patches_exists": true,
+    "legacy_phase6b4_report_exists": true,
+    "legacy_best_pilot_ckpt_exists": true,
+    "legacy_stage3_dir_exists": true,
+    "v2_has_no_copied_datasets_dir": true,
+    "v2_total_size_mb": 0.432
+  }
+}

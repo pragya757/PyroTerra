@@ -1,0 +1,269 @@
+{
+  "phase": "6A.2_verification_no_training",
+  "torch_version": "2.16.0",
+  "mps_available": true,
+  "trained": false,
+  "all_checks_passed": true,
+  "checks": {
+    "scar_age_mapping_exact": true,
+    "scar_age_rejects_unknown_raw_code": true,
+    "loss_rejects_unmapped_raw_mask_7": true,
+    "burn2scar_all597_ignored_codes_excluded": true,
+    "norm_stats_train_only_and_separate": true,
+    "floga_18ch_pre_before_post_exact": true,
+    "input_contract_negative_guards": true,
+    "config_matches_computed_train_weights": true,
+    "weights_refuse_val_and_test": true,
+    "invalid_and_padded_zeroed_after_norm": true,
+    "normalize_and_mask_handles_nan_invalid": true,
+    "zero_positive_burn_skips_dice": true,
+    "empty_valid_safe_even_with_nan_inf_logits": true,
+    "nan_at_invalid_pixels_zero_grad_no_leak": true,
+    "direct_loss_shape_and_empty_dict_guards": true,
+    "architecture_preserved_and_real_batch_fwd_bwd_ok": true,
+    "unsupported_task_guards_preserved": true
+  },
+  "details": {
+    "burn2scar_full_scan": {
+      "split_tile_counts": {
+        "train": 359,
+        "val": 120,
+        "test": 118
+      },
+      "water_code6_leaked_px": 0,
+      "any_ignored_code_leaked_px": 0,
+      "age_out_of_range_or_unmasked_px": 0
+    },
+    "input_contract_negative_guards": {
+      "burn2scar_wrong_norm_key": true,
+      "floga_wrong_norm_key": true,
+      "floga_swapped_post_bands": true,
+      "burn2scar_wrong_channels": true,
+      "floga_wrong_channels": true
+    },
+    "burn2scar_train_weights": {
+      "computed_from_split": "train_only",
+      "num_patches": 359,
+      "ignored_raw_codes": [
+        1,
+        4,
+        5,
+        6,
+        255
+      ],
+      "ignored_raw_pixel_counts": {
+        "1": 0,
+        "4": 82503,
+        "5": 25784,
+        "6": 416755,
+        "255": 152260
+      },
+      "valid_pixels_total": 22849964,
+      "burn_neg_px": 16617453,
+      "burn_pos_px": 6232511,
+      "burn_pos_frac": 0.272758,
+      "burn_pos_weight_raw": 2.666253,
+      "burn_pos_weight_sqrt": 1.632867,
+      "scar_age_class_names": [
+        "non_burn",
+        "fresh_burn_0_90d",
+        "old_burn_91_365d",
+        "older_burn_gt_365d"
+      ],
+      "scar_age_class_counts": [
+        16617453,
+        2061430,
+        2148894,
+        2022187
+      ],
+      "scar_age_class_fracs": [
+        0.727242,
+        0.090216,
+        0.094044,
+        0.088498
+      ],
+      "scar_age_weights_inv_freq": [
+        0.343765,
+        2.77113,
+        2.65834,
+        2.824907
+      ]
+    },
+    "floga_train_weights": {
+      "computed_from_split": "train_only",
+      "sampling_strategy": "positive_patch_aware_stride128_plus_fire_centered_with_3to1_land_negatives",
+      "num_patches": 208,
+      "pos_patches": 52,
+      "neg_patches": 156,
+      "valid_pixels_total": 9326948,
+      "burn_neg_px": 9249892,
+      "burn_pos_px": 77056,
+      "label2_ignored_px": 89923,
+      "burn_pos_frac": 0.008262,
+      "burn_pos_weight_raw": 120.041165,
+      "burn_pos_weight_sqrt": 10.95633
+    },
+    "floga_eval_patch_counts": {
+      "val_valid_gt0": 197,
+      "val_dropped_empty": 345,
+      "test_valid_gt0": 426,
+      "test_dropped_empty": 119
+    },
+    "dataloader_spot_check": {
+      "burn2scar_sample_patch": "effis_179398__2022-02-09T10-59-18",
+      "burn2scar_image_shape": [
+        9,
+        256,
+        256
+      ],
+      "burn2scar_burn_shape": [
+        1,
+        256,
+        256
+      ],
+      "burn2scar_scar_age_shape": [
+        256,
+        256
+      ],
+      "burn2scar_scar_age_unique": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "burn2scar_invalid_max_abs_after_norm": 0.0,
+      "floga_padded_val_patch": "2017_499999_8_60m_y0_x0",
+      "floga_image_shape": [
+        18,
+        256,
+        256
+      ],
+      "floga_invalid_max_abs_after_norm": 0.0
+    },
+    "zero_positive_burn_tests": {
+      "0.0": {
+        "loss_burn": 0.69314718,
+        "expected_bce_only": 0.69314718,
+        "exact_match": true,
+        "grad_finite": true
+      },
+      "-10.0": {
+        "loss_burn": 4.578e-05,
+        "expected_bce_only": 4.578e-05,
+        "exact_match": true,
+        "grad_finite": true
+      },
+      "-20.0": {
+        "loss_burn": 0.0,
+        "expected_bce_only": 0.0,
+        "exact_match": true,
+        "grad_finite": true
+      }
+    },
+    "empty_valid_tests": {
+      "finite": {
+        "loss_burn": 0.0,
+        "loss_scar_age": 0.0,
+        "loss_total": 0.0,
+        "burn_grad_finite_zero": true,
+        "age_grad_finite_zero": true
+      },
+      "nan": {
+        "loss_burn": 0.0,
+        "loss_scar_age": 0.0,
+        "loss_total": 0.0,
+        "burn_grad_finite_zero": true,
+        "age_grad_finite_zero": true
+      },
+      "inf": {
+        "loss_burn": 0.0,
+        "loss_scar_age": 0.0,
+        "loss_total": 0.0,
+        "burn_grad_finite_zero": true,
+        "age_grad_finite_zero": true
+      }
+    },
+    "nan_invalid_pixel_test": {
+      "losses": {
+        "loss_burn": 0.870938,
+        "loss_scar_age": 1.783268,
+        "loss_total": 1.762572
+      },
+      "burn_grad_at_nan": 0.0,
+      "age_grad_at_nan": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "real_batch_runs": [
+      {
+        "mode": "burn2scar_2task_real_batch",
+        "device": "cpu",
+        "total_params": 10813701,
+        "input_shape": [
+          2,
+          9,
+          256,
+          256
+        ],
+        "losses": {
+          "loss_burn": 0.823175,
+          "loss_scar_age": 1.548453,
+          "loss_total": 1.597402
+        },
+        "all_grads_finite": true
+      },
+      {
+        "mode": "floga_1task_real_batch",
+        "device": "cpu",
+        "total_params": 7767361,
+        "input_shape": [
+          2,
+          18,
+          256,
+          256
+        ],
+        "losses": {
+          "loss_burn": 0.729508,
+          "loss_total": 0.729508
+        },
+        "all_grads_finite": true
+      },
+      {
+        "mode": "burn2scar_2task_real_batch",
+        "device": "mps",
+        "total_params": 10813701,
+        "input_shape": [
+          2,
+          9,
+          256,
+          256
+        ],
+        "losses": {
+          "loss_burn": 0.825215,
+          "loss_scar_age": 1.455313,
+          "loss_total": 1.552871
+        },
+        "all_grads_finite": true
+      },
+      {
+        "mode": "floga_1task_real_batch",
+        "device": "mps",
+        "total_params": 7767361,
+        "input_shape": [
+          2,
+          18,
+          256,
+          256
+        ],
+        "losses": {
+          "loss_burn": 0.691477,
+          "loss_total": 0.691477
+        },
+        "all_grads_finite": true
+      }
+    ]
+  }
+}

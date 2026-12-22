@@ -1,0 +1,102 @@
+{
+  "model_name": "MultiTaskUNet",
+  "phase": "6A.2_scientifically_corrected_untrained",
+  "in_channels": 9,
+  "canonical_input_bands": ["Blue", "Green", "Red", "RE1", "RE2", "RE3", "NIR_Narrow", "SWIR1", "SWIR2"],
+  "sentinel2_band_ids": ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"],
+  "input_spatial_size": [256, 256],
+  "base_filters": 32,
+  "encoder_filters": [32, 64, 128, 256],
+  "bottleneck_filters": 512,
+  "kernel_size": 3,
+  "padding": 1,
+  "norm": "batch",
+  "activation": "relu",
+  "dropout": 0.2,
+  "upsample_mode": "conv_transpose",
+  "active_tasks_default_burn2scar_multitask": ["burn", "scar_age"],
+  "active_tasks_floga_binary_mode": ["burn"],
+  "dataset_specs": {
+    "burn2scar": {
+      "in_channels": 9,
+      "processing_level": "Sentinel-2 L1C TOA",
+      "band_order": ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"],
+      "norm_stats_key": "burn2scar_s2_l1c_9band",
+      "invalid_pixel_fill_after_norm": 0.0,
+      "raw_to_scar_age_map": {
+        "0": 0,
+        "2": 1,
+        "3": 2,
+        "7": 3
+      },
+      "ignored_raw_codes": [1, 4, 5, 6, 255],
+      "water_policy": "ignored_code_6",
+      "ignore_index": -100,
+      "train_only_weights": {
+        "computed_from_split": "train_only",
+        "num_patches": 359,
+        "valid_pixels_total": 22849964,
+        "burn_neg_px": 16617453,
+        "burn_pos_px": 6232511,
+        "burn_pos_weight_raw": 2.666253,
+        "burn_pos_weight_sqrt": 1.632867,
+        "scar_age_class_counts": [16617453, 2061430, 2148894, 2022187],
+        "scar_age_weights_inv_freq": [0.343765, 2.77113, 2.65834, 2.824907]
+      }
+    },
+    "floga": {
+      "in_channels": 18,
+      "processing_level": "Sentinel-2 L2A BOA",
+      "channel_order": {
+        "pre_fire_0_to_8": ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"],
+        "post_fire_9_to_17": ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"]
+      },
+      "norm_stats_key": "floga_s2_l2a_9band",
+      "invalid_pixel_fill_after_norm": 0.0,
+      "ignored_label_values": [2],
+      "sampling_strategy": "positive_patch_aware_stride128_plus_fire_centered_with_3to1_land_negatives",
+      "train_only_weights": {
+        "computed_from_split": "train_only",
+        "num_patches": 208,
+        "pos_patches": 52,
+        "neg_patches": 156,
+        "valid_pixels_total": 9326948,
+        "burn_neg_px": 9249892,
+        "burn_pos_px": 77056,
+        "label2_ignored_px": 89923,
+        "burn_pos_weight_raw": 120.041165,
+        "burn_pos_weight_sqrt": 10.95633
+      },
+      "pos_weight_note": "120.041165 matches the effective 208-patch train DataLoader stream; sqrt(120.04)=10.95633 is recommended as a damped starting point for BCE+Dice tuning on val PR-AUC/Dice."
+    }
+  },
+  "task_specs": {
+    "burn": {
+      "out_channels": 1,
+      "activation": "sigmoid",
+      "supported_datasets": ["burn2scar", "floga_s2"],
+      "loss": "weighted_bce_plus_soft_dice_masked_skip_dice_on_zero_pos",
+      "default_lambda": 1.0,
+      "dice_weight": 0.5,
+      "threshold": 0.5
+    },
+    "scar_age": {
+      "out_channels": 4,
+      "classes": ["non_burn", "fresh_burn_0_90d", "old_burn_91_365d", "older_burn_gt_365d"],
+      "ignored_raw_codes": [1, 4, 5, 6, 255],
+      "ignore_index": -100,
+      "activation": "softmax",
+      "supported_datasets": ["burn2scar_only"],
+      "loss": "masked_weighted_cross_entropy_boolean_indexed",
+      "default_lambda": 0.5,
+      "note": "EFFIS date-age class ONLY; NOT burn severity (CBI) or vegetation recovery! Water (6) is explicitly ignored."
+    }
+  },
+  "unsupported_future_tasks": {
+    "burn_severity": "No independent field CBI / burn-severity GT; dNBR thresholding would be circular.",
+    "vegetation_impact": "No independent field canopy/biomass loss GT; dNDVI would be circular.",
+    "vegetation_recovery": "No multi-year field recovery GT; burn2scar old/older classes are date-age only."
+  },
+  "seed": 42,
+  "trained": false
+}

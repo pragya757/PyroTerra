@@ -1,0 +1,2643 @@
+{
+  "burn2scar": {
+    "files_checked": 48,
+    "missing": [],
+    "corrupted": [],
+    "image_shapes": [
+      "(13, 256, 256)"
+    ],
+    "image_dtypes": [
+      "('uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16', 'uint16')"
+    ],
+    "image_res_m": [
+      "(10.0, 10.0)"
+    ],
+    "image_epsgs": [
+      32629,
+      32630,
+      32631,
+      32632,
+      32633,
+      32634,
+      32635
+    ],
+    "mask_pixel_counts": {
+      "0": 746396,
+      "2": 73990,
+      "3": 84405,
+      "6": 54051,
+      "7": 89734
+    },
+    "age_range_days": [
+      0,
+      1558
+    ],
+    "details": [
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179773/2022-03-22T10-28-13/effis_179773_2022-03-22T10-28-13_s2.tif",
+        "size_bytes": 1236540,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32632",
+        "epsg": 32632,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          604140.0,
+          5075150.0,
+          606700.0,
+          5077710.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 14,
+        "max": 8837,
+        "role": "image",
+        "fire_id": "effis_179773",
+        "country": "IT",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179773/2022-03-22T10-28-13/effis_179773_2022-03-22T10-28-13_mask.tif",
+        "size_bytes": 3143,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32632",
+        "epsg": 32632,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          604140.0,
+          5075150.0,
+          606700.0,
+          5077710.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 6,
+        "unique_values": {
+          "0": 45712,
+          "2": 19718,
+          "6": 106
+        },
+        "role": "mask",
+        "fire_id": "effis_179773",
+        "country": "IT",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179773/2022-03-22T10-28-13/effis_179773_2022-03-22T10-28-13_age.tif",
+        "size_bytes": 2510,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32632",
+        "epsg": 32632,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          604140.0,
+          5075150.0,
+          606700.0,
+          5077710.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 54,
+        "unique_values": {
+          "0": 45818,
+          "54": 19718
+        },
+        "role": "age",
+        "fire_id": "effis_179773",
+        "country": "IT",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179773/2022-10-18T10-28-12/effis_179773_2022-10-18T10-28-12_s2.tif",
+        "size_bytes": 1142960,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32632",
+        "epsg": 32632,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          604140.0,
+          5075150.0,
+          606700.0,
+          5077710.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 5,
+        "max": 5643,
+        "role": "image",
+        "fire_id": "effis_179773",
+        "country": "IT",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179773/2022-10-18T10-28-12/effis_179773_2022-10-18T10-28-12_mask.tif",
+        "size_bytes": 3045,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32632",
+        "epsg": 32632,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          604140.0,
+          5075150.0,
+          606700.0,
+          5077710.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 3,
+        "unique_values": {
+          "0": 45818,
+          "3": 19718
+        },
+        "role": "mask",
+        "fire_id": "effis_179773",
+        "country": "IT",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179773/2022-10-18T10-28-12/effis_179773_2022-10-18T10-28-12_age.tif",
+        "size_bytes": 2610,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32632",
+        "epsg": 32632,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          604140.0,
+          5075150.0,
+          606700.0,
+          5077710.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 264,
+        "unique_values": {
+          "0": 45818,
+          "264": 19718
+        },
+        "role": "age",
+        "fire_id": "effis_179773",
+        "country": "IT",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_181829/2022-04-27T09-59-39/effis_181829_2022-04-27T09-59-39_s2.tif",
+        "size_bytes": 1173536,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32633",
+        "epsg": 32633,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          580510.0,
+          4374180.0,
+          583070.0,
+          4376740.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 7,
+        "max": 5553,
+        "role": "image",
+        "fire_id": "effis_181829",
+        "country": "IT",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_181829/2022-04-27T09-59-39/effis_181829_2022-04-27T09-59-39_mask.tif",
+        "size_bytes": 4822,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32633",
+        "epsg": 32633,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          580510.0,
+          4374180.0,
+          583070.0,
+          4376740.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 54934,
+          "2": 7882,
+          "3": 1112,
+          "7": 1608
+        },
+        "role": "mask",
+        "fire_id": "effis_181829",
+        "country": "IT",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_181829/2022-04-27T09-59-39/effis_181829_2022-04-27T09-59-39_age.tif",
+        "size_bytes": 2254,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32633",
+        "epsg": 32633,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          580510.0,
+          4374180.0,
+          583070.0,
+          4376740.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 606,
+        "unique_values": {
+          "0": 54934,
+          "46": 7882,
+          "256": 1112,
+          "606": 1608
+        },
+        "role": "age",
+        "fire_id": "effis_181829",
+        "country": "IT",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_181829/2022-08-15T09-59-49/effis_181829_2022-08-15T09-59-49_s2.tif",
+        "size_bytes": 1150362,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32633",
+        "epsg": 32633,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          580510.0,
+          4374180.0,
+          583070.0,
+          4376740.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 15969,
+        "role": "image",
+        "fire_id": "effis_181829",
+        "country": "IT",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_181829/2022-08-15T09-59-49/effis_181829_2022-08-15T09-59-49_mask.tif",
+        "size_bytes": 4732,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32633",
+        "epsg": 32633,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          580510.0,
+          4374180.0,
+          583070.0,
+          4376740.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 54934,
+          "3": 7882,
+          "7": 2720
+        },
+        "role": "mask",
+        "fire_id": "effis_181829",
+        "country": "IT",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_181829/2022-08-15T09-59-49/effis_181829_2022-08-15T09-59-49_age.tif",
+        "size_bytes": 2264,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32633",
+        "epsg": 32633,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          580510.0,
+          4374180.0,
+          583070.0,
+          4376740.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 716,
+        "unique_values": {
+          "0": 54934,
+          "156": 7882,
+          "366": 1112,
+          "716": 1608
+        },
+        "role": "age",
+        "fire_id": "effis_181829",
+        "country": "IT",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179509/2022-01-24T11-29-18/effis_179509_2022-01-24T11-29-18_s2.tif",
+        "size_bytes": 1100011,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          273220.0,
+          4766980.0,
+          275780.0,
+          4769540.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 10581,
+        "role": "image",
+        "fire_id": "effis_179509",
+        "country": "ES",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179509/2022-01-24T11-29-18/effis_179509_2022-01-24T11-29-18_mask.tif",
+        "size_bytes": 5066,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          273220.0,
+          4766980.0,
+          275780.0,
+          4769540.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 54685,
+          "2": 8330,
+          "3": 979,
+          "7": 1542
+        },
+        "role": "mask",
+        "fire_id": "effis_179509",
+        "country": "ES",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179509/2022-01-24T11-29-18/effis_179509_2022-01-24T11-29-18_age.tif",
+        "size_bytes": 2548,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          273220.0,
+          4766980.0,
+          275780.0,
+          4769540.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1081,
+        "unique_values": {
+          "0": 54685,
+          "9": 6927,
+          "21": 132,
+          "25": 1271,
+          "302": 979,
+          "1081": 1542
+        },
+        "role": "age",
+        "fire_id": "effis_179509",
+        "country": "ES",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179509/2022-07-10T11-19-32/effis_179509_2022-07-10T11-19-32_s2.tif",
+        "size_bytes": 1111171,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          273220.0,
+          4766980.0,
+          275780.0,
+          4769540.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 7,
+        "max": 6449,
+        "role": "image",
+        "fire_id": "effis_179509",
+        "country": "ES",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179509/2022-07-10T11-19-32/effis_179509_2022-07-10T11-19-32_mask.tif",
+        "size_bytes": 5532,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          273220.0,
+          4766980.0,
+          275780.0,
+          4769540.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 48812,
+          "3": 14870,
+          "7": 1854
+        },
+        "role": "mask",
+        "fire_id": "effis_179509",
+        "country": "ES",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179509/2022-07-10T11-19-32/effis_179509_2022-07-10T11-19-32_age.tif",
+        "size_bytes": 3114,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          273220.0,
+          4766980.0,
+          275780.0,
+          4769540.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1248,
+        "unique_values": {
+          "0": 48812,
+          "160": 5857,
+          "161": 695,
+          "176": 6927,
+          "188": 132,
+          "192": 1259,
+          "469": 955,
+          "1248": 899
+        },
+        "role": "age",
+        "fire_id": "effis_179509",
+        "country": "ES",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179903/2022-02-08T11-29-41/effis_179903_2022-02-08T11-29-41_s2.tif",
+        "size_bytes": 1169568,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32629",
+        "epsg": 32629,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          666050.0,
+          4648840.0,
+          668610.0,
+          4651400.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 7,
+        "max": 4503,
+        "role": "image",
+        "fire_id": "effis_179903",
+        "country": "ES",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179903/2022-02-08T11-29-41/effis_179903_2022-02-08T11-29-41_mask.tif",
+        "size_bytes": 5908,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32629",
+        "epsg": 32629,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          666050.0,
+          4648840.0,
+          668610.0,
+          4651400.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 35313,
+          "2": 6081,
+          "7": 24142
+        },
+        "role": "mask",
+        "fire_id": "effis_179903",
+        "country": "ES",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179903/2022-02-08T11-29-41/effis_179903_2022-02-08T11-29-41_age.tif",
+        "size_bytes": 3786,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32629",
+        "epsg": 32629,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          666050.0,
+          4648840.0,
+          668610.0,
+          4651400.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 852,
+        "unique_values": {
+          "0": 35313,
+          "11": 4443,
+          "14": 1638,
+          "513": 20193,
+          "520": 1463,
+          "852": 2486
+        },
+        "role": "age",
+        "fire_id": "effis_179903",
+        "country": "ES",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179903/2022-07-23T11-29-47/effis_179903_2022-07-23T11-29-47_s2.tif",
+        "size_bytes": 1174967,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32629",
+        "epsg": 32629,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          666050.0,
+          4648840.0,
+          668610.0,
+          4651400.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 7,
+        "max": 5200,
+        "role": "image",
+        "fire_id": "effis_179903",
+        "country": "ES",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179903/2022-07-23T11-29-47/effis_179903_2022-07-23T11-29-47_mask.tif",
+        "size_bytes": 6010,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32629",
+        "epsg": 32629,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          666050.0,
+          4648840.0,
+          668610.0,
+          4651400.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 34794,
+          "3": 6600,
+          "7": 24142
+        },
+        "role": "mask",
+        "fire_id": "effis_179903",
+        "country": "ES",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179903/2022-07-23T11-29-47/effis_179903_2022-07-23T11-29-47_age.tif",
+        "size_bytes": 3920,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32629",
+        "epsg": 32629,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          666050.0,
+          4648840.0,
+          668610.0,
+          4651400.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1017,
+        "unique_values": {
+          "0": 34794,
+          "151": 519,
+          "176": 4443,
+          "179": 1638,
+          "678": 20193,
+          "685": 1463,
+          "1017": 2486
+        },
+        "role": "age",
+        "fire_id": "effis_179903",
+        "country": "ES",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179398/2022-02-09T10-59-18/effis_179398_2022-02-09T10-59-18_s2.tif",
+        "size_bytes": 1158682,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          662120.0,
+          4767170.0,
+          664680.0,
+          4769730.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 6,
+        "max": 6197,
+        "role": "image",
+        "fire_id": "effis_179398",
+        "country": "FR",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179398/2022-02-09T10-59-18/effis_179398_2022-02-09T10-59-18_mask.tif",
+        "size_bytes": 5546,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          662120.0,
+          4767170.0,
+          664680.0,
+          4769730.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 45344,
+          "2": 10347,
+          "3": 828,
+          "7": 9017
+        },
+        "role": "mask",
+        "fire_id": "effis_179398",
+        "country": "FR",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179398/2022-02-09T10-59-18/effis_179398_2022-02-09T10-59-18_age.tif",
+        "size_bytes": 3174,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          662120.0,
+          4767170.0,
+          664680.0,
+          4769730.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1393,
+        "unique_values": {
+          "0": 45344,
+          "15": 10173,
+          "16": 174,
+          "301": 347,
+          "349": 63,
+          "355": 418,
+          "717": 3139,
+          "738": 662,
+          "1080": 2688,
+          "1091": 1002,
+          "1393": 1526
+        },
+        "role": "age",
+        "fire_id": "effis_179398",
+        "country": "FR",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179398/2022-07-24T10-59-24/effis_179398_2022-07-24T10-59-24_s2.tif",
+        "size_bytes": 1112120,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          662120.0,
+          4767170.0,
+          664680.0,
+          4769730.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 5,
+        "max": 7241,
+        "role": "image",
+        "fire_id": "effis_179398",
+        "country": "FR",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179398/2022-07-24T10-59-24/effis_179398_2022-07-24T10-59-24_mask.tif",
+        "size_bytes": 5504,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          662120.0,
+          4767170.0,
+          664680.0,
+          4769730.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 45344,
+          "3": 10347,
+          "7": 9845
+        },
+        "role": "mask",
+        "fire_id": "effis_179398",
+        "country": "FR",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179398/2022-07-24T10-59-24/effis_179398_2022-07-24T10-59-24_age.tif",
+        "size_bytes": 3168,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32630",
+        "epsg": 32630,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          662120.0,
+          4767170.0,
+          664680.0,
+          4769730.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1558,
+        "unique_values": {
+          "0": 45344,
+          "180": 10173,
+          "181": 174,
+          "466": 347,
+          "514": 63,
+          "520": 418,
+          "882": 3139,
+          "903": 662,
+          "1245": 2688,
+          "1256": 1002,
+          "1558": 1526
+        },
+        "role": "age",
+        "fire_id": "effis_179398",
+        "country": "FR",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179592/2022-03-23T10-48-52/effis_179592_2022-03-23T10-48-52_s2.tif",
+        "size_bytes": 1135144,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32631",
+        "epsg": 32631,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          534940.0,
+          4879260.0,
+          537500.0,
+          4881820.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 31,
+        "max": 3844,
+        "role": "image",
+        "fire_id": "effis_179592",
+        "country": "FR",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179592/2022-03-23T10-48-52/effis_179592_2022-03-23T10-48-52_mask.tif",
+        "size_bytes": 5180,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32631",
+        "epsg": 32631,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          534940.0,
+          4879260.0,
+          537500.0,
+          4881820.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 52249,
+          "2": 8281,
+          "6": 24,
+          "7": 4982
+        },
+        "role": "mask",
+        "fire_id": "effis_179592",
+        "country": "FR",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179592/2022-03-23T10-48-52/effis_179592_2022-03-23T10-48-52_age.tif",
+        "size_bytes": 2708,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32631",
+        "epsg": 32631,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          534940.0,
+          4879260.0,
+          537500.0,
+          4881820.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1122,
+        "unique_values": {
+          "0": 52273,
+          "57": 8281,
+          "384": 500,
+          "385": 1347,
+          "1122": 3135
+        },
+        "role": "age",
+        "fire_id": "effis_179592",
+        "country": "FR",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179592/2022-07-21T10-48-52/effis_179592_2022-07-21T10-48-52_s2.tif",
+        "size_bytes": 1185701,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32631",
+        "epsg": 32631,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          534940.0,
+          4879260.0,
+          537500.0,
+          4881820.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 6,
+        "max": 6438,
+        "role": "image",
+        "fire_id": "effis_179592",
+        "country": "FR",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179592/2022-07-21T10-48-52/effis_179592_2022-07-21T10-48-52_mask.tif",
+        "size_bytes": 5122,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32631",
+        "epsg": 32631,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          534940.0,
+          4879260.0,
+          537500.0,
+          4881820.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 52273,
+          "3": 8281,
+          "7": 4982
+        },
+        "role": "mask",
+        "fire_id": "effis_179592",
+        "country": "FR",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_179592/2022-07-21T10-48-52/effis_179592_2022-07-21T10-48-52_age.tif",
+        "size_bytes": 2710,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32631",
+        "epsg": 32631,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          534940.0,
+          4879260.0,
+          537500.0,
+          4881820.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1242,
+        "unique_values": {
+          "0": 52273,
+          "177": 8281,
+          "504": 500,
+          "505": 1347,
+          "1242": 3135
+        },
+        "role": "age",
+        "fire_id": "effis_179592",
+        "country": "FR",
+        "split": "val"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_182051/2022-03-26T09-19-15/effis_182051_2022-03-26T09-19-15_s2.tif",
+        "size_bytes": 1001649,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32635",
+        "epsg": 32635,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          332700.0,
+          4426250.0,
+          335260.0,
+          4428810.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 9,
+        "max": 4659,
+        "role": "image",
+        "fire_id": "effis_182051",
+        "country": "EL",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_182051/2022-03-26T09-19-15/effis_182051_2022-03-26T09-19-15_mask.tif",
+        "size_bytes": 5804,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32635",
+        "epsg": 32635,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          332700.0,
+          4426250.0,
+          335260.0,
+          4428810.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 30829,
+          "2": 5877,
+          "6": 26380,
+          "7": 2450
+        },
+        "role": "mask",
+        "fire_id": "effis_182051",
+        "country": "EL",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_182051/2022-03-26T09-19-15/effis_182051_2022-03-26T09-19-15_age.tif",
+        "size_bytes": 2390,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32635",
+        "epsg": 32635,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          332700.0,
+          4426250.0,
+          335260.0,
+          4428810.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1258,
+        "unique_values": {
+          "0": 57209,
+          "14": 1987,
+          "29": 2809,
+          "42": 898,
+          "43": 183,
+          "1258": 2450
+        },
+        "role": "age",
+        "fire_id": "effis_182051",
+        "country": "EL",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_182051/2022-11-01T09-19-15/effis_182051_2022-11-01T09-19-15_s2.tif",
+        "size_bytes": 1005519,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32635",
+        "epsg": 32635,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          332700.0,
+          4426250.0,
+          335260.0,
+          4428810.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 1,
+        "max": 4470,
+        "role": "image",
+        "fire_id": "effis_182051",
+        "country": "EL",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_182051/2022-11-01T09-19-15/effis_182051_2022-11-01T09-19-15_mask.tif",
+        "size_bytes": 5940,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32635",
+        "epsg": 32635,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          332700.0,
+          4426250.0,
+          335260.0,
+          4428810.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 7,
+        "unique_values": {
+          "0": 30629,
+          "3": 6314,
+          "6": 26143,
+          "7": 2450
+        },
+        "role": "mask",
+        "fire_id": "effis_182051",
+        "country": "EL",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_182051/2022-11-01T09-19-15/effis_182051_2022-11-01T09-19-15_age.tif",
+        "size_bytes": 2558,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32635",
+        "epsg": 32635,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          332700.0,
+          4426250.0,
+          335260.0,
+          4428810.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 1478,
+        "unique_values": {
+          "0": 56772,
+          "220": 437,
+          "234": 1987,
+          "249": 2809,
+          "262": 898,
+          "263": 183,
+          "1478": 2450
+        },
+        "role": "age",
+        "fire_id": "effis_182051",
+        "country": "EL",
+        "split": "test"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_192870/2022-05-18T09-30-22/effis_192870_2022-05-18T09-30-22_s2.tif",
+        "size_bytes": 1094172,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32634",
+        "epsg": 32634,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          576320.0,
+          4067650.0,
+          578880.0,
+          4070210.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 6,
+        "max": 4075,
+        "role": "image",
+        "fire_id": "effis_192870",
+        "country": "EL",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_192870/2022-05-18T09-30-22/effis_192870_2022-05-18T09-30-22_mask.tif",
+        "size_bytes": 2655,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32634",
+        "epsg": 32634,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          576320.0,
+          4067650.0,
+          578880.0,
+          4070210.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 6,
+        "unique_values": {
+          "0": 57365,
+          "2": 7474,
+          "6": 697
+        },
+        "role": "mask",
+        "fire_id": "effis_192870",
+        "country": "EL",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_192870/2022-05-18T09-30-22/effis_192870_2022-05-18T09-30-22_age.tif",
+        "size_bytes": 1928,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32634",
+        "epsg": 32634,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          576320.0,
+          4067650.0,
+          578880.0,
+          4070210.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 55,
+        "unique_values": {
+          "0": 58062,
+          "55": 7474
+        },
+        "role": "age",
+        "fire_id": "effis_192870",
+        "country": "EL",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_192870/2022-09-30T09-30-30/effis_192870_2022-09-30T09-30-30_s2.tif",
+        "size_bytes": 1132607,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          13,
+          256,
+          256
+        ],
+        "count": 13,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:32634",
+        "epsg": 32634,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          576320.0,
+          4067650.0,
+          578880.0,
+          4070210.0
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B8A",
+          "B09",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 1,
+        "max": 3988,
+        "role": "image",
+        "fire_id": "effis_192870",
+        "country": "EL",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_192870/2022-09-30T09-30-30/effis_192870_2022-09-30T09-30-30_mask.tif",
+        "size_bytes": 2656,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:32634",
+        "epsg": 32634,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          576320.0,
+          4067650.0,
+          578880.0,
+          4070210.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": true,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 6,
+        "unique_values": {
+          "0": 57361,
+          "3": 7474,
+          "6": 701
+        },
+        "role": "mask",
+        "fire_id": "effis_192870",
+        "country": "EL",
+        "split": "train"
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/burn2scar/acquisitions/effis_192870/2022-09-30T09-30-30/effis_192870_2022-09-30T09-30-30_age.tif",
+        "size_bytes": 1928,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          256,
+          256
+        ],
+        "count": 1,
+        "height": 256,
+        "width": 256,
+        "dtypes": [
+          "uint16"
+        ],
+        "crs": "EPSG:32634",
+        "epsg": 32634,
+        "res": [
+          10.0,
+          10.0
+        ],
+        "nodata": 0.0,
+        "bounds": [
+          576320.0,
+          4067650.0,
+          578880.0,
+          4070210.0
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 190,
+        "unique_values": {
+          "0": 58062,
+          "190": 7474
+        },
+        "role": "age",
+        "fire_id": "effis_192870",
+        "country": "EL",
+        "split": "train"
+      }
+    ]
+  }
+}

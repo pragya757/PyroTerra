@@ -1,0 +1,5 @@
+run_id,burn_pos_weight,epochs_completed,stop_reason,duration_seconds,best_ep,best_macro_ep,best_pr_auc,best_pr_auc_macro_4,best_pr_auc_20m,best_pr_auc_60m_burn,best_pr_auc_60m_all,best_thr,dice_at_best_thr,iou_at_best_thr,prec_at_best_thr,rec_at_best_thr,dice_at_050,cloud_fp_at_best_thr,cloud_fpr_at_best_thr,macro_ckpt_pooled_pr_auc,macro_ckpt_macro_4_pr_auc,macro_ckpt_60m_all_pr_auc
+E1_pw1.0,1.0,46,early_stopped_at_epoch_46,970.52,31,26,0.073617,0.063417,0.118628,0.005652,0.004296,0.96,0.207079,0.115498,0.139422,0.402299,0.117537,27,1.285e-05,0.058671,0.079817,0.009814
+E2_pw3.0,3.0,20,early_stopped_at_epoch_20,401.29,5,18,0.064087,0.029988,0.106433,0.001097,0.000774,0.92,0.183953,0.101293,0.116024,0.44376,0.043107,40,1.904e-05,0.056386,0.049736,0.002935
+E3_pw5.0,5.0,32,early_stopped_at_epoch_32,696.64,17,26,0.067237,0.066474,0.110839,0.006209,0.004294,0.9,0.181923,0.100063,0.118708,0.389163,0.094974,81,3.855e-05,0.065663,0.084379,0.010902
+E4_pw10.956,10.95633,23,early_stopped_at_epoch_23,560.51,8,21,0.075731,0.060812,0.117704,0.005682,0.004183,0.94,0.196913,0.109209,0.125014,0.463465,0.05579,19,9.04e-06,0.065117,0.071818,0.007585

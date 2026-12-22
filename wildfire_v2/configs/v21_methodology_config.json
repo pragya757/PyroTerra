@@ -1,0 +1,48 @@
+{
+  "version": "v2.1",
+  "sampling": {
+    "crop_size": 256,
+    "pos_per_batch": 1,
+    "neg_per_batch": 3,
+    "batches_per_epoch": 52,
+    "event_balanced_positive": true,
+    "max_pos_jitter_margin_px": 16,
+    "min_pos_pixels_in_crop": 1,
+    "min_neg_valid_fraction": 0.25,
+    "d4_augment_train_only": true,
+    "spectral_gain_jitter_range": [0.98, 1.02],
+    "seed": 42,
+    "note": "One positive fire-centered jittered crop + three valid negative crops per batch, reading full FLOGA train GeoTIFFs directly to eliminate static 4.90x overlap."
+  },
+  "validation_reporting": {
+    "tiers": ["all_event", "observable_event"],
+    "observable_qualification": {
+      "min_valid_pos_px": 25,
+      "min_dnbr_cohen_d": 0.5,
+      "source": "Pre-registered input-imagery optical separability from Phase 6B.4 diagnostic audit (model-independent).",
+      "local_floga_val_precomputed_dnbr_cohen_d": {
+        "2017/499999_8": -0.349,
+        "2020/743489_37": null,
+        "2020/786775_345": 1.953,
+        "2020/794018_404": 2.696,
+        "2021/869091_219": -0.191
+      }
+    },
+    "threshold_grid": {
+      "start": 0.1,
+      "stop": 0.95,
+      "step": 0.05
+    },
+    "default_threshold": 0.5
+  },
+  "checkpoint_selection": {
+    "rolling_window": 3,
+    "pooled_weight": 0.5,
+    "macro_observable_weight": 0.5,
+    "warmup_epochs": 10,
+    "early_stopping_patience": 15,
+    "early_stopping_min_delta": 0.0001,
+    "save_checkpoints": ["best_pooled", "best_composite", "best_macro_observable"],
+    "forbid_test_split": true
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "torch_version": "2.16.0",
+  "mps_built": true,
+  "mps_available": true,
+  "cuda_available": false,
+  "synthetic_only_no_training": true,
+  "unsupported_task_guards": {
+    "burn_severity": "PASS_REJECTED: Task 'burn_severity' is unsupported: No independent field CBI / severity GT; dNB",
+    "vegetation_impact": "PASS_REJECTED: Task 'vegetation_impact' is unsupported: No independent field canopy/biomass los",
+    "vegetation_recovery": "PASS_REJECTED: Task 'vegetation_recovery' is unsupported: No multi-year field recovery GT; burn"
+  },
+  "runs": [
+    {
+      "mode": "burn2scar_2task_cpu",
+      "device": "cpu",
+      "in_channels": 9,
+      "active_tasks": [
+        "burn",
+        "scar_age"
+      ],
+      "input_shape": [
+        2,
+        9,
+        256,
+        256
+      ],
+      "skip_shapes": [
+        [
+          2,
+          32,
+          256,
+          256
+        ],
+        [
+          2,
+          64,
+          128,
+          128
+        ],
+        [
+          2,
+          128,
+          64,
+          64
+        ],
+        [
+          2,
+          256,
+          32,
+          32
+        ]
+      ],
+      "pooled_shape": [
+        2,
+        256,
+        16,
+        16
+      ],
+      "bottleneck_shape": [
+        2,
+        512,
+        16,
+        16
+      ],
+      "output_shapes": {
+        "burn_logits": [
+          2,
+          1,
+          256,
+          256
+        ],
+        "burn_prob": [
+          2,
+          1,
+          256,
+          256
+        ],
+        "scar_age_logits": [
+          2,
+          4,
+          256,
+          256
+        ],
+        "scar_age_prob": [
+          2,
+          4,
+          256,
+          256
+        ]
+      },
+      "outputs_finite": true,
+      "prob_ranges": {
+        "burn_prob": [
+          0.167339,
+          0.80487
+        ],
+        "scar_age_prob": [
+          0.022018,
+          0.794755
+        ]
+      },
+      "total_params": 10813701,
+      "trainable_params": 10813701,
+      "param_memory_fp32_mb": 41.251,
+      "est_train_memory_b8_fp32_mb": 677.0,
+      "synthetic_losses": {
+        "loss_burn": 0.717095,
+        "loss_scar_age": 1.436812,
+        "loss_total": 1.435501
+      },
+      "gradient_flow": {
+        "shared_encoder_ok": true,
+        "bottleneck_ok": true,
+        "decoders_ok": {
+          "burn": true,
+          "scar_age": true
+        }
+      },
+      "trained": false
+    },
+    {
+      "mode": "floga_1task_burn_cpu",
+      "device": "cpu",
+      "in_channels": 18,
+      "active_tasks": [
+        "burn"
+      ],
+      "input_shape": [
+        2,
+        18,
+        256,
+        256
+      ],
+      "skip_shapes": [
+        [
+          2,
+          32,
+          256,
+          256
+        ],
+        [
+          2,
+          64,
+          128,
+          128
+        ],
+        [
+          2,
+          128,
+          64,
+          64
+        ],
+        [
+          2,
+          256,
+          32,
+          32
+        ]
+      ],
+      "pooled_shape": [
+        2,
+        256,
+        16,
+        16
+      ],
+      "bottleneck_shape": [
+        2,
+        512,
+        16,
+        16
+      ],
+      "output_shapes": {
+        "burn_logits": [
+          2,
+          1,
+          256,
+          256
+        ],
+        "burn_prob": [
+          2,
+          1,
+          256,
+          256
+        ]
+      },
+      "outputs_finite": true,
+      "prob_ranges": {
+        "burn_prob": [
+          0.132659,
+          0.832636
+        ]
+      },
+      "total_params": 7767361,
+      "trainable_params": 7767361,
+      "param_memory_fp32_mb": 29.63,
+      "est_train_memory_b8_fp32_mb": 630.5,
+      "synthetic_losses": {
+        "loss_burn": 0.732918,
+        "loss_total": 0.732918
+      },
+      "gradient_flow": {
+        "shared_encoder_ok": true,
+        "bottleneck_ok": true,
+        "decoders_ok": {
+          "burn": true
+        }
+      },
+      "trained": false
+    },
+    {
+      "mode": "burn2scar_2task_mps",
+      "device": "mps",
+      "in_channels": 9,
+      "active_tasks": [
+        "burn",
+        "scar_age"
+      ],
+      "input_shape": [
+        2,
+        9,
+        256,
+        256
+      ],
+      "skip_shapes": [
+        [
+          2,
+          32,
+          256,
+          256
+        ],
+        [
+          2,
+          64,
+          128,
+          128
+        ],
+        [
+          2,
+          128,
+          64,
+          64
+        ],
+        [
+          2,
+          256,
+          32,
+          32
+        ]
+      ],
+      "pooled_shape": [
+        2,
+        256,
+        16,
+        16
+      ],
+      "bottleneck_shape": [
+        2,
+        512,
+        16,
+        16
+      ],
+      "output_shapes": {
+        "burn_logits": [
+          2,
+          1,
+          256,
+          256
+        ],
+        "burn_prob": [
+          2,
+          1,
+          256,
+          256
+        ],
+        "scar_age_logits": [
+          2,
+          4,
+          256,
+          256
+        ],
+        "scar_age_prob": [
+          2,
+          4,
+          256,
+          256
+        ]
+      },
+      "outputs_finite": true,
+      "prob_ranges": {
+        "burn_prob": [
+          0.130342,
+          0.811173
+        ],
+        "scar_age_prob": [
+          0.023084,
+          0.800159
+        ]
+      },
+      "total_params": 10813701,
+      "trainable_params": 10813701,
+      "param_memory_fp32_mb": 41.251,
+      "est_train_memory_b8_fp32_mb": 677.0,
+      "synthetic_losses": {
+        "loss_burn": 0.716702,
+        "loss_scar_age": 1.438163,
+        "loss_total": 1.435783
+      },
+      "gradient_flow": {
+        "shared_encoder_ok": true,
+        "bottleneck_ok": true,
+        "decoders_ok": {
+          "burn": true,
+          "scar_age": true
+        }
+      },
+      "trained": false
+    },
+    {
+      "mode": "floga_1task_burn_mps",
+      "device": "mps",
+      "in_channels": 18,
+      "active_tasks": [
+        "burn"
+      ],
+      "input_shape": [
+        2,
+        18,
+        256,
+        256
+      ],
+      "skip_shapes": [
+        [
+          2,
+          32,
+          256,
+          256
+        ],
+        [
+          2,
+          64,
+          128,
+          128
+        ],
+        [
+          2,
+          128,
+          64,
+          64
+        ],
+        [
+          2,
+          256,
+          32,
+          32
+        ]
+      ],
+      "pooled_shape": [
+        2,
+        256,
+        16,
+        16
+      ],
+      "bottleneck_shape": [
+        2,
+        512,
+        16,
+        16
+      ],
+      "output_shapes": {
+        "burn_logits": [
+          2,
+          1,
+          256,
+          256
+        ],
+        "burn_prob": [
+          2,
+          1,
+          256,
+          256
+        ]
+      },
+      "outputs_finite": true,
+      "prob_ranges": {
+        "burn_prob": [
+          0.137812,
+          0.836459
+        ]
+      },
+      "total_params": 7767361,
+      "trainable_params": 7767361,
+      "param_memory_fp32_mb": 29.63,
+      "est_train_memory_b8_fp32_mb": 630.5,
+      "synthetic_losses": {
+        "loss_burn": 0.730643,
+        "loss_total": 0.730643
+      },
+      "gradient_flow": {
+        "shared_encoder_ok": true,
+        "bottleneck_ok": true,
+        "decoders_ok": {
+          "burn": true
+        }
+      },
+      "trained": false
+    }
+  ]
+}

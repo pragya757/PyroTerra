@@ -1,0 +1,229 @@
+{
+  "floga_v23_terrain_5band_land_only": {
+    "computed_from_split": "train_only",
+    "uses_val_or_test_pixels": false,
+    "description": "Primary V2.3 train-only terrain stats over LAND pixels (dem_valid & watershed_valid==1), deduplicated by unique S2 grid",
+    "bands": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "relative_elevation"
+    ],
+    "valid_pixels": 91635564,
+    "mean": [
+      341.396804,
+      11.529684,
+      -0.000149,
+      0.012617,
+      0.598497
+    ],
+    "std": [
+      377.839279,
+      9.795576,
+      0.654421,
+      0.673186,
+      47.379691
+    ],
+    "observed_min": [
+      -10.407763,
+      0.0,
+      -1.0,
+      -1.0,
+      -491.392242
+    ],
+    "observed_max": [
+      2615.79541,
+      75.559433,
+      0.999999,
+      1.0,
+      513.38269
+    ],
+    "total_train_events": 34,
+    "unique_train_grids": 21,
+    "source_dem": "COPERNICUS/DEM/GLO30_2024_1",
+    "native_dem_res_m": 30.0,
+    "tpi_radius_m": 990.0,
+    "recommended_scaling": {
+      "elevation": "z_score_train_only",
+      "slope": "z_score_train_only",
+      "aspect_sin": "keep_raw_[-1,1]_or_z_score_optional",
+      "aspect_cos": "keep_raw_[-1,1]_or_z_score_optional",
+      "relative_elevation": "z_score_train_only",
+      "HYBAS_ID": "DO_NOT_NORMALIZE_categorical_id"
+    },
+    "aspect_in_unit_range": true,
+    "created_utc": "2026-12-22T18:05:19.949517+00:00"
+  },
+  "comparison_only": {
+    "all_dem_valid_including_sea": {
+      "computed_from_split": "train_only",
+      "uses_val_or_test_pixels": false,
+      "description": "Comparison-only: all DEM-valid pixels INCLUDING open sea (~0 m, ~0 deg slope); NOT recommended for z-scoring land terrain",
+      "bands": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "relative_elevation"
+      ],
+      "valid_pixels": 199582221,
+      "mean": [
+        156.747995,
+        5.293982,
+        -8.1e-05,
+        0.546567,
+        -0.003272
+      ],
+      "std": [
+        307.393612,
+        8.778774,
+        0.443463,
+        0.670973,
+        32.217516
+      ],
+      "observed_min": [
+        -10.407763,
+        0.0,
+        -1.0,
+        -1.0,
+        -491.392242
+      ],
+      "observed_max": [
+        2615.79541,
+        75.559433,
+        0.999999,
+        1.0,
+        513.38269
+      ]
+    }
+  },
+  "unique_train_grids_audit": [
+    {
+      "representative_event": "2017/501230_16",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 2126695,
+      "all_dem_valid_px": 2133145
+    },
+    {
+      "representative_event": "2017/506434_86",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 918988,
+      "all_dem_valid_px": 3325140
+    },
+    {
+      "representative_event": "2017/506481_93",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 749666,
+      "all_dem_valid_px": 3509589
+    },
+    {
+      "representative_event": "2017/516868_365",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 2972768,
+      "all_dem_valid_px": 3257244
+    },
+    {
+      "representative_event": "2017/517631_378",
+      "collection": "sen2_20_mod_500",
+      "land_valid_px": 5299297,
+      "all_dem_valid_px": 26008581
+    },
+    {
+      "representative_event": "2017/519057_417",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 3257244,
+      "all_dem_valid_px": 3257244
+    },
+    {
+      "representative_event": "2018/567878_88",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 986917,
+      "all_dem_valid_px": 3424256
+    },
+    {
+      "representative_event": "2018/569630_92",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 210676,
+      "all_dem_valid_px": 3094174
+    },
+    {
+      "representative_event": "2018/571879_115",
+      "collection": "sen2_20_mod_500",
+      "land_valid_px": 8882294,
+      "all_dem_valid_px": 30818304
+    },
+    {
+      "representative_event": "2019/662350_98",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 257692,
+      "all_dem_valid_px": 2814953
+    },
+    {
+      "representative_event": "2019/662850_102",
+      "collection": "sen2_20_mod_500",
+      "land_valid_px": 17126745,
+      "all_dem_valid_px": 31617985
+    },
+    {
+      "representative_event": "2020/742837_34",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 1986213,
+      "all_dem_valid_px": 3316961
+    },
+    {
+      "representative_event": "2020/744130_40",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 3284891,
+      "all_dem_valid_px": 3284891
+    },
+    {
+      "representative_event": "2020/766939_86",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 2227059,
+      "all_dem_valid_px": 3315312
+    },
+    {
+      "representative_event": "2020/786481_337",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 2528560,
+      "all_dem_valid_px": 3413850
+    },
+    {
+      "representative_event": "2020/786861_351",
+      "collection": "sen2_20_mod_500",
+      "land_valid_px": 26750364,
+      "all_dem_valid_px": 29310489
+    },
+    {
+      "representative_event": "2021/869475_233",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 1903286,
+      "all_dem_valid_px": 3514368
+    },
+    {
+      "representative_event": "2021/873612_305",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 819432,
+      "all_dem_valid_px": 3371028
+    },
+    {
+      "representative_event": "2021/877515_493",
+      "collection": "sen2_20_mod_500",
+      "land_valid_px": 8268299,
+      "all_dem_valid_px": 29915257
+    },
+    {
+      "representative_event": "2021/880695_614",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 606444,
+      "all_dem_valid_px": 3367398
+    },
+    {
+      "representative_event": "2021/881961_635",
+      "collection": "sen2_60_mod_500",
+      "land_valid_px": 472034,
+      "all_dem_valid_px": 3512052
+    }
+  ]
+}

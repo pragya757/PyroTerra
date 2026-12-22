@@ -1,0 +1,40 @@
+{
+  "phase": "6B.3_stage1",
+  "run_id": "E1_pw1.0",
+  "changed_variable": "burn_pos_weight",
+  "burn_pos_weight": 1.0,
+  "dice_weight": 0.5,
+  "lambda_burn": 1.0,
+  "sampler": "uniform_shuffle",
+  "augmentation": "none",
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "batch_size": 4,
+  "max_epochs": 50,
+  "epochs_completed": 46,
+  "stop_reason": "early_stopped_at_epoch_46",
+  "lr_scheduler": {
+    "name": "ReduceLROnPlateau",
+    "factor": 0.5,
+    "patience": 6,
+    "min_lr": 1e-06
+  },
+  "early_stopping": {
+    "patience": 15,
+    "min_delta": 0.0001,
+    "warmup": 10
+  },
+  "seed": 42,
+  "deterministic_algorithms": "enabled_warn_only (MPS index_put_with_accumulate_mps nondeterminism caveat)",
+  "device": "mps",
+  "torch_version": "2.16.0",
+  "total_params": 7767361,
+  "duration_seconds": 970.52,
+  "best_pr_auc_epoch": 31,
+  "best_macro_pr_auc_epoch": 26,
+  "test_split_loaded_or_evaluated": false,
+  "norm_stats_key": "floga_s2_l2a_9band",
+  "norm_stats_split": "train_only",
+  "channel_order": "pre:[B02..B12] (0..8); post:[B02..B12] (9..17)"
+}

@@ -1,0 +1,5 @@
+{
+  "criterion": "pooled_pr_auc",
+  "epoch": 3,
+  "score": 0.14
+}

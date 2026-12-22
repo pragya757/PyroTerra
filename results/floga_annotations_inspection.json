@@ -1,0 +1,214 @@
+{
+  "floga_annotations_v2": [
+    {
+      "file": "fb_2017_final_images_4326.shp",
+      "num_records": 511,
+      "shape_type": "POLYGON",
+      "bbox": [
+        20.1031,
+        35.0519,
+        27.1347,
+        41.101
+      ],
+      "fields": [
+        "ID",
+        "Year",
+        "Start date",
+        "End date",
+        "S1_s1",
+        "S1_s2",
+        "S1_e1",
+        "S1_e2",
+        "S1_orbit_d",
+        "S2_s",
+        "S2_e",
+        "MOD_s",
+        "MOD_e"
+      ],
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "sample_record": {
+        "ID": "499999",
+        "Year": "2017",
+        "Start date": "2017-08-24",
+        "End date": "2017-08-24",
+        "S1_s1": "S1B_IW_SLC__1SDV_20170813T163929_20170813T163956_006924_00C31A_76CE.SAFE",
+        "S1_s2": "S1A_IW_SLC__1SDV_20170819T164012_20170819T164039_017995_01E336_29DA.SAFE",
+        "S1_e1": "S1B_IW_SLC__1SDV_20170825T163930_20170825T163957_007099_00C82A_159C.SAFE",
+        "S1_e2": "S1A_IW_SLC__1SDV_20170831T164012_20170831T164040_018170_01E879_AA21.SAFE",
+        "S1_orbit_d": "asc",
+        "S2_s": "S2A_MSIL2A_20170820T093041_N0500_R136_T34SDJ_20230827T024722.SAFE",
+        "S2_e": "S2B_MSIL2A_20170825T093029_N0500_R136_T34SDJ_20230827T153129.SAFE",
+        "MOD_s": "MOD09GA.A2017232.h19v05.061.2021280135224.hdf",
+        "MOD_e": "MOD09GA.A2017237.h19v05.061.2021280160945.hdf"
+      }
+    },
+    {
+      "file": "fb_2018_final_images_4326.shp",
+      "num_records": 169,
+      "shape_type": "POLYGON",
+      "bbox": [
+        20.6069,
+        35.1319,
+        26.0555,
+        40.9713
+      ],
+      "fields": [
+        "ID",
+        "Year",
+        "Start date",
+        "End date",
+        "S1_s1",
+        "S1_s2",
+        "S1_e1",
+        "S1_e2",
+        "S1_orbit_d",
+        "S2_s",
+        "S2_e",
+        "MOD_s",
+        "MOD_e"
+      ],
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "sample_record": {
+        "ID": "543067",
+        "Year": "2018",
+        "Start date": "2018-03-06",
+        "End date": "2018-03-07",
+        "S1_s1": "S1A_IW_SLC__1SDV_20180224T161455_20180224T161522_020751_0238FE_075A.SAFE",
+        "S1_s2": "S1B_IW_SLC__1SDV_20180302T161412_20180302T161438_009855_011D2A_97EC.SAFE",
+        "S1_e1": "S1A_IW_SLC__1SDV_20180308T161455_20180308T161522_020926_023E81_FC3C.SAFE",
+        "S1_e2": "S1B_IW_SLC__1SDV_20180314T161412_20180314T161439_010030_012300_39B5.SAFE",
+        "S1_orbit_d": "asc",
+        "S2_s": "S2A_MSIL2A_20180131T091211_N0500_R050_T35SKB_20230919T173143.SAFE",
+        "S2_e": "S2B_MSIL2A_20180327T090559_N0500_R050_T35SKB_20230915T010551.SAFE",
+        "MOD_s": "MOD09GA.A2018031.h19v05.061.2021314074352.hdf",
+        "MOD_e": "MOD09GA.A2018086.h19v05.061.2021320174333.hdf"
+      }
+    },
+    {
+      "file": "fb_2019_final_images_4326.shp",
+      "num_records": 363,
+      "shape_type": "POLYGON",
+      "bbox": [
+        20.456,
+        35.1533,
+        27.232,
+        41.4158
+      ],
+      "fields": [
+        "ID",
+        "Year",
+        "Start date",
+        "End date",
+        "S1_s1",
+        "S1_s2",
+        "S1_e1",
+        "S1_e2",
+        "S1_orbit_d",
+        "S2_s",
+        "S2_e",
+        "MOD_s",
+        "MOD_e"
+      ],
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "sample_record": {
+        "ID": "617633",
+        "Year": "2019",
+        "Start date": "2019-02-03",
+        "End date": "2019-02-06",
+        "S1_s1": "S1B_IW_SLC__1SDV_20190118T163053_20190118T163120_014551_01B1B2_5B3E.SAFE",
+        "S1_s2": "S1B_IW_SLC__1SDV_20190130T163053_20190130T163120_014726_01B751_27FC.SAFE",
+        "S1_e1": "S1B_IW_SLC__1SDV_20190211T163053_20190211T163120_014901_01BD0E_BE73.SAFE",
+        "S1_e2": "S1B_IW_SLC__1SDV_20190223T163053_20190223T163120_015076_01C2C9_B0AA.SAFE",
+        "S1_orbit_d": "asc",
+        "S2_s": "S2A_MSIL2A_20181220T092401_N0500_R093_T34SEG_20230731T124343.SAFE",
+        "S2_e": "S2A_MSIL2A_20190218T092031_N0500_R093_T34SEG_20221201T121537.SAFE",
+        "MOD_s": "MOD09GA.A2018354.h19v05.061.2021349112107.hdf",
+        "MOD_e": "MOD09GA.A2019049.h19v05.061.2020288032704.hdf"
+      }
+    },
+    {
+      "file": "fb_2020_final_images_4326.shp",
+      "num_records": 465,
+      "shape_type": "POLYGON",
+      "bbox": [
+        20.2727,
+        35.1713,
+        27.2122,
+        41.5024
+      ],
+      "fields": [
+        "ID",
+        "Year",
+        "Start date",
+        "End date",
+        "S1_s1",
+        "S1_s2",
+        "S1_e1",
+        "S1_e2",
+        "S1_orbit_d",
+        "S2_s",
+        "S2_e",
+        "MOD_s",
+        "MOD_e"
+      ],
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "sample_record": {
+        "ID": "723412",
+        "Year": "2020",
+        "Start date": "2020-02-02",
+        "End date": "2020-02-09",
+        "S1_s1": "S1B_IW_SLC__1SDV_20200120T162329_20200120T162357_019903_025A60_3D4A.SAFE",
+        "S1_s2": "S1A_IW_SLC__1SDV_20200126T162410_20200126T162438_030974_038E8C_86F0.SAFE",
+        "S1_e1": "S1B_IW_SLC__1SDV_20200213T162329_20200213T162357_020253_0265AB_2AE9.SAFE",
+        "S1_e2": "S1A_IW_SLC__1SDV_20200219T162409_20200219T162437_031324_039AB4_9747.SAFE",
+        "S1_orbit_d": "asc",
+        "S2_s": "S2A_MSIL2A_20200124T092251_N0500_R093_T34TEL_20230629T105708.SAFE",
+        "S2_e": "S2A_MSIL2A_20200213T092101_N0500_R093_T34TEL_20230701T212450.SAFE",
+        "MOD_s": "MOD09GA.A2020024.h19v04.061.2020327133129.hdf",
+        "MOD_e": "MOD09GA.A2020044.h19v04.061.2020329081653.hdf"
+      }
+    },
+    {
+      "file": "fb_2021_final_images_4326.shp",
+      "num_records": 839,
+      "shape_type": "POLYGON",
+      "bbox": [
+        20.2791,
+        35.0758,
+        28.1105,
+        41.3371
+      ],
+      "fields": [
+        "ID",
+        "Year",
+        "Start date",
+        "End date",
+        "S1_s1",
+        "S1_s2",
+        "S1_e1",
+        "S1_e2",
+        "S1_orbit_d",
+        "S2_s",
+        "S2_e",
+        "MOD_s",
+        "MOD_e"
+      ],
+      "prj": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "sample_record": {
+        "ID": "4242",
+        "Year": "2021",
+        "Start date": "2021-08-05",
+        "End date": "2021-08-12",
+        "S1_s1": "S1B_IW_SLC__1SDV_20210718T163111_20210718T163138_027851_0352C6_7543.SAFE",
+        "S1_s2": "S1B_IW_SLC__1SDV_20210730T163112_20210730T163138_028026_0357E5_A3DC.SAFE",
+        "S1_e1": "S1B_IW_SLC__1SDV_20210823T163113_20210823T163140_028376_0362C7_5857.SAFE",
+        "S1_e2": "S1B_IW_SLC__1SDV_20210904T163113_20210904T163140_028551_03683E_D152.SAFE",
+        "S1_orbit_d": "asc",
+        "S2_s": "S2B_MSIL2A_20210801T092029_N0500_R093_T34SEG_20230210T001031.SAFE",
+        "S2_e": "S2A_MSIL2A_20210816T092031_N0500_R093_T34SEG_20230213T161218.SAFE",
+        "MOD_s": "MOD09GA.A2021213.h19v05.061.2021215030225.hdf",
+        "MOD_e": "MOD09GA.A2021228.h19v05.061.2021230043737.hdf"
+      }
+    }
+  ]
+}

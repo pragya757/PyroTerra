@@ -1,0 +1,561 @@
+{
+  "floga_sample_rasters": {
+    "present": true,
+    "files_checked": 11,
+    "corrupted": [],
+    "details": [
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_MODIS_500_after.tiff",
+        "size_bytes": 49191061,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          7,
+          1674,
+          2098
+        ],
+        "count": 7,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "int16",
+          "int16",
+          "int16",
+          "int16",
+          "int16",
+          "int16",
+          "int16"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": -28672.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          "500m Surface Reflectance Band 1 - first layer",
+          "500m Surface Reflectance Band 2 - first layer",
+          "500m Surface Reflectance Band 3 - first layer",
+          "500m Surface Reflectance Band 4 - first layer",
+          "500m Surface Reflectance Band 5 - first layer",
+          "500m Surface Reflectance Band 6 - first layer",
+          "500m Surface Reflectance Band 7 - first layer"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": -100,
+        "max": 4644
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_MODIS_500_before.tiff",
+        "size_bytes": 49191359,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          7,
+          1674,
+          2098
+        ],
+        "count": 7,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "int16",
+          "int16",
+          "int16",
+          "int16",
+          "int16",
+          "int16",
+          "int16"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": -28672.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          "500m Surface Reflectance Band 1 - first layer",
+          "500m Surface Reflectance Band 2 - first layer",
+          "500m Surface Reflectance Band 3 - first layer",
+          "500m Surface Reflectance Band 4 - first layer",
+          "500m Surface Reflectance Band 5 - first layer",
+          "500m Surface Reflectance Band 6 - first layer",
+          "500m Surface Reflectance Band 7 - first layer"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": -28672,
+        "max": 4670
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_MODIS_500_label.tiff",
+        "size_bytes": 3515778,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 2,
+        "unique_values": {
+          "0": 3508391,
+          "1": 322,
+          "2": 3339
+        }
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_after.tiff",
+        "size_bytes": 77276442,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          11,
+          1674,
+          2098
+        ],
+        "count": 11,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 65535.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B09",
+          "B11",
+          "B12",
+          "B8A"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 16991
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_before.tiff",
+        "size_bytes": 77276442,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          11,
+          1674,
+          2098
+        ],
+        "count": 11,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16",
+          "uint16"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 65535.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B09",
+          "B11",
+          "B12",
+          "B8A"
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 10742
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_clc_mask.tiff",
+        "size_bytes": 3516120,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 128,
+        "unique_count": 33,
+        "sample_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          33,
+          37,
+          42,
+          44,
+          128
+        ]
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_label.tiff",
+        "size_bytes": 3515766,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": null,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 2,
+        "unique_values": {
+          "0": 3509513,
+          "1": 173,
+          "2": 2366
+        }
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_sea_mask_after.tiff",
+        "size_bytes": 3515778,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 255,
+        "unique_values": {
+          "0": 580621,
+          "1": 17,
+          "2": 42,
+          "3": 24,
+          "4": 222,
+          "253": 60205,
+          "255": 2870921
+        }
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_60_sea_mask_before.tiff",
+        "size_bytes": 3515778,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 255,
+        "unique_values": {
+          "0": 580621,
+          "1": 17,
+          "2": 42,
+          "3": 24,
+          "4": 222,
+          "253": 60205,
+          "255": 2870921
+        }
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_cloud_mask_60_after.tiff",
+        "size_bytes": 3515778,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 11,
+        "unique_values": {
+          "0": 202083,
+          "2": 2229,
+          "3": 4712,
+          "4": 43847,
+          "5": 314637,
+          "6": 2920922,
+          "7": 977,
+          "8": 12721,
+          "9": 9835,
+          "10": 58,
+          "11": 31
+        }
+      },
+      {
+        "path": "/Users/pragya/Downloads/Papers major/wildfire_project/datasets/floga/sample_2021_881961_635/881961_635_SEN2_2a_cloud_mask_60_before.tiff",
+        "size_bytes": 3515778,
+        "ok": true,
+        "driver": "GTiff",
+        "shape": [
+          1,
+          1674,
+          2098
+        ],
+        "count": 1,
+        "height": 1674,
+        "width": 2098,
+        "dtypes": [
+          "uint8"
+        ],
+        "crs": "EPSG:4326",
+        "epsg": 4326,
+        "res": [
+          0.000609,
+          0.000609
+        ],
+        "nodata": 255.0,
+        "bounds": [
+          23.245,
+          36.907,
+          24.522,
+          37.926
+        ],
+        "descriptions": [
+          null
+        ],
+        "has_colormap": false,
+        "nan_count": 0,
+        "inf_count": 0,
+        "min": 0,
+        "max": 11,
+        "unique_values": {
+          "0": 202083,
+          "2": 1373,
+          "4": 53596,
+          "5": 324653,
+          "6": 2930214,
+          "7": 53,
+          "8": 40,
+          "10": 19,
+          "11": 21
+        }
+      }
+    ]
+  }
+}
