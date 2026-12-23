@@ -1,0 +1,132 @@
+{
+  "experiment_id": "PyroTerra_V29_CaBuAr_TrackA2",
+  "status": "FROZEN_PENDING_USER_APPROVAL_TO_TRAIN",
+  "training_started": false,
+  "dataset": {
+    "name": "CaBuAr",
+    "processed_root": "wildfire_v2/data/processed/cabuar",
+    "split_manifest": "wildfire_v2/data/processed/cabuar/metadata/cabuar_split_manifest.csv",
+    "spectral_norm_json": "wildfire_v2/configs/cabuar_train_norm_stats.json",
+    "spectral_norm_key": "cabuar_s2_l2a_9band",
+    "terrain_norm_json": "wildfire_v2/configs/cabuar_terrain_norm_stats.json",
+    "terrain_norm_key": "cabuar_terrain_5band_land_only",
+    "scale_aspect_trig": false,
+    "require_terrain_for_common_cohort": true,
+    "canonical_bands_9": ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"],
+    "terrain_bands_5": ["elevation", "slope", "aspect_sin", "aspect_cos", "relative_elevation"],
+    "hybas_id_dtype": "int64",
+    "hybas_id_normalized": false,
+    "patch_shape_hw": [512, 512],
+    "resolution_m": 20.0,
+    "common_cohort": {
+      "train_samples": 293,
+      "train_events": 165,
+      "val_samples": 63,
+      "val_events": 35,
+      "test_samples_locked": 66,
+      "test_events_locked": 20,
+      "total_samples": 422,
+      "excluded_post_only_samples": 178,
+      "excluded_no_terrain_test_samples": [
+        "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_1",
+        "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13"
+      ]
+    }
+  },
+  "models": {
+    "mtu_net": {
+      "class": "wildfire_v2.models.mtu_net.MTUNet",
+      "dataset_mode": "floga",
+      "loader_mode": "mtu_temporal",
+      "input_channels": 18,
+      "channel_order": "pre[0..8] + post[9..17] in CANONICAL_S2_9",
+      "base_filters": 32,
+      "norm": "group",
+      "bottleneck_dropout": 0.2,
+      "trainable_params": 7853921,
+      "output": "1-ch binary burned-area (logits + sigmoid)"
+    },
+    "siamese_unet": {
+      "class": "wildfire_v2.models.siamese_unet.SiameseUNet",
+      "loader_mode": "siamese",
+      "in_channels_per_branch": 9,
+      "fusion_mode": "concat_diff",
+      "shared_encoder_weights": true,
+      "base_filters": 32,
+      "norm": "group",
+      "bottleneck_dropout": 0.2,
+      "trainable_params": 8900865,
+      "output": "1-ch binary burned-area (logits + sigmoid)"
+    },
+    "wst_mtunet": {
+      "class": "wildfire_v2.models.wst_mtunet.WSTMTUNet",
+      "loader_mode": "wst_mtunet",
+      "in_channels_per_branch": 9,
+      "terrain_channels": 5,
+      "film_identity_init": true,
+      "watershed_pooling": "masked_mean_integer_ids_exact_gather",
+      "base_filters": 32,
+      "norm": "group",
+      "bottleneck_dropout": 0.2,
+      "trainable_params": 15365537,
+      "output": "1-ch binary burned-area (logits + sigmoid)"
+    }
+  },
+  "seeds": [42, 123, 2024],
+  "training_protocol": {
+    "device_primary": "mps",
+    "device_fallback_policy": "explicit_log_only_never_silent",
+    "batch_size": 2,
+    "num_workers": 0,
+    "max_epochs": 50,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "loss": "Masked Weighted BCE (pos_weight=1.0) + Masked Soft Dice (smooth=1.0; skipped when batch has 0 valid positives)",
+    "scheduler": "ReduceLROnPlateau(mode='max', factor=0.5, patience=6, min_lr=1e-6) monitoring composite_val_score",
+    "early_stopping": {
+      "monitor": "composite_val_score_3ep_rolling",
+      "mode": "max",
+      "patience": 15,
+      "min_delta": 0.0001,
+      "warmup_epochs": 10
+    },
+    "augmentation": "vector_aware_D4",
+    "augmentation_verified": true,
+    "augmentation_module": "wildfire_v2/preprocessing/vector_d4_augmentation.py",
+    "augmentation_applies_to": "train_only",
+    "resolution": "512x512",
+    "random_crops": false,
+    "augmentation_note": "Verified in V2.9 Stage 4 (57/57 tests PASS; 64/64 analytic Horn(D4(DEM))==D4_vec(Horn(DEM)) commutativity checks <1e-5; exact bit-for-bit inverse and 4xR90 restoration; lossless int64 HYBAS_ID preservation; val/test strictly refused).",
+    "validation_frequency": "every_epoch",
+    "checkpoint_selection": {
+      "primary_metric": "3-epoch rolling mean of (0.5 * pooled_val_pr_auc + 0.5 * macro_observable_val_pr_auc)",
+      "save_best_composite": "best_composite_seed<SEED>.pth",
+      "save_best_pooled_pr_auc": "best_pooled_prauc_seed<SEED>.pth",
+      "save_last": "last_seed<SEED>.pth"
+    },
+    "threshold_selection": "Grid [0.10, 0.90] step 0.05 on validation split only (maximize pooled valid-pixel Dice/F1); locked per checkpoint before test evaluation"
+  },
+  "evaluation_protocol": {
+    "primary_metrics": ["precision", "recall", "f1", "dice", "iou", "pr_auc"],
+    "secondary_artifacts": ["confusion_matrix_valid_px", "per_event_metrics_csv", "pr_curve_png", "event_bootstrap_95ci", "paired_wilcoxon_test"],
+    "prohibited_metrics_for_binary": ["mae", "rmse", "pixel_accuracy_as_primary"],
+    "aggregation": ["pooled_micro", "macro_event_level", "mean_std_across_3_seeds"],
+    "test_set_policy": "LOCKED — evaluated ONCE per frozen model+seed checkpoint at its val-calibrated threshold tau*"
+  },
+  "output_root": "wildfire_v2/results/v29_model_training",
+  "subdirectories": ["mtu_net", "siamese_unet", "wst_mtunet", "comparisons", "ablations"],
+  "naming_convention": {
+    "checkpoint_best": "<model>/checkpoints/<model>_best_composite_seed<SEED>.pth",
+    "checkpoint_last": "<model>/checkpoints/<model>_last_seed<SEED>.pth",
+    "train_log": "<model>/logs/<model>_training_log_seed<SEED>.csv",
+    "val_curves": "<model>/figures/<model>_curves_seed<SEED>.png",
+    "val_threshold": "<model>/metrics/<model>_val_threshold_seed<SEED>.json",
+    "test_metrics": "<model>/metrics/<model>_test_metrics_seed<SEED>.json",
+    "test_per_event": "<model>/metrics/<model>_test_per_event_seed<SEED>.csv",
+    "test_preds": "<model>/predictions/<model>_test_preds_seed<SEED>.npz",
+    "confusion_matrix": "<model>/figures/<model>_confusion_matrix_seed<SEED>.png",
+    "model_report": "<model>/<model>_summary_report.md",
+    "config_snapshot": "<model>/<model>_run_config_seed<SEED>.json"
+  }
+}

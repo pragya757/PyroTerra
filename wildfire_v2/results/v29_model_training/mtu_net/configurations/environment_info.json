@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-23T17:30:03.971541+00:00",
+  "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.4 (main, Apr  7 2026, 13:13:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "torch": "2.16.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "rasterio": "1.5.2",
+  "mps_available": true,
+  "device_selected": "mps",
+  "device_note": "Apple Silicon MPS verified",
+  "mps_nondeterminism_note": "PyTorch Apple Silicon MPS has minor floating-point reduction nondeterminism across runs; mitigated by fixed seeding and 3-seed mean +/- std aggregation."
+}
