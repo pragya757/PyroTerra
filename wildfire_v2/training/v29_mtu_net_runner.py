@@ -260,7 +260,7 @@ def save_checkpoint(
             "removed_0based_indices": list(REMOVED_BAND_INDICES),
         },
         "normalization_config_ref": {
-            "path": "wildfire_v2/configs/cabuar_train_norm_stats.json",
+            "path": str(SPEC_NORM.relative_to(PROJECT_ROOT)),
             "key": "cabuar_s2_l2a_9band",
             "computed_from_split": "train_only",
         },

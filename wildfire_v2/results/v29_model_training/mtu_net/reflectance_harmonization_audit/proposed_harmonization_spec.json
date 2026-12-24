@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "status": "PROPOSED_NOT_IMPLEMENTED_AWAITING_APPROVAL",
+  "dataset": "CaBuAr",
+  "official_esa_reference": {
+    "processing_baseline_cutoff": "04.00 (N0400, operational from 2022-01-25)",
+    "formula": "rho_i = (DN_i + BOA_ADD_OFFSET_i) / QUANTIFICATION_VALUE_i",
+    "boa_add_offset_dn_n0400": -1000,
+    "quantification_value": 10000,
+    "nodata_rule": "DN == 0 is strictly NO_DATA; NEVER subtract offset from DN == 0 or DN == 65535.",
+    "negative_reflectance_rule": "Valid DN in [1, 999] under N0400 yields physically valid slightly negative BOA reflectance [-0.0999, -0.0001]; DO NOT clip to uint16!"
+  },
+  "storage_proposal": {
+    "preserve_original_raw_and_v1_processed": true,
+    "new_versioned_dir": "wildfire_v2/data/processed/cabuar_harmonized_v1/",
+    "image_dtype": "float32 (signed unit reflectance, preserving valid negative values)",
+    "valid_mask_preserved": true,
+    "preserve_exact_crs_transform_resolution_dates_masks": true,
+    "norm_stats_file": "wildfire_v2/configs/cabuar_harmonized_v1_train_norm_stats.json",
+    "norm_stats_split": "train_only (zero val/test pixels)"
+  },
+  "affected_scope": {
+    "total_cabuar_samples": 602,
+    "common_422_cohort_samples": 422,
+    "pre_fire_n0400_count": 0,
+    "post_fire_n0400_count": 9,
+    "train_post_n0400_count": 4,
+    "val_post_n0400_count": 0,
+    "test_post_n0400_count": 5,
+    "suspect_unlabeled_offset_count_among_pre_n0400": 2,
+    "suspect_unlabeled_sample_ids": [
+      "6ec23152-b3f2-4f1a-97b8-9cc6edc32d45_0",
+      "b7e2e73f-fbbd-4a38-8fce-1572a76d8c5e_0"
+    ]
+  },
+  "estimated_train_norm_mean_shift_if_harmonized": -0.00056,
+  "all_12_band_offset_check_samples": {
+    "039885ad-e4f2-461e-9784-60508d0a7ab5_0": {
+      "B01": {
+        "pre_min_dn": 0,
+        "post_min_dn": 443,
+        "pre_mean_dn": 315.1,
+        "post_mean_dn": 1565.1
+      },
+      "B02": {
+        "pre_min_dn": 1,
+        "post_min_dn": 448,
+        "pre_mean_dn": 374.8,
+        "post_mean_dn": 1678.2
+      },
+      "B03": {
+        "pre_min_dn": 1,
+        "post_min_dn": 598,
+        "pre_mean_dn": 565.1,
+        "post_mean_dn": 1832.7
+      },
+      "B04": {
+        "pre_min_dn": 1,
+        "post_min_dn": 666,
+        "pre_mean_dn": 646.9,
+        "post_mean_dn": 1947.8
+      },
+      "B05": {
+        "pre_min_dn": 1,
+        "post_min_dn": 789,
+        "pre_mean_dn": 963.7,
+        "post_mean_dn": 2184.5
+      },
+      "B06": {
+        "pre_min_dn": 1,
+        "post_min_dn": 886,
+        "pre_mean_dn": 1614.0,
+        "post_mean_dn": 2644.0
+      },
+      "B07": {
+        "pre_min_dn": 1,
+        "post_min_dn": 897,
+        "pre_mean_dn": 1765.5,
+        "post_mean_dn": 2745.6
+      },
+      "B08": {
+        "pre_min_dn": 0,
+        "post_min_dn": 914,
+        "pre_mean_dn": 1877.3,
+        "post_mean_dn": 2855.9
+      },
+      "B8A": {
+        "pre_min_dn": 1,
+        "post_min_dn": 915,
+        "pre_mean_dn": 1898.0,
+        "post_mean_dn": 2825.1
+      },
+      "B09": {
+        "pre_min_dn": 20,
+        "post_min_dn": 1233,
+        "pre_mean_dn": 1927.5,
+        "post_mean_dn": 2829.1
+      },
+      "B11": {
+        "pre_min_dn": 54,
+        "post_min_dn": 1044,
+        "pre_mean_dn": 1138.3,
+        "post_mean_dn": 2116.1
+      },
+      "B12": {
+        "pre_min_dn": 47,
+        "post_min_dn": 1031,
+        "pre_mean_dn": 788.2,
+        "post_mean_dn": 1855.8
+      }
+    },
+    "7f958422-4389-4ce4-9228-2a94ec3c35fe_0": {
+      "B01": {
+        "pre_min_dn": 0,
+        "post_min_dn": 349,
+        "pre_mean_dn": 2261.9,
+        "post_mean_dn": 3134.1
+      },
+      "B02": {
+        "pre_min_dn": 1,
+        "post_min_dn": 0,
+        "pre_mean_dn": 2431.3,
+        "post_mean_dn": 3262.8
+      },
+      "B03": {
+        "pre_min_dn": 1,
+        "post_min_dn": 0,
+        "pre_mean_dn": 2508.3,
+        "post_mean_dn": 3270.9
+      },
+      "B04": {
+        "pre_min_dn": 1,
+        "post_min_dn": 0,
+        "pre_mean_dn": 2402.0,
+        "post_mean_dn": 3238.9
+      },
+      "B05": {
+        "pre_min_dn": 41,
+        "post_min_dn": 0,
+        "pre_mean_dn": 2667.6,
+        "post_mean_dn": 3434.6
+      },
+      "B06": {
+        "pre_min_dn": 233,
+        "post_min_dn": 0,
+        "pre_mean_dn": 3533.5,
+        "post_mean_dn": 3834.9
+      },
+      "B07": {
+        "pre_min_dn": 219,
+        "post_min_dn": 0,
+        "pre_mean_dn": 3745.5,
+        "post_mean_dn": 3892.2
+      },
+      "B08": {
+        "pre_min_dn": 280,
+        "post_min_dn": 316,
+        "pre_mean_dn": 3944.1,
+        "post_mean_dn": 3955.5
+      },
+      "B8A": {
+        "pre_min_dn": 259,
+        "post_min_dn": 0,
+        "pre_mean_dn": 3729.6,
+        "post_mean_dn": 3844.6
+      },
+      "B09": {
+        "pre_min_dn": 692,
+        "post_min_dn": 1105,
+        "pre_mean_dn": 3864.0,
+        "post_mean_dn": 3947.4
+      },
+      "B11": {
+        "pre_min_dn": 9,
+        "post_min_dn": 0,
+        "pre_mean_dn": 338.2,
+        "post_mean_dn": 1417.0
+      },
+      "B12": {
+        "pre_min_dn": 2,
+        "post_min_dn": 0,
+        "pre_mean_dn": 201.0,
+        "post_mean_dn": 1312.6
+      }
+    }
+  },
+  "limitations": [
+    "CaBuAr HDF5 archives do not bundle original Sentinel-2 MTD_MSIL2A.xml, SCL, or MSK_QUALITY layers; BOA_ADD_OFFSET = -1000 is verified from the official ESA PB 04.00 specification and confirmed empirically across all 12 bands.",
+    "Locked test masks (chabud_test.h5) were NOT read during this audit."
+  ]
+}

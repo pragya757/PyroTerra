@@ -1,0 +1,5 @@
+{
+  "criterion": "macro_observable_pr_auc",
+  "epoch": 34,
+  "score": 0.731602
+}

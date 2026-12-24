@@ -1,0 +1,24 @@
+{
+  "config": {
+    "rolling_window": 3,
+    "pooled_weight": 0.5,
+    "macro_observable_weight": 0.5,
+    "warmup_epochs": 10,
+    "early_stopping_patience": 15,
+    "early_stopping_min_delta": 0.0001,
+    "split": "val"
+  },
+  "best_pooled": {
+    "epoch": 14,
+    "score": 0.825876
+  },
+  "best_macro_observable": {
+    "epoch": 24,
+    "score": 0.702115
+  },
+  "best_composite": {
+    "epoch": 19,
+    "score": 0.733024
+  },
+  "total_epochs_recorded": 34
+}

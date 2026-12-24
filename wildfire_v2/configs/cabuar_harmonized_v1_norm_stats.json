@@ -1,0 +1,128 @@
+{
+  "cabuar_s2_l2a_9band": {
+    "computed_from_split": "train_only",
+    "uses_val_or_test_pixels": false,
+    "dataset_version": "cabuar_harmonized_v1",
+    "deduplication_policy": "sorted by sample_id; keep first unique full-image MD5 independently for pre_fire and post_fire within train split; exclude empty valid_mask patches (exact parity with V2.5A: pre=72,427,793 px, post=114,930,708 px, total=187,358,501 px)",
+    "excluded_duplicate_pre_samples": [
+      "a253b245-bb18-4657-8797-6809b754bf52_0"
+    ],
+    "excluded_duplicate_post_samples": [
+      "a253b245-bb18-4657-8797-6809b754bf52_0"
+    ],
+    "excluded_empty_pre_samples": [
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_10",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_3",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_4",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_5",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_6",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_7",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_8",
+      "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_9",
+      "ee00694d-3d15-4e5d-a627-5f4db851ff72_0"
+    ],
+    "description": "CaBuAr harmonized v1 finalized train-only canonical 9-band S2 L2A signed float32 BOA reflectance stats (ESA N0400 -1000 DN applied strictly to valid PB >= 04.00 pixels; consistent pre+post MD5 dedup; zero val/test leakage)",
+    "bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "valid_pixels": 187358501,
+    "pre_valid_pixels": 72427793,
+    "post_valid_pixels": 114930708,
+    "train_events": 246,
+    "train_patches_total": 440,
+    "train_pre_patches_included": 283,
+    "train_post_patches_included": 439,
+    "mean": [
+      0.064815,
+      0.087892,
+      0.106107,
+      0.135445,
+      0.184284,
+      0.205335,
+      0.225343,
+      0.233343,
+      0.171212
+    ],
+    "std": [
+      0.065188,
+      0.068738,
+      0.080414,
+      0.081087,
+      0.08028,
+      0.085359,
+      0.089038,
+      0.111144,
+      0.095943
+    ],
+    "observed_min": [
+      -0.0552,
+      -0.0402,
+      -0.0334,
+      -0.0211,
+      -0.0147,
+      -0.0135,
+      -0.0115,
+      -0.0017,
+      -0.0006
+    ],
+    "observed_max": [
+      2.1147,
+      1.9499,
+      1.8197,
+      1.7722,
+      1.7358,
+      1.7222,
+      1.6744,
+      1.5586,
+      1.5574
+    ],
+    "delta_mean_vs_original_cabuar": [
+      -0.00056,
+      -0.000559,
+      -0.00056,
+      -0.00056,
+      -0.000559,
+      -0.00056,
+      -0.00056,
+      -0.00056,
+      -0.000559
+    ],
+    "delta_std_vs_original_cabuar": [
+      -0.000274,
+      -0.000196,
+      -0.000126,
+      -7.8e-05,
+      -1.1e-05,
+      6.3e-05,
+      0.000123,
+      0.000327,
+      0.000193
+    ],
+    "reflectance_scale_factor": 1.0,
+    "stored_dtype": "float32",
+    "negative_reflectances_preserved": true,
+    "esa_n0400_offset_dn_applied": -1000,
+    "nodata_rule": "DN == 0 or DN == 65535 left at 0.0 with valid_mask=False; offset never applied to nodata",
+    "invalid_fill_after_norm": 0.0,
+    "source_indices_from_12band": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11
+    ],
+    "created_utc": "2026-12-24T07:05:42.633224+00:00"
+  }
+}

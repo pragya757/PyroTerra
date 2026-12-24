@@ -1,0 +1,85 @@
+{
+  "sklearn_installed": false,
+  "evaluation_definition": "Exact step-wise Average Precision (AP) via pure-NumPy mergesort (`validation_reporting.compute_average_precision`), mathematically equivalent to `sklearn.metrics.average_precision_score`.",
+  "subsampling_used": false,
+  "saved_json_precision_note": "Saved test_metrics_per_seed.json PR-AUC values were computed in float64 from full float32 model outputs during evaluation. Compressed .npz prediction archives store probabilities as float16, causing tiny quantization deltas (+0.000085 to +0.000107).",
+  "per_seed": {
+    "42": {
+      "valid_px": 16854150,
+      "pos_px": 4205885,
+      "prevalence": 0.249546,
+      "distinct_float16_thresholds": 14088,
+      "saved_json_ap_float32": 0.698334,
+      "recomputed_ap_float16_archive": 0.698441,
+      "diff_ap_f16_minus_saved_f32": 0.000107,
+      "recomputed_trapezoidal_auc_float16": 0.698327,
+      "diff_trap_minus_ap_f16": -0.000114
+    },
+    "123": {
+      "valid_px": 16854150,
+      "pos_px": 4205885,
+      "prevalence": 0.249546,
+      "distinct_float16_thresholds": 15247,
+      "saved_json_ap_float32": 0.761504,
+      "recomputed_ap_float16_archive": 0.7616,
+      "diff_ap_f16_minus_saved_f32": 9.6e-05,
+      "recomputed_trapezoidal_auc_float16": 0.761502,
+      "diff_trap_minus_ap_f16": -9.8e-05
+    },
+    "2024": {
+      "valid_px": 16854150,
+      "pos_px": 4205885,
+      "prevalence": 0.249546,
+      "distinct_float16_thresholds": 15170,
+      "saved_json_ap_float32": 0.717695,
+      "recomputed_ap_float16_archive": 0.71778,
+      "diff_ap_f16_minus_saved_f32": 8.5e-05,
+      "recomputed_trapezoidal_auc_float16": 0.717779,
+      "diff_trap_minus_ap_f16": -1e-06
+    }
+  },
+  "n0400_cohort_summary": {
+    "train": {
+      "total": 293,
+      "pre_N04": 0,
+      "post_N04": 4,
+      "post_N04_sample_ids": [
+        "039885ad-e4f2-461e-9784-60508d0a7ab5_0",
+        "039885ad-e4f2-461e-9784-60508d0a7ab5_1",
+        "039885ad-e4f2-461e-9784-60508d0a7ab5_2",
+        "039885ad-e4f2-461e-9784-60508d0a7ab5_3"
+      ]
+    },
+    "val": {
+      "total": 63,
+      "pre_N04": 0,
+      "post_N04": 0,
+      "post_N04_sample_ids": []
+    },
+    "test": {
+      "total": 66,
+      "pre_N04": 0,
+      "post_N04": 5,
+      "post_N04_sample_ids": [
+        "7f958422-4389-4ce4-9228-2a94ec3c35fe_0",
+        "7f958422-4389-4ce4-9228-2a94ec3c35fe_1",
+        "7f958422-4389-4ce4-9228-2a94ec3c35fe_2",
+        "7f958422-4389-4ce4-9228-2a94ec3c35fe_3",
+        "7f958422-4389-4ce4-9228-2a94ec3c35fe_4"
+      ]
+    }
+  },
+  "mask_availability": {
+    "hdf5_keys_present": [
+      "comments",
+      "fold"
+    ],
+    "dataset_keys": [
+      "mask",
+      "post_fire",
+      "pre_fire"
+    ],
+    "cloud_or_scl_band_present": false,
+    "valid_mask_definition": "all_zero_or_65535_across_9_canonical_bands (nodata/fill only \u2014 NOT cloud-free!)"
+  }
+}

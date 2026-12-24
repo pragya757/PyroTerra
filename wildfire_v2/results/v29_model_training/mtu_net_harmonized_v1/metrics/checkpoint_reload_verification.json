@@ -1,0 +1,17 @@
+{
+  "42": {
+    "best_epoch": 19,
+    "tau_star": 0.45,
+    "max_abs_diff": 0.0
+  },
+  "123": {
+    "best_epoch": 25,
+    "tau_star": 0.5,
+    "max_abs_diff": 0.0
+  },
+  "2024": {
+    "best_epoch": 21,
+    "tau_star": 0.6,
+    "max_abs_diff": 0.0
+  }
+}
