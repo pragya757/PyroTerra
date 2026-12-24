@@ -1,0 +1,8 @@
+{
+  "criterion": "rolling3_composite",
+  "epoch": 23,
+  "score": 0.7716428333333333,
+  "raw_composite": 0.7690655,
+  "pooled_pr_auc": 0.796914,
+  "macro_observable_pr_auc": 0.741217
+}
