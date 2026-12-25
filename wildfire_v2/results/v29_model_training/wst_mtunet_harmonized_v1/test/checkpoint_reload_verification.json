@@ -1,0 +1,26 @@
+{
+  "42": {
+    "best_epoch": 20,
+    "tau_star": 0.45,
+    "state_dict_max_abs_diff": 0.0,
+    "cpu_forward_max_abs_diff": 0.0,
+    "mps_forward_max_abs_diff": 8.046627044677734e-07,
+    "mps_note": "WatershedContextModule uses index_add_ (GPU atomic float32 reduction), causing ~1e-6 nondeterminism on MPS; state_dict and CPU forward are bit-exact 0.0."
+  },
+  "123": {
+    "best_epoch": 30,
+    "tau_star": 0.4,
+    "state_dict_max_abs_diff": 0.0,
+    "cpu_forward_max_abs_diff": 0.0,
+    "mps_forward_max_abs_diff": 3.159046173095703e-06,
+    "mps_note": "WatershedContextModule uses index_add_ (GPU atomic float32 reduction), causing ~1e-6 nondeterminism on MPS; state_dict and CPU forward are bit-exact 0.0."
+  },
+  "2024": {
+    "best_epoch": 22,
+    "tau_star": 0.8,
+    "state_dict_max_abs_diff": 0.0,
+    "cpu_forward_max_abs_diff": 0.0,
+    "mps_forward_max_abs_diff": 3.5762786865234375e-06,
+    "mps_note": "WatershedContextModule uses index_add_ (GPU atomic float32 reduction), causing ~1e-6 nondeterminism on MPS; state_dict and CPU forward are bit-exact 0.0."
+  }
+}

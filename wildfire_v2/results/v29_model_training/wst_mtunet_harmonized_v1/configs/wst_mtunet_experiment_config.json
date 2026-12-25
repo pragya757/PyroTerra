@@ -1,0 +1,73 @@
+{
+  "experiment_id": "PyroTerra_V29_CaBuAr_Harmonized_V1_WSTMTUNet",
+  "dataset_version": "cabuar_harmonized_v1",
+  "dataset_root": "wildfire_v2/data/processed/cabuar_harmonized_v1",
+  "spectral_norm_json": "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json",
+  "terrain_norm_json": "wildfire_v2/configs/cabuar_terrain_norm_stats.json",
+  "scale_aspect_trig": false,
+  "model": {
+    "class": "wildfire_v2.models.wst_mtunet.WSTMTUNet",
+    "loader_mode": "wst_mtunet",
+    "in_channels_per_branch": 9,
+    "terrain_channels": 5,
+    "film_identity_init": true,
+    "watershed_pooling": "masked_mean_integer_ids_exact_gather",
+    "base_filters": 32,
+    "norm": "group",
+    "bottleneck_dropout": 0.2,
+    "trainable_params": 15365537,
+    "output": "1-ch binary burned-area (logits + sigmoid)"
+  },
+  "training_protocol": {
+    "device_primary": "mps",
+    "device_fallback_policy": "explicit_log_only_never_silent",
+    "batch_size": 2,
+    "num_workers": 0,
+    "max_epochs": 50,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "loss": "Masked Weighted BCE (pos_weight=1.0) + Masked Soft Dice (smooth=1.0; skipped when batch has 0 valid positives)",
+    "scheduler": "ReduceLROnPlateau(mode='max', factor=0.5, patience=6, min_lr=1e-6) monitoring composite_val_score",
+    "early_stopping": {
+      "monitor": "composite_val_score_3ep_rolling",
+      "mode": "max",
+      "patience": 15,
+      "min_delta": 0.0001,
+      "warmup_epochs": 10
+    },
+    "augmentation": "vector_aware_D4",
+    "augmentation_verified": true,
+    "augmentation_module": "wildfire_v2/preprocessing/vector_d4_augmentation.py",
+    "augmentation_applies_to": "train_only",
+    "resolution": "512x512",
+    "random_crops": false,
+    "augmentation_note": "Verified in V2.9 Stage 4 (57/57 tests PASS; 64/64 analytic Horn(D4(DEM))==D4_vec(Horn(DEM)) commutativity checks <1e-5; exact bit-for-bit inverse and 4xR90 restoration; lossless int64 HYBAS_ID preservation; val/test strictly refused).",
+    "validation_frequency": "every_epoch",
+    "checkpoint_selection": {
+      "primary_metric": "3-epoch rolling mean of (0.5 * pooled_val_pr_auc + 0.5 * macro_observable_val_pr_auc)",
+      "save_best_composite": "best_composite_seed<SEED>.pth",
+      "save_best_pooled_pr_auc": "best_pooled_prauc_seed<SEED>.pth",
+      "save_last": "last_seed<SEED>.pth"
+    },
+    "threshold_selection": "Grid [0.10, 0.90] step 0.05 on validation split only (maximize pooled valid-pixel Dice/F1); locked per checkpoint before test evaluation"
+  },
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "split_ids": {
+    "dataset_version": "cabuar_harmonized_v1",
+    "cohort": "CaBuAr_harmonized_v1_common_terrain_ready",
+    "train_samples": 293,
+    "train_events": 165,
+    "val_samples": 63,
+    "val_events": 35,
+    "test_samples_locked": 66,
+    "test_events_locked": 20,
+    "split_manifest_sha256": "87cfce7dd97751016868cb3b62f6a364f6910862e8e937d58c910c0d8f6ce6cd",
+    "spectral_norm_sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2",
+    "terrain_norm_sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "cabuar_terrain_5band_land_only": {
+    "computed_from_split": "train_only",
+    "uses_val_or_test_pixels": false,
+    "description": "CaBuAr train-only terrain 5-band stats over land pixels (dem_valid & watershed_valid==1); HYBAS_ID excluded",
+    "bands": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "relative_elevation"
+    ],
+    "valid_pixels": 112874385,
+    "mean": [
+      916.177886,
+      13.711142,
+      -0.031016,
+      -0.019516,
+      0.007023
+    ],
+    "std": [
+      728.693202,
+      10.755957,
+      0.666007,
+      0.673675,
+      54.60542
+    ],
+    "observed_min": [
+      -19.169722,
+      0.0,
+      -1.0,
+      -1.0,
+      -351.343964
+    ],
+    "observed_max": [
+      4408.599609,
+      77.525291,
+      1.0,
+      1.0,
+      499.113525
+    ],
+    "train_terrain_patches": 439,
+    "source_dem": "COPERNICUS/DEM/GLO30_2024_1",
+    "native_dem_res_m": 30.0,
+    "tpi_radius_m": 990.0,
+    "hybas_id_normalized": false,
+    "aspect_in_unit_range": true,
+    "recommended_scaling": {
+      "elevation": "z_score_train_only",
+      "slope": "z_score_train_only",
+      "aspect_sin": "keep_raw_[-1,1]_default",
+      "aspect_cos": "keep_raw_[-1,1]_default",
+      "relative_elevation": "z_score_train_only",
+      "HYBAS_ID": "DO_NOT_NORMALIZE_categorical_id"
+    },
+    "created_utc": "2026-12-23T06:00:18.580392+00:00"
+  }
+}
