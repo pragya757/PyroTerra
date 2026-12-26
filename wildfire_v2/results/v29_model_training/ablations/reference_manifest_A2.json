@@ -1,0 +1,178 @@
+{
+  "manifest_version": "pyroterra_v29_ablation_reference_A2_v1",
+  "created_utc": "2026-12-26T04:54:01.307908+00:00",
+  "policy": "IMMUTABLE REFERENCE \u2014 original A2 directory preserved in-place without modification or duplication.",
+  "experiment_dir": "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat",
+  "file_count": 42,
+  "total_hashed_bytes": 1112478796,
+  "files": {
+    "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+      "bytes": 3217,
+      "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+    },
+    "wildfire_v2/configs/cabuar_terrain_norm_stats.json": {
+      "bytes": 1392,
+      "sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb"
+    },
+    "wildfire_v2/models/ablations/siamese_terrain_concat.py": {
+      "bytes": 6035,
+      "sha256": "837c36f22198d674842d3fd4b62d0419e67ea8462010b0e76a43669f6906876e"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_123/best_composite_meta.json": {
+      "bytes": 192,
+      "sha256": "8498a7a9eba16972359b2ad7db93e163101791257e49b87c0bf7a1ec70d9ed25"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_123/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "fa3e70dafc873b444ca9ab130271cb1da4eef72a5175a751bd382aee1471522a"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_123/best_pooled_meta.json": {
+      "bytes": 69,
+      "sha256": "89f7cba46005898900d5e2e86ceb3fe4a6c55f88d49cd502bd7c658cfdcb0f47"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_123/selection_history.csv": {
+      "bytes": 3245,
+      "sha256": "b4b399df2482fd4edc66e22dafcf58a90e9aac71bc033fb69af4dcade6deb084"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_123/selection_summary.json": {
+      "bytes": 459,
+      "sha256": "51d92d67c2998f3fecc597d125dec441efe94dee8488faa5b0d47722a4c2c830"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_2024/best_composite_meta.json": {
+      "bytes": 182,
+      "sha256": "f2331d2b007ffc4df7c3e02930f99e9bbdc8d2cfb32f8c155122f432c0f490cf"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_2024/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "a89bb07283ee668ae29055b51342a934ff6b781f2d303c87b8c4506d73e085e5"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_2024/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "4420f348469f84325e9ea8a87aafdacbb6406536d6093c42b569c0da45d9d7ab"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_2024/selection_history.csv": {
+      "bytes": 3492,
+      "sha256": "b77773f682d4e40ccb42b172b607e354579c2ed7d99b3d45a9d045d915e0df3a"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_2024/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "5df2586afbba6e72f3d4a09713b9e0e733b98bffb976b13c4d9c23241c5dd82e"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_42/best_composite_meta.json": {
+      "bytes": 174,
+      "sha256": "c4a94f778453da09f4683e3196765c02a85bc4f388ba92f3819d7059278b6ec3"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_42/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "b1b9f34294263764b104d51adae8c7077583f66f244c813111e1e58714c9097c"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_42/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "82adcf936bcc36fb1c76dde01dcf85292c0010c96d4e9ee8e0f6a555face23d2"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_42/selection_history.csv": {
+      "bytes": 3381,
+      "sha256": "58eece19f26e7b722708209116d91b30e5d79d454ea136b8219df814751fa85c"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/_selector_meta_seed_42/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "e069bd2b24318dad6f38c35d08564e48af3285d612321a7186856a27daffd9bb"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_123_best.pt": {
+      "bytes": 111190391,
+      "sha256": "f27d7f8385f36d64e15c43425ab0c2684ca615df364c6aa4e24b85704a947f86"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_123_best_inference.pt": {
+      "bytes": 37058953,
+      "sha256": "b03d11c19b174f6ac4f36819a1976deed21564777ab083b79004b0f5abd8ab34"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_123_best_pooled.pt": {
+      "bytes": 111193353,
+      "sha256": "4c5d218cf54e195c1651139d3c87008d105b1aa2cb2c240b5e6f41e43f55091a"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_123_last.pt": {
+      "bytes": 111190839,
+      "sha256": "bb0145d5129fb4a12a058edb9488bdbcd0d4b3dbb1193c42c9ced23b88567d6d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_2024_best.pt": {
+      "bytes": 111190741,
+      "sha256": "1b921585b87182ed40d85c948a98d0bad32308a745de1bc359dc18e3fe020b36"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_2024_best_inference.pt": {
+      "bytes": 37059045,
+      "sha256": "1a4968074fa040e761dec361dcfb2e91e821daaee5997bec21b343e2c4fe4e28"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_2024_best_pooled.pt": {
+      "bytes": 111193703,
+      "sha256": "346d4b17b7b49bc9a87017b1fd75c5b239f49720d7c3959406a5e221d0be4aed"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_2024_last.pt": {
+      "bytes": 111191189,
+      "sha256": "52f7af778f014f2789e016252b7c0324a1a556e5fac8b764db0979876d1c506d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_42_best.pt": {
+      "bytes": 111190041,
+      "sha256": "de8783c9aaafffb3ddc3ab17c1c6050d3ed2b522226a40dc438555d1792cc79d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_42_best_inference.pt": {
+      "bytes": 37058861,
+      "sha256": "a571a4d803a404ba90b441f9b31e78fec806a62fdeeab2659c13ae74f5ebffbc"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_42_best_pooled.pt": {
+      "bytes": 111193003,
+      "sha256": "1d395c9e3104073d32ee6db1cd5ad1d912665dd777588e5822cd526e9ec75f74"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/checkpoints/a2_seed_42_last.pt": {
+      "bytes": 111190489,
+      "sha256": "61a41e6da904f27f7ccd4eeace98034bcb0ff4a2ae0633223d89d11c56665d97"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/configs/a2_experiment_config.json": {
+      "bytes": 3265,
+      "sha256": "cb52066684cf36f3c04a37ad6c726efabd313886d79e9db6fbc93a963cbeffb5"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/configs/environment_info.json": {
+      "bytes": 407,
+      "sha256": "0abcaf2e57f1d73061aa07fc373d1e9cf276e0e93e5dced04cb519932d8226e6"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/figures/training/a2_three_seed_training_curves.png": {
+      "bytes": 312936,
+      "sha256": "4b83d5b3db150c14e37ca448b49aebf637eefdba56c0f7fbce841b3668230141"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/figures/validation/a2_val_threshold_curves.png": {
+      "bytes": 142091,
+      "sha256": "272cbdd789472ed26868fdba4844a96dcdc705d5f6938925fb5264616e2ffccc"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/histories/seed_123_history.csv": {
+      "bytes": 6833,
+      "sha256": "6eb3defc3f463a26e1172025ecc4bbe3864e5a95c1c609276a9adac376493fd6"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/histories/seed_2024_history.csv": {
+      "bytes": 7564,
+      "sha256": "f611c231cfeb5036ca6d8eb74f634df1f0e93a3f221c36c1fd6a99918572a4ac"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/histories/seed_42_history.csv": {
+      "bytes": 7152,
+      "sha256": "5196066161babaf07efbf09a8bd4d97bae3dd65e3f9e125ca0d52b4993f14e57"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/reports/a2_siamese_terrain_concat_report.md": {
+      "bytes": 3545,
+      "sha256": "f9360e28249d35e1f987e9968f6cf614a29c515eb3e180c1d3c90dce257957be"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/validation/training_run_summaries.json": {
+      "bytes": 1381,
+      "sha256": "c636ec3a3e0b096c490053c41e266461d3397f26810375440974d38fc072e7d3"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A2_siamese_terrain_concat/validation/validation_metrics.json": {
+      "bytes": 25244,
+      "sha256": "c2e121e35988114c9e83325f25064174c957a6d772af29492b52a68bd433ba1b"
+    },
+    "wildfire_v2/tests/test_v29_ablation_a2.py": {
+      "bytes": 3479,
+      "sha256": "e81d92217e5bc4c762c1d441e7a9282b17a6b93a1cb34082b908d330641eddb4"
+    },
+    "wildfire_v2/training/v29_ablation_a2_runner.py": {
+      "bytes": 41153,
+      "sha256": "190e3f79cf2198bcf6864ce6dad187724b60f168c1286fd15fb4de9d3011f59e"
+    }
+  }
+}

@@ -1,0 +1,1154 @@
+{
+  "manifest_version": "pyroterra_v29_ablation_reference_A1_A5_v1",
+  "created_utc": "2026-12-25T14:54:48.369042+00:00",
+  "policy": "IMMUTABLE REFERENCE \u2014 original A1 and A5 directories preserved in-place without duplication, modification, overwriting, renaming, or deletion.",
+  "dataset_version": "cabuar_harmonized_v1",
+  "common_cohort": {
+    "train_samples": 293,
+    "train_events": 165,
+    "val_samples": 63,
+    "val_events": 35,
+    "test_samples_locked": 66,
+    "test_events_locked": 20
+  },
+  "experiments": {
+    "A1_siamese_unet_baseline": {
+      "label": "A1: Siamese U-Net baseline (no terrain, no watershed)",
+      "experiment_dir": "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1",
+      "config": {
+        "experiment_id": "PyroTerra_V29_CaBuAr_Harmonized_V1_SiameseUNet",
+        "dataset_version": "cabuar_harmonized_v1",
+        "dataset_root": "wildfire_v2/data/processed/cabuar_harmonized_v1",
+        "spectral_norm_json": "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json",
+        "model": {
+          "class": "wildfire_v2.models.siamese_unet.SiameseUNet",
+          "loader_mode": "siamese",
+          "in_channels_per_branch": 9,
+          "fusion_mode": "concat_diff",
+          "shared_encoder_weights": true,
+          "base_filters": 32,
+          "norm": "group",
+          "bottleneck_dropout": 0.2,
+          "trainable_params": 8900865,
+          "output": "1-ch binary burned-area (logits + sigmoid)"
+        },
+        "training_protocol": {
+          "device_primary": "mps",
+          "device_fallback_policy": "explicit_log_only_never_silent",
+          "batch_size": 2,
+          "num_workers": 0,
+          "max_epochs": 50,
+          "optimizer": "AdamW",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "loss": "Masked Weighted BCE (pos_weight=1.0) + Masked Soft Dice (smooth=1.0; skipped when batch has 0 valid positives)",
+          "scheduler": "ReduceLROnPlateau(mode='max', factor=0.5, patience=6, min_lr=1e-6) monitoring composite_val_score",
+          "early_stopping": {
+            "monitor": "composite_val_score_3ep_rolling",
+            "mode": "max",
+            "patience": 15,
+            "min_delta": 0.0001,
+            "warmup_epochs": 10
+          },
+          "augmentation": "vector_aware_D4",
+          "augmentation_verified": true,
+          "augmentation_module": "wildfire_v2/preprocessing/vector_d4_augmentation.py",
+          "augmentation_applies_to": "train_only",
+          "resolution": "512x512",
+          "random_crops": false,
+          "augmentation_note": "Verified in V2.9 Stage 4 (57/57 tests PASS; 64/64 analytic Horn(D4(DEM))==D4_vec(Horn(DEM)) commutativity checks <1e-5; exact bit-for-bit inverse and 4xR90 restoration; lossless int64 HYBAS_ID preservation; val/test strictly refused).",
+          "validation_frequency": "every_epoch",
+          "checkpoint_selection": {
+            "primary_metric": "3-epoch rolling mean of (0.5 * pooled_val_pr_auc + 0.5 * macro_observable_val_pr_auc)",
+            "save_best_composite": "best_composite_seed<SEED>.pth",
+            "save_best_pooled_pr_auc": "best_pooled_prauc_seed<SEED>.pth",
+            "save_last": "last_seed<SEED>.pth"
+          },
+          "threshold_selection": "Grid [0.10, 0.90] step 0.05 on validation split only (maximize pooled valid-pixel Dice/F1); locked per checkpoint before test evaluation"
+        },
+        "seeds": [
+          42,
+          123,
+          2024
+        ],
+        "split_ids": {
+          "dataset_version": "cabuar_harmonized_v1",
+          "cohort": "CaBuAr_harmonized_v1_common_terrain_ready",
+          "train_samples": 293,
+          "train_events": 165,
+          "val_samples": 63,
+          "val_events": 35,
+          "test_samples_locked": 66,
+          "test_events_locked": 20,
+          "split_manifest_sha256": "87cfce7dd97751016868cb3b62f6a364f6910862e8e937d58c910c0d8f6ce6cd",
+          "spectral_norm_sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+        }
+      },
+      "test_summary": {
+        "phase": "V2.9_SiameseUNet_Locked_Test_Summary",
+        "model": "SiameseUNet",
+        "dataset_version": "cabuar_harmonized_v1",
+        "seeds": [
+          42,
+          123,
+          2024
+        ],
+        "test_prevalence": 0.249546,
+        "cohort": "CaBuAr harmonized v1 common terrain-ready locked test (66 samples, 20 events)",
+        "pooled_across_3_seeds": {
+          "precision": {
+            "mean": 0.948355,
+            "std": 0.024154,
+            "min": 0.929205,
+            "max": 0.975491,
+            "per_seed": {
+              "42": 0.929205,
+              "123": 0.940369,
+              "2024": 0.975491
+            }
+          },
+          "recall": {
+            "mean": 0.45527,
+            "std": 0.109059,
+            "min": 0.334425,
+            "max": 0.546373,
+            "per_seed": {
+              "42": 0.546373,
+              "123": 0.485011,
+              "2024": 0.334425
+            }
+          },
+          "f1": {
+            "mean": 0.608724,
+            "std": 0.098792,
+            "min": 0.498091,
+            "max": 0.688127,
+            "per_seed": {
+              "42": 0.688127,
+              "123": 0.639955,
+              "2024": 0.498091
+            }
+          },
+          "dice": {
+            "mean": 0.608724,
+            "std": 0.098792,
+            "min": 0.498091,
+            "max": 0.688127,
+            "per_seed": {
+              "42": 0.688127,
+              "123": 0.639955,
+              "2024": 0.498091
+            }
+          },
+          "iou": {
+            "mean": 0.442239,
+            "std": 0.099515,
+            "min": 0.331639,
+            "max": 0.524538,
+            "per_seed": {
+              "42": 0.524538,
+              "123": 0.470539,
+              "2024": 0.331639
+            }
+          },
+          "fp_rate": {
+            "mean": 0.008954,
+            "std": 0.005633,
+            "min": 0.002794,
+            "max": 0.013842,
+            "per_seed": {
+              "42": 0.01384221,
+              "123": 0.01022717,
+              "2024": 0.00279398
+            }
+          },
+          "pr_auc": {
+            "mean": 0.762384,
+            "std": 0.051116,
+            "min": 0.703595,
+            "max": 0.796333,
+            "per_seed": {
+              "42": 0.796333,
+              "123": 0.787224,
+              "2024": 0.703595
+            }
+          }
+        },
+        "macro_event_across_3_seeds": {
+          "precision": {
+            "mean": 0.567372,
+            "std": 0.045472,
+            "min": 0.51682,
+            "max": 0.604938,
+            "per_seed": {
+              "42": 0.51682,
+              "123": 0.580357,
+              "2024": 0.604938
+            }
+          },
+          "recall": {
+            "mean": 0.417192,
+            "std": 0.08842,
+            "min": 0.336895,
+            "max": 0.511952,
+            "per_seed": {
+              "42": 0.511952,
+              "123": 0.40273,
+              "2024": 0.336895
+            }
+          },
+          "f1": {
+            "mean": 0.4214,
+            "std": 0.020478,
+            "min": 0.398528,
+            "max": 0.438032,
+            "per_seed": {
+              "42": 0.438032,
+              "123": 0.427641,
+              "2024": 0.398528
+            }
+          },
+          "dice": {
+            "mean": 0.4214,
+            "std": 0.020478,
+            "min": 0.398528,
+            "max": 0.438032,
+            "per_seed": {
+              "42": 0.438032,
+              "123": 0.427641,
+              "2024": 0.398528
+            }
+          },
+          "iou": {
+            "mean": 0.329342,
+            "std": 0.024158,
+            "min": 0.304566,
+            "max": 0.352831,
+            "per_seed": {
+              "42": 0.352831,
+              "123": 0.330629,
+              "2024": 0.304566
+            }
+          },
+          "fp_rate": {
+            "mean": 0.008029,
+            "std": 0.005278,
+            "min": 0.003125,
+            "max": 0.013615,
+            "per_seed": {
+              "42": 0.013615,
+              "123": 0.007347,
+              "2024": 0.003125
+            }
+          },
+          "pr_auc": {
+            "mean": 0.535853,
+            "std": 0.013161,
+            "min": 0.526765,
+            "max": 0.550945,
+            "per_seed": {
+              "42": 0.550945,
+              "123": 0.529849,
+              "2024": 0.526765
+            }
+          }
+        },
+        "event_bootstrap_95ci_seed_averaged": {
+          "precision": {
+            "macro_mean": 0.567372,
+            "ci95_low": 0.373369,
+            "ci95_high": 0.74199,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "recall": {
+            "macro_mean": 0.417192,
+            "ci95_low": 0.279994,
+            "ci95_high": 0.551794,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "dice": {
+            "macro_mean": 0.4214,
+            "ci95_low": 0.27992,
+            "ci95_high": 0.556709,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "iou": {
+            "macro_mean": 0.329342,
+            "ci95_low": 0.201596,
+            "ci95_high": 0.451139,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "pr_auc": {
+            "macro_mean": 0.535853,
+            "ci95_low": 0.369137,
+            "ci95_high": 0.701208,
+            "n_events": 20,
+            "n_boot": 2000
+          }
+        },
+        "note": "CaBuAr is a California Sentinel-2 benchmark. Results do NOT claim global or Indian geographic generalization."
+      },
+      "checkpoint_load_verification_val0": {
+        "42": {
+          "best_epoch": 23,
+          "tau_star": 0.75,
+          "val_rolling_composite": 0.771643,
+          "cpu_load_parity_diff": 0.0,
+          "output_shape": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "params": 8900865
+        },
+        "123": {
+          "best_epoch": 15,
+          "tau_star": 0.6,
+          "val_rolling_composite": 0.775584,
+          "cpu_load_parity_diff": 0.0,
+          "output_shape": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "params": 8900865
+        },
+        "2024": {
+          "best_epoch": 27,
+          "tau_star": 0.6,
+          "val_rolling_composite": 0.773164,
+          "cpu_load_parity_diff": 0.0,
+          "output_shape": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "params": 8900865
+        }
+      },
+      "file_count": 55,
+      "total_hashed_bytes": 1161984742,
+      "files": {
+        "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+          "bytes": 3217,
+          "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+        },
+        "wildfire_v2/models/common/blocks.py": {
+          "bytes": 6642,
+          "sha256": "237f716d9af08162a72bb6bbe80802a58de986643c72589866452110d4d08861"
+        },
+        "wildfire_v2/models/siamese_unet/model.py": {
+          "bytes": 5558,
+          "sha256": "ea72e988103db37c9c1ce284f65af2fbf5a587ff72e46cd7f269b5713b61544d"
+        },
+        "wildfire_v2/notebooks/24_v29_siamese_unet_harmonized_training.ipynb": {
+          "bytes": 9727184,
+          "sha256": "016af5137f7a70ad42a4edd4898ac3b42381d6c50586036fbca9a9c4255f6ec4"
+        },
+        "wildfire_v2/preprocessing/build_nb24.py": {
+          "bytes": 16961,
+          "sha256": "36c9cb743a65e700e122b2ce2533f5fc6b9c71d06e2586c606e126d7a40cb32f"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_123/best_composite_meta.json": {
+          "bytes": 192,
+          "sha256": "886c1bf3bb7d805b7ddce2c2ed3d8e33e17988c649ebf919162042a250b882f1"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_123/best_macro_observable_meta.json": {
+          "bytes": 80,
+          "sha256": "f24a35d58980251b6419ae2ac2b54968fe5a70847029a8a59864e55446bedd1d"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_123/best_pooled_meta.json": {
+          "bytes": 70,
+          "sha256": "f575919fac66335ea3112d16eec7d5f192d9aee4288f8c82396287a1de3b140a"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_123/selection_history.csv": {
+          "bytes": 2872,
+          "sha256": "9ca5ab16de1811392feff5127178a263f876bd1b027858e2732a361f1f21da24"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_123/selection_summary.json": {
+          "bytes": 460,
+          "sha256": "ec7f56df02c10ae7c65ef19d72b3851b7ec498085878d517da00170d0deac48f"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_2024/best_composite_meta.json": {
+          "bytes": 182,
+          "sha256": "1dae17e0419f72f825c42723f3b12273ac8a9e27b59d448624b6d956fabacbc2"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_2024/best_macro_observable_meta.json": {
+          "bytes": 80,
+          "sha256": "fb571431ca217ea7cab3d7fee0654918bd19e5bcb5155c88d167a830e8bf0991"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_2024/best_pooled_meta.json": {
+          "bytes": 70,
+          "sha256": "3855cfb15cf1a1f1aa0517547f80995a2983da4d7ae6f0f892172fb7dc38a133"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_2024/selection_history.csv": {
+          "bytes": 3813,
+          "sha256": "287383d1c8ca03170c522a48f3d49b647148fdab3d79d06d23eda85b7de15927"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_2024/selection_summary.json": {
+          "bytes": 460,
+          "sha256": "e7343a5027bbda27683291372df4b225817cc33617e190a3c079a8b97c993e73"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_42/best_composite_meta.json": {
+          "bytes": 183,
+          "sha256": "71819209881bdb6aa01ff32bae6c889de5ef02f3f643f43469015de821d2d1c2"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_42/best_macro_observable_meta.json": {
+          "bytes": 80,
+          "sha256": "d40ad25669bbfda28755074d26bafe59cc03dcaa1568ac4e36fabddf012c86ae"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_42/best_pooled_meta.json": {
+          "bytes": 70,
+          "sha256": "e5b95e96152c62cde851ca0153c9e2e043b1b060fe842ac3b6532953d45133d1"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_42/selection_history.csv": {
+          "bytes": 3572,
+          "sha256": "5ad34219bdca6dbcbe002443abc145587efaef250995916540ae845d197d49a7"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/_selector_meta_seed_42/selection_summary.json": {
+          "bytes": 460,
+          "sha256": "3cc19d5e418af473ffdcc00a8d8dc8dff56358e1afb5457f1f836b9d1f6f7e1c"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_123_best.pt": {
+          "bytes": 106901619,
+          "sha256": "286ab9d52b62e77ebd438239af44253603eb90151567f4e8a947ca50810799ba"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_123_best_inference.pt": {
+          "bytes": 35629742,
+          "sha256": "b6e03bf8602cf41f5eebbccaa4224207202695e569ee1225b1211ef6dd876ff8"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_123_best_pooled.pt": {
+          "bytes": 106904033,
+          "sha256": "57a1b9bc72594faa07362f190fa0d03d620d32021629a932f6f6e10d3053c6a6"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_123_last.pt": {
+          "bytes": 106901939,
+          "sha256": "261ab64afc310c48d2a62484e7a14da897173301da00ccdc1b7797cc7a97839f"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_2024_best.pt": {
+          "bytes": 106901909,
+          "sha256": "40550ad8804955ff158f3c117bb2ae10860f68bfb3e544df5505478380cd661b"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_2024_best_inference.pt": {
+          "bytes": 35629819,
+          "sha256": "58b6245d20e1293839f0b4ea76c68fba25734aae32cac91f19313c117e021b9b"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_2024_best_pooled.pt": {
+          "bytes": 106904323,
+          "sha256": "1c3246dd2bc6b85c0c90e210cde6c475e8f0b0412c4d3f5b1aee13ee675b015c"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_2024_last.pt": {
+          "bytes": 106902229,
+          "sha256": "ac30573cd7b99924fd55f98936a8ad9f1702e1ca8c95a615fc2ab592de840d4c"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_42_best.pt": {
+          "bytes": 106901329,
+          "sha256": "d6ece1a2a7ce064e4758f4c04b79f11093bb87c978d5f5363635bc6cb945186d"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_42_best_inference.pt": {
+          "bytes": 35629665,
+          "sha256": "9357b7864186eb843442f71231c814ca8fd97c3e4adb11c25f7e7e7caab0f967"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_42_best_pooled.pt": {
+          "bytes": 106903743,
+          "sha256": "36b413f3de3f3820482da2727c6004ba76beaed34a515340dc955301f659a5ba"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_42_last.pt": {
+          "bytes": 106901649,
+          "sha256": "c2b3f7b886ccbb55545ae579d7d9f081e33a18d4c4d14856538bfd26ec13d175"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/configs/environment_info.json": {
+          "bytes": 407,
+          "sha256": "b5b25f89209c38457277f9d292245d7c365cb083971580891f37977619819ba0"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/configs/siamese_unet_experiment_config.json": {
+          "bytes": 2914,
+          "sha256": "403d30bab30ce95d42b165e46251f5e4cd514c865ded498194e9000e42dd9dde"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/figures/satellite_visualizations/siamese_burned_area_comparisons.png": {
+          "bytes": 6440126,
+          "sha256": "1054d95215552a5ede7bca9eb0bd7e1933d2fc48d2fd7856b5ce9d3b37fe5d1f"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/figures/testing/siamese_confusion_matrices.png": {
+          "bytes": 153744,
+          "sha256": "4ea50d1925f867f4f1a23660ce3e9f0565c78d5d4aac50eae29cdc33c352037b"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/figures/testing/siamese_pr_curves.png": {
+          "bytes": 110132,
+          "sha256": "0bd2e89284be71df9d04f7c73c4214131d37ad590775fe83343740952f7aadb4"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/figures/testing/siamese_three_seed_and_per_event.png": {
+          "bytes": 102659,
+          "sha256": "6e0855ef09e6e2c2185af22c8d8d2c0187f2c8d689e6e6e54e879b1203c96ccb"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/figures/training/siamese_three_seed_training_curves.png": {
+          "bytes": 305756,
+          "sha256": "202d226552e23ca140e383e7b8b95c00c7062d3559b83a8085f718d27148cb9a"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/figures/validation/siamese_val_threshold_curves.png": {
+          "bytes": 133205,
+          "sha256": "a1aa20da2d01bfc1c23cf8d3fce468d9016555ec7b5fed66a26362e42a7fa32f"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/histories/seed_123_history.csv": {
+          "bytes": 6162,
+          "sha256": "d1d90fbfb3d6e629455c98dcad70085a910620fc717fd7ecfd7545be18e1cb0f"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/histories/seed_2024_history.csv": {
+          "bytes": 8390,
+          "sha256": "238d650e4ac34216d71ff48588d51b3e8c17aabc105ff9528dfa4f0a9ddd09b2"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/histories/seed_42_history.csv": {
+          "bytes": 7650,
+          "sha256": "f037e5f243f112a5e21b5efca62428afd78f7677689552a8d483ce9959cc77e7"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/predictions/seed_123/siamese_unet_seed_123_test_predictions.npz": {
+          "bytes": 24712943,
+          "sha256": "7e8c43bb836b425101af9062dc90ff8ba6d3392554b195d0f1fde0960cb2e6d9"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/predictions/seed_2024/siamese_unet_seed_2024_test_predictions.npz": {
+          "bytes": 25654078,
+          "sha256": "fc10f59c3116a145f2f08b91a7e785405c285b63af7bd536deeeac521c174523"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/predictions/seed_42/siamese_unet_seed_42_test_predictions.npz": {
+          "bytes": 25455134,
+          "sha256": "6a348ec2736e64d20ecfbe694122cb8915f5c7eea0e3994e0df06cebb46c32b8"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/reports/siamese_unet_harmonized_v1_report.md": {
+          "bytes": 3330,
+          "sha256": "2aebb69940af048e1905f57521ed114c35f3a1256c561db4400b3ad23e5e7ff3"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/test/checkpoint_reload_verification.json": {
+          "bytes": 252,
+          "sha256": "a0a80143755b22d138e69c7899a6048c0f51009c759c8ef75f3672fec0b9898a"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/test/per_event_metrics.csv": {
+          "bytes": 8859,
+          "sha256": "bc293e62b8f83190db11105c18178d986941d8c88534d0df79f5e71f05985452"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/test/test_metrics_per_seed.json": {
+          "bytes": 5869,
+          "sha256": "58d5afd2fd0a64af9ca093858af3eeb1b8abe8408838958623d8328f46422c8c"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/test/test_metrics_summary.json": {
+          "bytes": 4330,
+          "sha256": "ef6b7b8411e2ad2f0502ecb08833c7beb43ff4dda1858f38e034b5839ae3e98d"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/validation/training_run_summaries.json": {
+          "bytes": 1299,
+          "sha256": "1ff342aa1446a1f8f3bf48181d76285c80f32074a81e71c48ab835284897728d"
+        },
+        "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/validation/validation_metrics.json": {
+          "bytes": 25158,
+          "sha256": "3e02e3fe5f28eea0db1a3767fb4007e1dc42f51fedde55750132ae567198a757"
+        },
+        "wildfire_v2/tests/test_v24_siamese_unet.py": {
+          "bytes": 3516,
+          "sha256": "046f4791d0d32696b601c7c115beef4a8955edf8966df21eee0605d36fc17963"
+        },
+        "wildfire_v2/training/v29_siamese_unet_harmonized_runner.py": {
+          "bytes": 54624,
+          "sha256": "92fb6d58d9de1f3eeeff6bdfa6a2537a9f75b54b626ec21e04b899e683edc6f9"
+        }
+      },
+      "prediction_geotiffs": {
+        "seed_123": {
+          "count": 66,
+          "total_bytes": 90959602,
+          "merkle_sha256": "631c05acdeb4e19ff0f92eb7ac7352a99e73ac405fede50fd1297735acdf67a3"
+        },
+        "seed_2024": {
+          "count": 66,
+          "total_bytes": 92161066,
+          "merkle_sha256": "a74f7ec8c647763ed61a4a70939e9e77bb0dd2c4de91ab4cc97afec6908474d6"
+        },
+        "seed_42": {
+          "count": 66,
+          "total_bytes": 91605702,
+          "merkle_sha256": "24e1ba8b75eec3451d2645c7d773fcc55737d8dc41bc92eb3e52a6bf8a08645d"
+        }
+      }
+    },
+    "A5_wst_mtunet_complete": {
+      "label": "A5: Complete WST-MTUNet (Siamese + terrain FiLM + HydroBASINS L12 watershed context)",
+      "experiment_dir": "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1",
+      "config": {
+        "experiment_id": "PyroTerra_V29_CaBuAr_Harmonized_V1_WSTMTUNet",
+        "dataset_version": "cabuar_harmonized_v1",
+        "dataset_root": "wildfire_v2/data/processed/cabuar_harmonized_v1",
+        "spectral_norm_json": "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json",
+        "terrain_norm_json": "wildfire_v2/configs/cabuar_terrain_norm_stats.json",
+        "scale_aspect_trig": false,
+        "model": {
+          "class": "wildfire_v2.models.wst_mtunet.WSTMTUNet",
+          "loader_mode": "wst_mtunet",
+          "in_channels_per_branch": 9,
+          "terrain_channels": 5,
+          "film_identity_init": true,
+          "watershed_pooling": "masked_mean_integer_ids_exact_gather",
+          "base_filters": 32,
+          "norm": "group",
+          "bottleneck_dropout": 0.2,
+          "trainable_params": 15365537,
+          "output": "1-ch binary burned-area (logits + sigmoid)"
+        },
+        "training_protocol": {
+          "device_primary": "mps",
+          "device_fallback_policy": "explicit_log_only_never_silent",
+          "batch_size": 2,
+          "num_workers": 0,
+          "max_epochs": 50,
+          "optimizer": "AdamW",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.0001,
+          "loss": "Masked Weighted BCE (pos_weight=1.0) + Masked Soft Dice (smooth=1.0; skipped when batch has 0 valid positives)",
+          "scheduler": "ReduceLROnPlateau(mode='max', factor=0.5, patience=6, min_lr=1e-6) monitoring composite_val_score",
+          "early_stopping": {
+            "monitor": "composite_val_score_3ep_rolling",
+            "mode": "max",
+            "patience": 15,
+            "min_delta": 0.0001,
+            "warmup_epochs": 10
+          },
+          "augmentation": "vector_aware_D4",
+          "augmentation_verified": true,
+          "augmentation_module": "wildfire_v2/preprocessing/vector_d4_augmentation.py",
+          "augmentation_applies_to": "train_only",
+          "resolution": "512x512",
+          "random_crops": false,
+          "augmentation_note": "Verified in V2.9 Stage 4 (57/57 tests PASS; 64/64 analytic Horn(D4(DEM))==D4_vec(Horn(DEM)) commutativity checks <1e-5; exact bit-for-bit inverse and 4xR90 restoration; lossless int64 HYBAS_ID preservation; val/test strictly refused).",
+          "validation_frequency": "every_epoch",
+          "checkpoint_selection": {
+            "primary_metric": "3-epoch rolling mean of (0.5 * pooled_val_pr_auc + 0.5 * macro_observable_val_pr_auc)",
+            "save_best_composite": "best_composite_seed<SEED>.pth",
+            "save_best_pooled_pr_auc": "best_pooled_prauc_seed<SEED>.pth",
+            "save_last": "last_seed<SEED>.pth"
+          },
+          "threshold_selection": "Grid [0.10, 0.90] step 0.05 on validation split only (maximize pooled valid-pixel Dice/F1); locked per checkpoint before test evaluation"
+        },
+        "seeds": [
+          42,
+          123,
+          2024
+        ],
+        "split_ids": {
+          "dataset_version": "cabuar_harmonized_v1",
+          "cohort": "CaBuAr_harmonized_v1_common_terrain_ready",
+          "train_samples": 293,
+          "train_events": 165,
+          "val_samples": 63,
+          "val_events": 35,
+          "test_samples_locked": 66,
+          "test_events_locked": 20,
+          "split_manifest_sha256": "87cfce7dd97751016868cb3b62f6a364f6910862e8e937d58c910c0d8f6ce6cd",
+          "spectral_norm_sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2",
+          "terrain_norm_sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb"
+        }
+      },
+      "test_summary": {
+        "phase": "V2.9_WSTMTUNet_Locked_Test_Summary",
+        "model": "WSTMTUNet",
+        "dataset_version": "cabuar_harmonized_v1",
+        "seeds": [
+          42,
+          123,
+          2024
+        ],
+        "test_prevalence": 0.249546,
+        "cohort": "CaBuAr harmonized v1 common terrain-ready locked test (66 samples, 20 events)",
+        "pooled_across_3_seeds": {
+          "precision": {
+            "mean": 0.959162,
+            "std": 0.013749,
+            "min": 0.944855,
+            "max": 0.972275,
+            "per_seed": {
+              "42": 0.960355,
+              "123": 0.944855,
+              "2024": 0.972275
+            }
+          },
+          "recall": {
+            "mean": 0.521788,
+            "std": 0.117894,
+            "min": 0.386379,
+            "max": 0.601631,
+            "per_seed": {
+              "42": 0.601631,
+              "123": 0.386379,
+              "2024": 0.577355
+            }
+          },
+          "f1": {
+            "mean": 0.670922,
+            "std": 0.106321,
+            "min": 0.548472,
+            "max": 0.739801,
+            "per_seed": {
+              "42": 0.739801,
+              "123": 0.548472,
+              "2024": 0.724493
+            }
+          },
+          "dice": {
+            "mean": 0.670922,
+            "std": 0.106321,
+            "min": 0.548472,
+            "max": 0.739801,
+            "per_seed": {
+              "42": 0.739801,
+              "123": 0.548472,
+              "2024": 0.724493
+            }
+          },
+          "iou": {
+            "mean": 0.510971,
+            "std": 0.115672,
+            "min": 0.377858,
+            "max": 0.58705,
+            "per_seed": {
+              "42": 0.58705,
+              "123": 0.377858,
+              "2024": 0.568004
+            }
+          },
+          "fp_rate": {
+            "mean": 0.007077,
+            "std": 0.001439,
+            "min": 0.005475,
+            "max": 0.008259,
+            "per_seed": {
+              "42": 0.00825876,
+              "123": 0.00749866,
+              "2024": 0.00547458
+            }
+          },
+          "pr_auc": {
+            "mean": 0.804652,
+            "std": 0.095626,
+            "min": 0.694909,
+            "max": 0.870094,
+            "per_seed": {
+              "42": 0.848954,
+              "123": 0.694909,
+              "2024": 0.870094
+            }
+          }
+        },
+        "macro_event_across_3_seeds": {
+          "precision": {
+            "mean": 0.592073,
+            "std": 0.045409,
+            "min": 0.557539,
+            "max": 0.643509,
+            "per_seed": {
+              "42": 0.557539,
+              "123": 0.643509,
+              "2024": 0.575171
+            }
+          },
+          "recall": {
+            "mean": 0.448479,
+            "std": 0.089673,
+            "min": 0.345335,
+            "max": 0.507941,
+            "per_seed": {
+              "42": 0.507941,
+              "123": 0.345335,
+              "2024": 0.49216
+            }
+          },
+          "f1": {
+            "mean": 0.453136,
+            "std": 0.067168,
+            "min": 0.375639,
+            "max": 0.494551,
+            "per_seed": {
+              "42": 0.489219,
+              "123": 0.375639,
+              "2024": 0.494551
+            }
+          },
+          "dice": {
+            "mean": 0.453136,
+            "std": 0.067168,
+            "min": 0.375639,
+            "max": 0.494551,
+            "per_seed": {
+              "42": 0.489219,
+              "123": 0.375639,
+              "2024": 0.494551
+            }
+          },
+          "iou": {
+            "mean": 0.366257,
+            "std": 0.062811,
+            "min": 0.293734,
+            "max": 0.403308,
+            "per_seed": {
+              "42": 0.401728,
+              "123": 0.293734,
+              "2024": 0.403308
+            }
+          },
+          "fp_rate": {
+            "mean": 0.005712,
+            "std": 0.000566,
+            "min": 0.00521,
+            "max": 0.006325,
+            "per_seed": {
+              "42": 0.006325,
+              "123": 0.0056,
+              "2024": 0.00521
+            }
+          },
+          "pr_auc": {
+            "mean": 0.553055,
+            "std": 0.039756,
+            "min": 0.507268,
+            "max": 0.578819,
+            "per_seed": {
+              "42": 0.573078,
+              "123": 0.507268,
+              "2024": 0.578819
+            }
+          }
+        },
+        "event_bootstrap_95ci_seed_averaged": {
+          "precision": {
+            "macro_mean": 0.592073,
+            "ci95_low": 0.402922,
+            "ci95_high": 0.749781,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "recall": {
+            "macro_mean": 0.448479,
+            "ci95_low": 0.304778,
+            "ci95_high": 0.588442,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "dice": {
+            "macro_mean": 0.453136,
+            "ci95_low": 0.307089,
+            "ci95_high": 0.59524,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "iou": {
+            "macro_mean": 0.366257,
+            "ci95_low": 0.226707,
+            "ci95_high": 0.494472,
+            "n_events": 20,
+            "n_boot": 2000
+          },
+          "pr_auc": {
+            "macro_mean": 0.553055,
+            "ci95_low": 0.39298,
+            "ci95_high": 0.709613,
+            "n_events": 20,
+            "n_boot": 2000
+          }
+        },
+        "note": "CaBuAr is a California Sentinel-2 benchmark. Results do NOT claim global or Indian geographic generalization."
+      },
+      "checkpoint_load_verification_val0": {
+        "42": {
+          "best_epoch": 20,
+          "tau_star": 0.45,
+          "val_rolling_composite": 0.785995,
+          "cpu_load_parity_diff": 0.0,
+          "output_shape": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "params": 15365537
+        },
+        "123": {
+          "best_epoch": 30,
+          "tau_star": 0.4,
+          "val_rolling_composite": 0.773779,
+          "cpu_load_parity_diff": 0.0,
+          "output_shape": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "params": 15365537
+        },
+        "2024": {
+          "best_epoch": 22,
+          "tau_star": 0.8,
+          "val_rolling_composite": 0.769971,
+          "cpu_load_parity_diff": 0.0,
+          "output_shape": [
+            1,
+            1,
+            512,
+            512
+          ],
+          "params": 15365537
+        }
+      },
+      "file_count": 57,
+      "total_hashed_bytes": 1943380001,
+      "files": {
+        "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+          "bytes": 3217,
+          "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+        },
+        "wildfire_v2/configs/cabuar_terrain_norm_stats.json": {
+          "bytes": 1392,
+          "sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb"
+        },
+        "wildfire_v2/models/common/blocks.py": {
+          "bytes": 6642,
+          "sha256": "237f716d9af08162a72bb6bbe80802a58de986643c72589866452110d4d08861"
+        },
+        "wildfire_v2/models/siamese_unet/model.py": {
+          "bytes": 5558,
+          "sha256": "ea72e988103db37c9c1ce284f65af2fbf5a587ff72e46cd7f269b5713b61544d"
+        },
+        "wildfire_v2/models/wst_mtunet/model.py": {
+          "bytes": 11783,
+          "sha256": "15d61a9dad3549c0b2ccaf0bfa1e8b2869c517df2edb8725a705385e570ce193"
+        },
+        "wildfire_v2/notebooks/25_v29_wst_mtunet_harmonized_training.ipynb": {
+          "bytes": 12743045,
+          "sha256": "8b20a24d0601b7a7d74994279fbbe3de6cfa4c2542a9b0f4fd11a0be62d3a5e4"
+        },
+        "wildfire_v2/preprocessing/build_nb25.py": {
+          "bytes": 25316,
+          "sha256": "d712dd32c6e7806ea75d9fffbbd7fff7c4d3ae9a5dbf5cd4d10c382395c9ff69"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_123/best_composite_meta.json": {
+          "bytes": 182,
+          "sha256": "acc1926c9753bba0121700b946efb66a03425d995da27e1dede130da7edb2157"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_123/best_macro_observable_meta.json": {
+          "bytes": 80,
+          "sha256": "aea8d73f9efa681b60ce100000dbb3d985d93290fdad8bf91d624a413339a84e"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_123/best_pooled_meta.json": {
+          "bytes": 69,
+          "sha256": "e31ae6a336b4eccfaebde52b2c47aa13e308418540aea6b5acce25a5af11f2a8"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_123/selection_history.csv": {
+          "bytes": 4216,
+          "sha256": "10292df9d9ed2fb6b710f92c699a4e2a2890c4da95e4543925dea0ad8e5c751c"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_123/selection_summary.json": {
+          "bytes": 459,
+          "sha256": "285163bb6aaaee6cf6d03965ee637be878a03bff1e0a11ebec86a9b7d1dbb9a6"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_2024/best_composite_meta.json": {
+          "bytes": 183,
+          "sha256": "48f2d35f8aeb17fa69c0fd2fa924d05513db14e7e276ac591c009dc4dd952604"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_2024/best_macro_observable_meta.json": {
+          "bytes": 80,
+          "sha256": "7d60ace3a46d4f799292599beb0e0068d8406bd9e9ae7e6907e038567fe486ff"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_2024/best_pooled_meta.json": {
+          "bytes": 70,
+          "sha256": "afa400c93988a7b27b1e6cc93eb5f137d0de750682d0faf37509e383c6464ee5"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_2024/selection_history.csv": {
+          "bytes": 3491,
+          "sha256": "ed11b0b1bde7011b19071037f591758f26932323234b43a125f5fe1284aa04d0"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_2024/selection_summary.json": {
+          "bytes": 460,
+          "sha256": "141b403059e250550a4fe5970f9a0b882588930fd100f1419fe32e5b67d786e6"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_42/best_composite_meta.json": {
+          "bytes": 182,
+          "sha256": "8d873bc7859a0325272d67de1ef5d49349515b8396d2c6b09dc44585e5ae102f"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_42/best_macro_observable_meta.json": {
+          "bytes": 80,
+          "sha256": "e84d19eee67fc90730c5d84a4ada34c4e684f2460b52594eeb0b2d8db9852b74"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_42/best_pooled_meta.json": {
+          "bytes": 70,
+          "sha256": "2b5c18d5073735a97602b594fc423de723204c636c09c4701f2882ed6da7dfe1"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_42/selection_history.csv": {
+          "bytes": 3321,
+          "sha256": "db0f372aeddb99a1a9de7931a57256fbff1c8f6b70350234b65b472f58052fb5"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/_selector_meta_seed_42/selection_summary.json": {
+          "bytes": 460,
+          "sha256": "b42cd77642c39138e137fcfd3b8b8f2be7dc9055ec7fb36390faec777fd5dcf0"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_123_best.pt": {
+          "bytes": 184543975,
+          "sha256": "39c60d96eba8201018c30b72ca3208166bcff5cc18c5f5db14ecca3f7ac0d1d4"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_123_best_inference.pt": {
+          "bytes": 61507579,
+          "sha256": "095236d72c457f399e7e067404a0ecaefdca1ece67e524e84ef5d2593802b3c7"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_123_best_pooled.pt": {
+          "bytes": 184548313,
+          "sha256": "49f05496d55808c2f0e721f8e83e4cd40a389218a79599bbd7108c2d98983b86"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_123_last.pt": {
+          "bytes": 184544679,
+          "sha256": "1bae83a9b1d94ff370bc8f50368cf35d007a11a140d114616673cad114fcfc02"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_2024_best.pt": {
+          "bytes": 184544485,
+          "sha256": "2dc919ff44504c01d5f715d950c10fc050cb767ed34b0227f1c27020a5dea5f7"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_2024_best_inference.pt": {
+          "bytes": 61507711,
+          "sha256": "68f654dee12095b6624d9e06af969356045d60d91ff37faa50c04124984d072f"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_2024_best_pooled.pt": {
+          "bytes": 184548823,
+          "sha256": "bf84ed64d65de40b761fef22cda3098a28527de6ff66dc8520f397584971e95d"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_2024_last.pt": {
+          "bytes": 184545189,
+          "sha256": "93ef83e61c75d99ba98c5f248512ed93be01b60b8c27e2299cea1254b2b7b1c6"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_42_best.pt": {
+          "bytes": 184543465,
+          "sha256": "be5b98cb005d395ea8887d254ef8d0283c60b1d7f51f4ad76a45a998be9c244d"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_42_best_inference.pt": {
+          "bytes": 61507447,
+          "sha256": "7bbcaffd02d6f3b79c47a21990a42e6e7c68168aa4c3f9dffe5cbaf72e9c3ce5"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_42_best_pooled.pt": {
+          "bytes": 184547803,
+          "sha256": "387dabb31694cc282be345a4334643ea4b21fd11c975db2f1e8e1f252242b0e5"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_42_last.pt": {
+          "bytes": 184544169,
+          "sha256": "8b9aa69bed9e60dec319327e135b3a191572c7f98f653bae709a611ee355587b"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/configs/environment_info.json": {
+          "bytes": 407,
+          "sha256": "9caeb980c4e33cdcd93b610337d94f81d4f06555e131a7f278af27859456625c"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/configs/wst_mtunet_experiment_config.json": {
+          "bytes": 3168,
+          "sha256": "b500e72b3759e33009928daae928552ff2cd99e2e375c7c6e8a8512f1005ffd5"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/figures/satellite_visualizations/wst_burned_area_comparisons.png": {
+          "bytes": 8211044,
+          "sha256": "b1eaa57ed60b1d32221f2bee46e7168305485da09dba67ffd6cab618849b35b6"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/figures/testing/wst_confusion_matrices.png": {
+          "bytes": 153844,
+          "sha256": "1ef6271e04198c5a964b38a6779b88f85a0a0e05ad07264517165bb509ea284a"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/figures/testing/wst_pr_curves.png": {
+          "bytes": 109270,
+          "sha256": "deb97af77147c2126a0b7bd3ae973477b9e2f3844a56f3b609ef8f3dbd35fd5e"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/figures/testing/wst_three_seed_and_per_event.png": {
+          "bytes": 102617,
+          "sha256": "10c14612f48fb67bdfc10266e661318bb2cca9ee11e053a259ca314ee166fd7c"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/figures/training/wst_three_seed_training_curves.png": {
+          "bytes": 368868,
+          "sha256": "0187df8972536ecf216e12c16555f113d4eb4045a63606921829ddfb12ba48af"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/figures/validation/wst_val_threshold_curves.png": {
+          "bytes": 134882,
+          "sha256": "b8413b83c63a3c696f6682bff7a04a49ccc427032af9e090fe125a36cd841079"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/histories/seed_123_history.csv": {
+          "bytes": 10790,
+          "sha256": "ce82b296a1718df7285cf228b3397846870b4b5e75277ab1deea9cda712776d5"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/histories/seed_2024_history.csv": {
+          "bytes": 8989,
+          "sha256": "e04b3f7f3ab999a32b0a0c4a3e34c98dd47e26f5ec6e5bd2e36c72dfb29c98e8"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/histories/seed_42_history.csv": {
+          "bytes": 8400,
+          "sha256": "6e13394d8df92b70f0ba6644ea0daa14a0ee87c1a7a535268a8b14995b2cb50d"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/predictions/seed_123/wst_mtunet_seed_123_test_predictions.npz": {
+          "bytes": 25127838,
+          "sha256": "72187a6de368815cc6aa6a6dafaa9af2d0b5b1f269b0d511db53518b60ed3fa8"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/predictions/seed_2024/wst_mtunet_seed_2024_test_predictions.npz": {
+          "bytes": 24801224,
+          "sha256": "6921959bc6c604e9a5dc12c17f7088bb35896bc1c540e8bb80f2da2a327a2f60"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/predictions/seed_42/wst_mtunet_seed_42_test_predictions.npz": {
+          "bytes": 25948982,
+          "sha256": "4e86d577bc2d95f3d197291aac2b74e2f9ae292bc55e5021fa57bdbf1c3893a7"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/reports/wst_mtunet_harmonized_v1_report.md": {
+          "bytes": 10712,
+          "sha256": "60d1acef3b7029a932f955d9b9d5b1a45786db8002d16440adb7fee7c5b8dbb3"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/test/checkpoint_reload_verification.json": {
+          "bytes": 1081,
+          "sha256": "b68190845e11c9f13459b11527cc9c21714dd7efb34bd708627e1134921d6e9e"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/test/per_event_metrics.csv": {
+          "bytes": 8921,
+          "sha256": "bd88a56b53241a133556a9034de7340b7dd21f3bf7427da3708912404380efec"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/test/test_metrics_per_seed.json": {
+          "bytes": 5864,
+          "sha256": "3f8ef8ec61234e6ae8c08aab7de524144cd9b65988567b89558ede7510266e8a"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/test/test_metrics_summary.json": {
+          "bytes": 4330,
+          "sha256": "9a1bbb3a34109daa42a608da7303e2cc72831affae8e8d3f968fc47ee549c62d"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/validation/training_run_summaries.json": {
+          "bytes": 1300,
+          "sha256": "096ea0ac07b74b51adb146a16f2307537b56db2ddc3f3bb346782b2a4abfca63"
+        },
+        "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/validation/validation_metrics.json": {
+          "bytes": 25372,
+          "sha256": "ed88a250c66642a18116af1be92a22ce8f1637977dd465c16e7d9ac886ec83ad"
+        },
+        "wildfire_v2/tests/test_v24_wst_mtunet.py": {
+          "bytes": 4976,
+          "sha256": "ab891d98208d644d806153c7c930766bacfb3387dafff7f5a8330cdc6b949710"
+        },
+        "wildfire_v2/training/v29_wst_mtunet_harmonized_runner.py": {
+          "bytes": 83128,
+          "sha256": "2612bd0b21c71aa91f1033d35eb2238e796632717621eda172db9063b02d5e56"
+        }
+      },
+      "prediction_geotiffs": {
+        "seed_123": {
+          "count": 66,
+          "total_bytes": 91714142,
+          "merkle_sha256": "1ef15d1d75069e0c4e394ad3c3a3982e0e570de48fbd9a02014bccdfdf989454"
+        },
+        "seed_2024": {
+          "count": 66,
+          "total_bytes": 91266854,
+          "merkle_sha256": "9974184ac8a8475cdbcc7a0405a20b99a35ed25d74c7c2ed3ca496c6562023d9"
+        },
+        "seed_42": {
+          "count": 66,
+          "total_bytes": 92891954,
+          "merkle_sha256": "e038ae837cf35ac960b0c1c4b9d19a27219b0b1b1dbf3c78be35283b8765ab1b"
+        }
+      }
+    }
+  }
+}

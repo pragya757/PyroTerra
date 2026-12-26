@@ -1,0 +1,174 @@
+{
+  "manifest_version": "pyroterra_v29_ablation_reference_A4_v1",
+  "created_utc": "2026-12-26T16:32:40.415757+00:00",
+  "policy": "IMMUTABLE REFERENCE \u2014 A4 directory preserved in-place without modification or duplication.",
+  "experiment_dir": "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context",
+  "file_count": 41,
+  "total_hashed_bytes": 1153833418,
+  "files": {
+    "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+      "bytes": 3217,
+      "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+    },
+    "wildfire_v2/models/ablations/siamese_watershed_context.py": {
+      "bytes": 6273,
+      "sha256": "09b7515c83c539121fef70b883a5ce86bdb48f4604e4d81af025f1cc18140a45"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_123/best_composite_meta.json": {
+      "bytes": 183,
+      "sha256": "c0f6bce630ea9a5fe194438a8284a039bc39d650457596fe28d96b69badb4950"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_123/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "35e58b48de14573115c1055fc220d6162776bb2771ab715d3f3b361467c410c8"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_123/best_pooled_meta.json": {
+      "bytes": 69,
+      "sha256": "38c2c0340fbba35c5c2c0483dbe5f7d6869368ae3b7d853dad3e1d81e92f39ac"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_123/selection_history.csv": {
+      "bytes": 2862,
+      "sha256": "e6855fc57cfa46538dbd61ce671470e65a5b2ee4bf1633ab3f921270715c944b"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_123/selection_summary.json": {
+      "bytes": 459,
+      "sha256": "07cdc455b2d12c59a534d9e0298510d132fcf29eb619624fa41dd82e6138948b"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_2024/best_composite_meta.json": {
+      "bytes": 183,
+      "sha256": "45fd09c48852187e4556dd6914ec3c0833a64b2e6470608345f9fb42c87ed393"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_2024/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "12081b6b04838084d1bf9882ce6531d58e3ebc27cfe057b607f50fc353c82209"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_2024/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "ccf63a5777b11f374b105ceaa4570a61947c9b72e31a02db346ceacb04282969"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_2024/selection_history.csv": {
+      "bytes": 2719,
+      "sha256": "d3eba5ca556f5bcc0b5bb254967287cf4be5dae825d7b4f218e601e77acc57bc"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_2024/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "78752dec6807bdb4d1080e6e05d80003d7c154a511842b0613e6ce9df17508c1"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_42/best_composite_meta.json": {
+      "bytes": 181,
+      "sha256": "e828b96640b8de94b0eb47cd9d1719e3d1aadd8441d620e007dbebfb587aff8c"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_42/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "0829228fe1f080da1c7010cb92cff5df3f67077a546fcc9be0d1d1d2a4694b7e"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_42/best_pooled_meta.json": {
+      "bytes": 69,
+      "sha256": "a7975da8cbea52550fc73ecef960c6a84397a83237ba0873dabdd87a8d853387"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_42/selection_history.csv": {
+      "bytes": 2772,
+      "sha256": "369375cd3ed6a2f496f940a51d229102fc1d0b5e1883861c2b772b164e6729cf"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/_selector_meta_seed_42/selection_summary.json": {
+      "bytes": 459,
+      "sha256": "7377e11aff83ce19fbc432ebe10fc77ca571aca2b2079e293e03a5708e51eb3f"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_123_best.pt": {
+      "bytes": 115320759,
+      "sha256": "f4d86aa1c2a2c8182f9397833c7cb1bcaeddfa8a1fee26cd679e929328dea0dd"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_123_best_inference.pt": {
+      "bytes": 38435657,
+      "sha256": "271d8456b9bd6056bf7b8c12b8e7bc4c544124a4e5ff424175e061a9b49c33fe"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_123_best_pooled.pt": {
+      "bytes": 115323721,
+      "sha256": "7c1582284207869f0fb2c390f9e0adb6c73813d2ae64ac56324008300de9ef1e"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_123_last.pt": {
+      "bytes": 115321207,
+      "sha256": "06d9aff2aaf2848986b35c188650cf26724b5c3f499d3dae0ad9471e8b5756f5"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_2024_best.pt": {
+      "bytes": 115321109,
+      "sha256": "2342fdacf3d91f523d607a7b249c1b0a99facaa9e9b119e729527f8148f394fb"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_2024_best_inference.pt": {
+      "bytes": 38435749,
+      "sha256": "83c35548ea276cfee59a11935c92759e0a42ef0c80e4deb7ce3b6beec48403f9"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_2024_best_pooled.pt": {
+      "bytes": 115324071,
+      "sha256": "fbe42f9215bd602340b417f8d9a51f17da526b30d7a568dcd44d4332bc46b2ab"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_2024_last.pt": {
+      "bytes": 115321557,
+      "sha256": "263e789edc0847acf7da76a6e11f10f545639bf033f7ac563dc4731260bb35d4"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_42_best.pt": {
+      "bytes": 115320409,
+      "sha256": "11070c2329b15c5efec661d6f061268fca5f5ed55611439eef12f864556f4ef3"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_42_best_inference.pt": {
+      "bytes": 38435565,
+      "sha256": "499ef4068134a3476c81110ec95968b7cde459e29918b6d6af17fe8c00f1decc"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_42_best_pooled.pt": {
+      "bytes": 115323371,
+      "sha256": "6fb8d7a93c1021a89d5f1d333d4c129224d5b9ed4d9177515723dd77d2092832"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/checkpoints/a4_seed_42_last.pt": {
+      "bytes": 115320857,
+      "sha256": "859ecdbe9aec1d556079868c928ddfe6bca66a4886653d6ef45480888c056140"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/configs/a4_experiment_config.json": {
+      "bytes": 3167,
+      "sha256": "60f0c2673aa00261ef5b45a60b5045c71e9718e7c122f1cade3cd3c20e1bdf55"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/configs/environment_info.json": {
+      "bytes": 407,
+      "sha256": "c160e00732fb35cf01fa3bf9d762d7849aca56b7483a3eab545c6837baf7ee0f"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/figures/training/a4_three_seed_training_curves.png": {
+      "bytes": 364480,
+      "sha256": "d08bcfe84d022e5454c8308ef372a48c199d2ddcb6a168efa1d30d8dc5eedce4"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/figures/validation/a4_val_threshold_curves.png": {
+      "bytes": 136960,
+      "sha256": "5ed804b2443eba1ac1ebfb590f00a61dd64adfca2a01ea8cf6cd211cf96d23a7"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/histories/seed_123_history.csv": {
+      "bytes": 6637,
+      "sha256": "7ae48651b5fa53608c3194c34ee81203449a699a5f87b3b59882494ac7f4acc5"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/histories/seed_2024_history.csv": {
+      "bytes": 6393,
+      "sha256": "117ba76ec9a7194ee5df1d8852934c75bef134e1197e6a76774a6f5afd16abb8"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/histories/seed_42_history.csv": {
+      "bytes": 6657,
+      "sha256": "0d328f6fbe6411633582b6bdb60c367c5ac78abe474ac67992835c1a08cbb028"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/reports/a4_siamese_watershed_context_report.md": {
+      "bytes": 4893,
+      "sha256": "1b25d4531eb1da559c99ecd9f1d002cddf468be25416cda9ef21764440f63e97"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/validation/training_run_summaries.json": {
+      "bytes": 1485,
+      "sha256": "059baba4938145103f5b16bfcf5eb3ea4c8a82729d7a8e636b7d63741715140d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A4_siamese_watershed_context/validation/validation_metrics.json": {
+      "bytes": 25331,
+      "sha256": "4bc052c0cdcc4e4bc9bba058d164fd26c82d4fc7696d3ba1f10bdba124f3375c"
+    },
+    "wildfire_v2/tests/test_v29_ablation_a4.py": {
+      "bytes": 6907,
+      "sha256": "dcd9098dba021164c1f5375a2e54c710f048dbe8a0af0d7cd1ba812f07ecb68e"
+    },
+    "wildfire_v2/training/v29_ablation_a4_runner.py": {
+      "bytes": 45853,
+      "sha256": "d03e783168c91203427abd76ea52df8d5669bf3d76955707b582d78bf306b56e"
+    }
+  }
+}
