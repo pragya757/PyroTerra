@@ -1,0 +1,38 @@
+[
+  {
+    "split": "val",
+    "files_extracted": 459,
+    "extracted_bytes": 3032360692,
+    "extracted_gib": 2.8241,
+    "extension_counts": {
+      ".tif": 406,
+      ".json": 53
+    },
+    "elapsed_sec": 5.74,
+    "keep_png": false
+  },
+  {
+    "split": "test",
+    "files_extracted": 891,
+    "extracted_bytes": 5875357444,
+    "extracted_gib": 5.4719,
+    "extension_counts": {
+      ".tif": 792,
+      ".json": 99
+    },
+    "elapsed_sec": 10.83,
+    "keep_png": false
+  },
+  {
+    "split": "train",
+    "files_extracted": 2426,
+    "extracted_bytes": 12674213379,
+    "extracted_gib": 11.8038,
+    "extension_counts": {
+      ".tif": 2145,
+      ".json": 281
+    },
+    "elapsed_sec": 29.38,
+    "keep_png": false
+  }
+]

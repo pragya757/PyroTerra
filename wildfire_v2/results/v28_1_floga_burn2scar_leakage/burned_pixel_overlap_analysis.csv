@@ -1,0 +1,11 @@
+pair_num,floga_event_id,b2s_fire_id,eval_grid,shared_valid_px,floga_b1_raw_in_tile_px,floga_b2_other_fire_raw_in_tile_px,floga_b1_valid_in_tile_px,b2s_any_burn_raw_in_tile_px,b2s_any_burn_valid_in_tile_px,inter_valid_b1_any_px,inter_raw_b1_any_px,inter_valid_b1_fresh2_px,inter_valid_b1_old3_px,inter_valid_b1_older7_px,inter_raw_b2_other_fire_any_px,inter_raw_b1_pass2_any_px,burned_px_iou_valid,burned_px_dice_valid,pct_of_full_floga_burn_raw,pct_of_b2s_burn_raw,b2s_age_days_on_fl_burn,floga_label_unique_in_tile,b2s_mask_unique_in_tile,status
+1,2019/637342_48,effis_218895,"b2s 10m (EPSG:32635, 256x256)",0,0,0,0,51071,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,"{0: 60425, 255: 5111}","{0: 14465, 2: 51071}",ALIGNED_VERIFIED
+2,2019/637342_48,effis_221043,"b2s 10m (EPSG:32634, 256x256)",0,0,0,0,1458,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 64078, 2: 1458}",ALIGNED_VERIFIED
+3,2019/637342_48,effis_231926,"b2s 10m (EPSG:32634, 256x256)",65536,0,0,0,4345,4345,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 61191, 2: 4345}",ALIGNED_VERIFIED
+4,2019/637342_48,effis_237462,"b2s 10m (EPSG:32634, 256x256)",12158,0,0,0,53033,11061,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 12503, 2: 53033}",ALIGNED_VERIFIED
+5,2019/637342_48,effis_54719,"b2s 10m (EPSG:32634, 256x256)",65513,0,0,0,36311,36311,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 29202, 2: 36311, 6: 23}",ALIGNED_VERIFIED
+6,2021/887929_754,effis_218895,"b2s 10m (EPSG:32635, 256x256)",0,0,0,0,51071,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,"{0: 60425, 255: 5111}","{0: 14465, 2: 51071}",ALIGNED_VERIFIED
+7,2021/887929_754,effis_221043,"b2s 10m (EPSG:32634, 256x256)",9415,0,0,0,1458,183,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 64078, 2: 1458}",ALIGNED_VERIFIED
+8,2021/887929_754,effis_231926,"b2s 10m (EPSG:32634, 256x256)",64582,0,0,0,4345,4345,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 61191, 2: 4345}",ALIGNED_VERIFIED
+9,2021/887929_754,effis_237462,"b2s 10m (EPSG:32634, 256x256)",16722,0,0,0,53033,14496,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,none,{0: 65536},"{0: 12503, 2: 53033}",ALIGNED_VERIFIED
+10,2021/887929_754,effis_54719,"b2s 10m (EPSG:32634, 256x256)",33427,36832,0,18009,36311,17980,17330,35543,17330,0,0,0,35543,0.928774,0.963072,70.4994,97.8849,"[24, 24, 24]","{0: 28704, 1: 36832}","{0: 29202, 2: 36311, 6: 23}",ALIGNED_VERIFIED

@@ -1,0 +1,23 @@
+{
+  "phase": "V2.9_Stage4",
+  "status": "COMPLETE_PASS",
+  "augmentation": "vector_aware_D4",
+  "augmentation_verified": true,
+  "augmentation_applies_to": "train_only",
+  "resolution": "512x512",
+  "random_crops": false,
+  "aspect_convention": "downslope_clockwise_from_north_sin_east_cos_north",
+  "analytic_plane_checks_passed": 64,
+  "analytic_plane_checks_total": 64,
+  "in_place_aliasing_bug_caught_and_fixed": true,
+  "inverse_and_4xR90_max_abs_diff": 0.0,
+  "watershed_id_dtype": "int64",
+  "watershed_id_interpolation": false,
+  "val_test_augmentation_refused": true,
+  "tests_passed": 57,
+  "tests_total": 57,
+  "protected_hashes_ok": 12,
+  "protected_hashes_total": 12,
+  "training_started": false,
+  "notebook_path": "wildfire_v2/notebooks/22_v29_stage4_augmentation_verification.ipynb"
+}

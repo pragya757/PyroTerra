@@ -1,0 +1,99 @@
+{
+  "status": "COMPLETE_PASS",
+  "generated_by": "wildfire_v2/notebooks/14_v25_cabuar_collection_preprocessing.ipynb",
+  "total_patches": 602,
+  "unique_events": 318,
+  "paired_patches": 424,
+  "paired_events": 220,
+  "post_only_patches": 178,
+  "post_only_events": 98,
+  "georeferenced_patches": 600,
+  "terrain_ready_patches": 600,
+  "events_overlap_across_splits": 0,
+  "split_audit": {
+    "strategy": "event_grouped_honoring_chabud_test",
+    "seed": 42,
+    "multi_fold_events_in_original": 0,
+    "chabud_overlap_with_folds_0_4": 0,
+    "cross_fold_overlap_pairs_original": [],
+    "split_events": {
+      "train": 246,
+      "val": 52,
+      "test": 20
+    },
+    "split_patches": {
+      "train": 440,
+      "val": 94,
+      "test": 68
+    },
+    "split_paired_patches": {
+      "train": 293,
+      "val": 63,
+      "test": 68
+    }
+  },
+  "band_mapping_12_to_9": {
+    "source_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11
+    ],
+    "canonical_bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "dropped_bands": [
+      "B01",
+      "B08",
+      "B09"
+    ]
+  },
+  "dnbr_polarity_check": {
+    "paired_burned_mean_dnbr": 0.3111,
+    "paired_unburned_mean_dnbr": 0.0443
+  },
+  "terrain_coverage": {
+    "dem_valid_pct_min": 100.0,
+    "dem_valid_pct_median": 100.0,
+    "dem_valid_pct_max": 100.0,
+    "ws_valid_pct_min": 0.462,
+    "ws_valid_pct_median": 100.0,
+    "ws_valid_pct_max": 100.0
+  },
+  "storage_gib": {
+    "raw_cabuar": 6.106,
+    "processed_total_incl_terrain": 7.36,
+    "terrain_only": 2.306,
+    "grand_total_cabuar": 13.466
+  },
+  "model_compatibility": {
+    "mtu_temporal_samples_train": 293,
+    "siamese_samples_train": 293,
+    "wst_mtunet_samples_train": 293,
+    "mtu_post_only_samples_train": 440,
+    "devices_verified": [
+      "cpu",
+      "mps"
+    ]
+  },
+  "normalization_configs": {
+    "spectral": "wildfire_v2/configs/cabuar_train_norm_stats.json",
+    "terrain": "wildfire_v2/configs/cabuar_terrain_norm_stats.json"
+  },
+  "training_performed": false,
+  "real_data_evaluation_performed": false,
+  "protected_files_unchanged": true
+}

@@ -1,0 +1,90 @@
+{
+  "phase": "V2.9_Stage1",
+  "dataset": "CaBuAr",
+  "status": "COMPLETE_PASS",
+  "checks_passed": 17,
+  "checks_total": 17,
+  "devices_verified": [
+    "cpu",
+    "mps"
+  ],
+  "split_summary": [
+    {
+      "split": "train",
+      "total_patches": 440,
+      "unique_events_total": 246,
+      "paired_patches": 293,
+      "unique_events_paired": 165,
+      "paired_and_terrain_patches": 293,
+      "unique_events_paired_and_terrain": 165,
+      "post_only_patches": 147,
+      "unique_events_post_only": 81,
+      "terrain_unavailable_patches": 0,
+      "terrain_unavailable_ids": ""
+    },
+    {
+      "split": "val",
+      "total_patches": 94,
+      "unique_events_total": 52,
+      "paired_patches": 63,
+      "unique_events_paired": 35,
+      "paired_and_terrain_patches": 63,
+      "unique_events_paired_and_terrain": 35,
+      "post_only_patches": 31,
+      "unique_events_post_only": 17,
+      "terrain_unavailable_patches": 0,
+      "terrain_unavailable_ids": ""
+    },
+    {
+      "split": "test",
+      "total_patches": 68,
+      "unique_events_total": 20,
+      "paired_patches": 68,
+      "unique_events_paired": 20,
+      "paired_and_terrain_patches": 66,
+      "unique_events_paired_and_terrain": 20,
+      "post_only_patches": 0,
+      "unique_events_post_only": 0,
+      "terrain_unavailable_patches": 2,
+      "terrain_unavailable_ids": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_1;ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13"
+    },
+    {
+      "split": "TOTAL",
+      "total_patches": 602,
+      "unique_events_total": 318,
+      "paired_patches": 424,
+      "unique_events_paired": 220,
+      "paired_and_terrain_patches": 422,
+      "unique_events_paired_and_terrain": 220,
+      "post_only_patches": 178,
+      "unique_events_post_only": 98,
+      "terrain_unavailable_patches": 2,
+      "terrain_unavailable_ids": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_1;ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13"
+    }
+  ],
+  "cross_split_patch_bbox_overlaps_count": 162,
+  "cross_split_patch_bbox_max_iou": 1.0,
+  "terrain_unavailable_patches": [
+    {
+      "sample_id": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_1",
+      "event_id": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0",
+      "split": "test",
+      "has_pre_fire": true,
+      "has_post_fire": true,
+      "coord_verified": false,
+      "terrain_available": false
+    },
+    {
+      "sample_id": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13",
+      "event_id": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0",
+      "split": "test",
+      "has_pre_fire": true,
+      "has_post_fire": true,
+      "coord_verified": false,
+      "terrain_available": false
+    }
+  ],
+  "training_started": false,
+  "ready_for_stage2_pilot": true,
+  "elapsed_sec": 18.06
+}

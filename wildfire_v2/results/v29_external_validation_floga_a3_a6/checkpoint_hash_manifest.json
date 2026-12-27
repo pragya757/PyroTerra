@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-12-27T14:00:49.755527+00:00",
+  "spectral_norm_path": "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json",
+  "spectral_norm_sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2",
+  "terrain_norm_path": "wildfire_v2/configs/cabuar_terrain_norm_stats.json",
+  "terrain_norm_sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb",
+  "cabuar_locked_test_accessed": false,
+  "floga_locked_test_accessed": false,
+  "checkpoints": [
+    {
+      "model": "A3: Terrain FiLM",
+      "seed": 42,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A3_siamese_terrain_film/checkpoints/a3_seed_42_best_inference.pt",
+      "bytes": 57303290,
+      "sha256": "74d9398355d1555819b965ebe5874f0924df16d85514751908b4dfa019b3b375",
+      "reference_manifest": "reference_manifest_A3.json",
+      "sha_verified_match": true,
+      "selected_threshold_locked": 0.1,
+      "best_epoch": 20
+    },
+    {
+      "model": "A3: Terrain FiLM",
+      "seed": 123,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A3_siamese_terrain_film/checkpoints/a3_seed_123_best_inference.pt",
+      "bytes": 57303407,
+      "sha256": "f19cac3bea9352fb966f295400aba486fdc1a7e1bf1618273f288002ff21bdb6",
+      "reference_manifest": "reference_manifest_A3.json",
+      "sha_verified_match": true,
+      "selected_threshold_locked": 0.2,
+      "best_epoch": 25
+    },
+    {
+      "model": "A3: Terrain FiLM",
+      "seed": 2024,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A3_siamese_terrain_film/checkpoints/a3_seed_2024_best_inference.pt",
+      "bytes": 57303524,
+      "sha256": "46fb8da7024878597d2a35b3f7ba479c6fa7ffe026e26aa7e01a28bb03706582",
+      "reference_manifest": "reference_manifest_A3.json",
+      "sha_verified_match": true,
+      "selected_threshold_locked": 0.4,
+      "best_epoch": 31
+    },
+    {
+      "model": "A6: Cap-Matched",
+      "seed": 42,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_42_best_inference.pt",
+      "bytes": 58099167,
+      "sha256": "1a09d92ace2dff9b7d0598f4a145116d8e5d31baae9ca0fcf934a3d7262e8857",
+      "reference_manifest": "reference_manifest_A6.json",
+      "sha_verified_match": true,
+      "selected_threshold_locked": 0.7,
+      "best_epoch": 19
+    },
+    {
+      "model": "A6: Cap-Matched",
+      "seed": 123,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_123_best_inference.pt",
+      "bytes": 58099244,
+      "sha256": "354f112c7bb3f4c7cf171abaf6d38b1a949e694b7378f90e416177fce74d4038",
+      "reference_manifest": "reference_manifest_A6.json",
+      "sha_verified_match": true,
+      "selected_threshold_locked": 0.75,
+      "best_epoch": 32
+    },
+    {
+      "model": "A6: Cap-Matched",
+      "seed": 2024,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_2024_best_inference.pt",
+      "bytes": 58099321,
+      "sha256": "25ac239ef44ee5de161252ca0a9cf6ca97c7803d49133dd1d46647713117de24",
+      "reference_manifest": "reference_manifest_A6.json",
+      "sha_verified_match": true,
+      "selected_threshold_locked": 0.75,
+      "best_epoch": 20
+    }
+  ]
+}

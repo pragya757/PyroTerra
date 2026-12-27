@@ -1,0 +1,14 @@
+{
+  "cpu": {
+    "ckpt_path": "wildfire_v2/results/v29_stage2_mtunet_smoke_test/checkpoints/mtunet_smoke_cpu.pth",
+    "ckpt_bytes": 94317589,
+    "max_reload_abs_diff": 0.0,
+    "reload_match_ok": true
+  },
+  "mps": {
+    "ckpt_path": "wildfire_v2/results/v29_stage2_mtunet_smoke_test/checkpoints/mtunet_smoke_mps.pth",
+    "ckpt_bytes": 94317781,
+    "max_reload_abs_diff": 0.0,
+    "reload_match_ok": true
+  }
+}

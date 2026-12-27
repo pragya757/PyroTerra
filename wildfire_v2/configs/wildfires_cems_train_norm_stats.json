@@ -1,0 +1,138 @@
+{
+  "wildfires_cems_s2_l2a_9band": {
+    "computed_from_split": "train_only",
+    "uses_val_or_test_pixels": false,
+    "description": "Wildfires-CEMS train-only canonical 9-band POST-FIRE S2 L2A reflectance stats (float32 unit reflectance, excluding CM!=0 cloud/smoke/shadow and all-zero/non-finite nodata)",
+    "bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "source_indices_from_12band": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11
+    ],
+    "reflectance_scale_factor": 1.0,
+    "cloud_exclude_values": [
+      1,
+      2,
+      3
+    ],
+    "train_scenes_unique": 279,
+    "train_scenes_duplicate_skipped": 0,
+    "valid_pixels": 470362296,
+    "mean": [
+      0.049307,
+      0.07159,
+      0.087386,
+      0.119642,
+      0.180701,
+      0.206785,
+      0.230776,
+      0.218713,
+      0.155985
+    ],
+    "std": [
+      0.032788,
+      0.041482,
+      0.06195,
+      0.062978,
+      0.07227,
+      0.083474,
+      0.090913,
+      0.10017,
+      0.084793
+    ],
+    "observed_min": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "observed_max": [
+      2.2032,
+      1.9664,
+      1.8048,
+      1.6078,
+      1.643,
+      1.6543,
+      1.6678,
+      1.5491,
+      1.559
+    ],
+    "pct_gt_1_0": [
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0002,
+      0.0003,
+      0.0004,
+      0.0006,
+      0.0012,
+      0.0028
+    ],
+    "pct_lt_0_0": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "invalid_fill_after_norm": 0.0,
+    "created_utc": "2026-12-23T10:24:33.464892+00:00"
+  },
+  "comparison_only": {
+    "cm_exclude_1_only_thick_clouds": {
+      "computed_from_split": "train_only",
+      "uses_val_or_test_pixels": false,
+      "cloud_exclude_values": [
+        1
+      ],
+      "valid_pixels": 472875433,
+      "mean": [
+        0.049383,
+        0.0716,
+        0.087329,
+        0.119541,
+        0.180557,
+        0.206615,
+        0.230572,
+        0.218384,
+        0.15575
+      ],
+      "std": [
+        0.032848,
+        0.041495,
+        0.061908,
+        0.062973,
+        0.072337,
+        0.083548,
+        0.091007,
+        0.100263,
+        0.08484
+      ]
+    }
+  }
+}

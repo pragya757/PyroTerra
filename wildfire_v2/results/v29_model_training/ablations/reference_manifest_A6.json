@@ -1,0 +1,179 @@
+{
+  "manifest_version": "pyroterra_v29_ablation_reference_A6_v1",
+  "created_utc": "2026-12-26T23:57:45.114922+00:00",
+  "policy": "IMMUTABLE REFERENCE \u2014 A6 directory preserved in-place without modification or duplication.",
+  "experiment_dir": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched",
+  "file_count": 42,
+  "total_hashed_bytes": 1743770397,
+  "files": {
+    "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+      "bytes": 3217,
+      "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+    },
+    "wildfire_v2/models/ablations/siamese_capacity_matched.py": {
+      "bytes": 9953,
+      "sha256": "fddc02fa796e5f38454434e3c609a2b3ec8fae6a317b3dc9b68ab7e1c07b41ff"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/a6_training.log": {
+      "bytes": 20133,
+      "sha256": "cfe2bcd30abdf117bbff974a4b9c0249b1d2a1d3bcf50a0c5087364fcdf0fecd"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_123/best_composite_meta.json": {
+      "bytes": 182,
+      "sha256": "b109304d8e2fc04150ff1a6f9bf8e05080fbdd1cd404343346baa9d524999087"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_123/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "7d10014acb095b5c8af2e79c0aafe45e5977911aebe68bd384626035ffd35216"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_123/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "9b1f1e8737bc58bdbfcdc8e768c18ffeea78d0e6111c5cdd05e2e37575e2407d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_123/selection_history.csv": {
+      "bytes": 4310,
+      "sha256": "ae77da642aa91cad30685060293cc77dfee68efa22ff05dce69b7faa96626152"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_123/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "e9898f5f4e3cd303e5706a82ec51f3c07ebf0b98f5025df27451ccb8468fa774"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_2024/best_composite_meta.json": {
+      "bytes": 183,
+      "sha256": "ee9d9ec93da25361e7c26e2a4f33ae49ebbc433bdeaa040800626899019ddf95"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_2024/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "87d633cabd12ab9e54b7ea659759c4134fb6eb430439755b512e36907b9e8f2d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_2024/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "5d927147157b09bc8e31eb512a06e0fb6bd403ecd0ec3de5b124d5e47bf5eeed"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_2024/selection_history.csv": {
+      "bytes": 3305,
+      "sha256": "38a68e2a4490f2ffaf4d55560f44b732c4119fb2dae3a1b830d43c1962c344cd"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_2024/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "c05ad924b6ec2ff40a99ba96e7ae6aca704d43c86cdb4e4b962cb2d72d0b2ab2"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_42/best_composite_meta.json": {
+      "bytes": 182,
+      "sha256": "2c4daae623c7dd46138972cde163990ba730063c01379767123638b77a44bfa1"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_42/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "e6ddb8f472d244171d2293a8f75913b656fb4ca6b2c98d4a6e61d397f269e6ed"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_42/best_pooled_meta.json": {
+      "bytes": 69,
+      "sha256": "e98cbc5c49c23b55f3e2ce69c6044dfb44aa08df66d1baa2f66074c53f4eee39"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_42/selection_history.csv": {
+      "bytes": 3171,
+      "sha256": "c2b08efaa6b745dd185d880e6c0389f34dc338cd7a511470922d754eda963238"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/_selector_meta_seed_42/selection_summary.json": {
+      "bytes": 459,
+      "sha256": "f85da7320fbc1d685e4a0394ae94fdca136cc22fad1bc7e0a43fc7dc732dacbd"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_123_best.pt": {
+      "bytes": 174308703,
+      "sha256": "84aee60d6067dbd5c110e7d1ee7579dacc15e80b0104a2537b6c3b40cd5f2ffe"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_123_best_inference.pt": {
+      "bytes": 58099244,
+      "sha256": "354f112c7bb3f4c7cf171abaf6d38b1a949e694b7378f90e416177fce74d4038"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_123_best_pooled.pt": {
+      "bytes": 174311181,
+      "sha256": "ec24da81e241bc5573cf7296a308af543fd23d5f9dff6ee2b62ba10678bdd6c6"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_123_last.pt": {
+      "bytes": 174309087,
+      "sha256": "72af047f7b905eb4e59f877ac3d0660a64ef89ba6935538ba3aa2166730f8fc7"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_2024_best.pt": {
+      "bytes": 174308993,
+      "sha256": "c56bedecc916d8b6cb22cd3ab183684a09bb402ed2e469cd3418e70622d45b15"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_2024_best_inference.pt": {
+      "bytes": 58099321,
+      "sha256": "25ac239ef44ee5de161252ca0a9cf6ca97c7803d49133dd1d46647713117de24"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_2024_best_pooled.pt": {
+      "bytes": 174311471,
+      "sha256": "ca19ccb2c69ac493c8386c1ad9434386092ba077840562112d8ec5faf901af07"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_2024_last.pt": {
+      "bytes": 174309377,
+      "sha256": "703e43de73cc164df01009fe01191d9e2f80b6b297f46831fd9f2a80a7a71c18"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_42_best.pt": {
+      "bytes": 174308413,
+      "sha256": "916fe60c6391cc80dc0c25f325e10cc9db3a2ccdf980f3517a6beeb5468d91b1"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_42_best_inference.pt": {
+      "bytes": 58099167,
+      "sha256": "1a09d92ace2dff9b7d0598f4a145116d8e5d31baae9ca0fcf934a3d7262e8857"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_42_best_pooled.pt": {
+      "bytes": 174310891,
+      "sha256": "27f8890f7a08e5bdc60845ac78e50204101ae34d73b68fd6d59b3b8de4668a56"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_42_last.pt": {
+      "bytes": 174308797,
+      "sha256": "5b8f8ba2c91107a632a261b45651e6c7b1a68fa8c45f10048b4ebd8e05012d6e"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/configs/a6_experiment_config.json": {
+      "bytes": 3307,
+      "sha256": "c077f6d907300de6179d80f5c2dcde6e6debb2dfd8f66ec9328881080a3436da"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/configs/environment_info.json": {
+      "bytes": 407,
+      "sha256": "0d6380d66ad2c65ef45cc0a74644b550957b462522dec42467d5e7db4fc9ac83"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/figures/training/a6_three_seed_training_curves.png": {
+      "bytes": 388339,
+      "sha256": "49ea78a4efb03bf912b36eff8993a22ca826a2a008f58c8155bc5a4f06a99ad7"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/figures/validation/a6_val_threshold_curves.png": {
+      "bytes": 132860,
+      "sha256": "7d5468307ca34f370fc64bccf43bc9b3504b644e25f242ae867b58ab834fd411"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/histories/seed_123_history.csv": {
+      "bytes": 10304,
+      "sha256": "4ca1c05d6246cca9477eb2bc308d8455ae80db53f071c695c08606892452c5b5"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/histories/seed_2024_history.csv": {
+      "bytes": 7859,
+      "sha256": "a0fa18f27d30d90563d00715d069f5c83513a36ad0c6189ed5ffa737c0a5dfd0"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/histories/seed_42_history.csv": {
+      "bytes": 7540,
+      "sha256": "7a090da68941edd8ea95987cb3e2b27e86e9a95c378ae602a4f2518ead0e2063"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/reports/a6_siamese_capacity_matched_report.md": {
+      "bytes": 5945,
+      "sha256": "a9aefef03ec0c3ddc79754b3c63880654d5a9c10dd83c7412a07b36cd073f2ea"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/validation/training_run_summaries.json": {
+      "bytes": 1489,
+      "sha256": "66c485e7c71e89d495b27504baf26453c3d0f67464983f838e33aea0e244745d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/validation/validation_metrics.json": {
+      "bytes": 25349,
+      "sha256": "2aa90eda50369b36eff72ae8fa8d1bfc34e1208714b44e12431e1541331c3c9d"
+    },
+    "wildfire_v2/tests/test_v29_ablation_a6.py": {
+      "bytes": 9303,
+      "sha256": "9d6a196bf82ecdc3d1d71a2e53787047dea0a63c960eeaa05dc4c86224e7df5f"
+    },
+    "wildfire_v2/training/v29_ablation_a6_runner.py": {
+      "bytes": 46586,
+      "sha256": "721026b3add18b7d9e744dbe8dd08791d2d1ca27a40849bb9bdd1dde13cafea7"
+    }
+  },
+  "finalized_log_utc": "2026-12-26T23:58:34.720710+00:00"
+}

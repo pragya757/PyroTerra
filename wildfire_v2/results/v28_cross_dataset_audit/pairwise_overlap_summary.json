@@ -1,0 +1,52 @@
+{
+  "FLOGA <-> CaBuAr": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  },
+  "FLOGA <-> Wildfires-CEMS": {
+    "overlap_pairs": 72,
+    "max_bbox_iou": 0.049012,
+    "touches_any_test_split": 1
+  },
+  "FLOGA <-> FireSR": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  },
+  "FLOGA <-> burn2scar": {
+    "overlap_pairs": 117,
+    "max_bbox_iou": 0.000822,
+    "touches_any_test_split": 25
+  },
+  "CaBuAr <-> Wildfires-CEMS": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  },
+  "CaBuAr <-> FireSR": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  },
+  "CaBuAr <-> burn2scar": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  },
+  "Wildfires-CEMS <-> FireSR": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  },
+  "Wildfires-CEMS <-> burn2scar": {
+    "overlap_pairs": 23,
+    "max_bbox_iou": 0.162693,
+    "touches_any_test_split": 14
+  },
+  "FireSR <-> burn2scar": {
+    "overlap_pairs": 0,
+    "max_bbox_iou": 0.0,
+    "touches_any_test_split": 0
+  }
+}

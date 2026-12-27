@@ -1,0 +1,182 @@
+{
+  "manifest_version": "pyroterra_v29_ablation_reference_A5_lite_v1",
+  "created_utc": "2026-12-27T11:37:58.513822+00:00",
+  "policy": "IMMUTABLE REFERENCE \u2014 A5-Lite directory preserved in-place without modification or duplication.",
+  "experiment_dir": "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2",
+  "file_count": 43,
+  "total_hashed_bytes": 1296142975,
+  "files": {
+    "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+      "bytes": 3217,
+      "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2"
+    },
+    "wildfire_v2/configs/cabuar_terrain_norm_stats.json": {
+      "bytes": 1392,
+      "sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb"
+    },
+    "wildfire_v2/models/ablations/wst_mtunet_v2_lite.py": {
+      "bytes": 12821,
+      "sha256": "a2055ed884e8c89a522e6d3bc72562130036684e52b4eb8c936924aff64a8dac"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_123/best_composite_meta.json": {
+      "bytes": 182,
+      "sha256": "71b74b942c254b5f1c6112f5e50aafb4fc1f4284ba33d85f2300a20b6ffd5edb"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_123/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "486799b7776dee99479979d077b58191a62213c67e04b9d972e3cd7496cf8bac"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_123/best_pooled_meta.json": {
+      "bytes": 69,
+      "sha256": "28e5c822f5a704b2f9ef77954c3d91fe474d3aff12d6ead64cda1d7225cc1ff7"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_123/selection_history.csv": {
+      "bytes": 2720,
+      "sha256": "d87e04b6b7775965b2909f248b1db35048ccbeb6e8e20d43c266ac28e107d19a"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_123/selection_summary.json": {
+      "bytes": 459,
+      "sha256": "b226607494db589365ab65760c0ea53bd80bf71f76c1c571c32dcde52e64bfbe"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_2024/best_composite_meta.json": {
+      "bytes": 182,
+      "sha256": "f4b2fda0a79d45e269aeca8f4669b952bdf0832da360bc69922143b81433cab9"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_2024/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "2bcf8074447503eecda724708780eb60a32c4b9eacffc4bb9667de3616e74008"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_2024/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "3cfe9352d86818f3dc4366cb1b1914b39e0b445d94402a4b8dbeb05a51d20c3f"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_2024/selection_history.csv": {
+      "bytes": 4555,
+      "sha256": "c4fc5bbb3dc1cf9af339d34545c255fb6e9edc33cac66e4691bbc40a5f9b7b3b"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_2024/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "3d568ae6d5749592b0e131b15d3132b85f091269acf6bb000c3f955a94006cfa"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_42/best_composite_meta.json": {
+      "bytes": 183,
+      "sha256": "1330058a2c2c7d4f1f0468fc70b6b6bf8e82a7146f7264d1a6d7858b25f721f3"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_42/best_macro_observable_meta.json": {
+      "bytes": 80,
+      "sha256": "810e368819d2de2d7f5735787da7964914d8c545ac26e6e314a1afed6e6410a8"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_42/best_pooled_meta.json": {
+      "bytes": 70,
+      "sha256": "a1a8dcf9c0a65fb53de82b6b28b8f3e0896267fe56c894203dc29040ec8d6ccd"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_42/selection_history.csv": {
+      "bytes": 3569,
+      "sha256": "e0eabca10618899ab44f2f89728aa06867087fca8b0e19dc0416cd0c37cb7277"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/_selector_meta_seed_42/selection_summary.json": {
+      "bytes": 460,
+      "sha256": "505e162ecc67ef5daa48f0c94afa0333e9c35d0425de4322197ab7cb5a1cd2c3"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_123_best.pt": {
+      "bytes": 129560985,
+      "sha256": "cc0afd8a949beb48af5b6e36e9bd36958fdb66d8c19a9af67db07e395e70c5e1"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_123_best_inference.pt": {
+      "bytes": 43179948,
+      "sha256": "17de5bd1fdfc2f7ccc6a790e405e79bc8afc05a51665dd7664170e78a70cc164"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_123_best_pooled.pt": {
+      "bytes": 129565399,
+      "sha256": "800a34f59622dd8ff58bda0c8c7c1684fefbcdc61041894706b875cb8a50c421"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_123_last.pt": {
+      "bytes": 129561689,
+      "sha256": "6f790d7188c109b096d4b98a5f3ae4e0eceb3450b8a93cdb71e42666ee9b0568"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_2024_best.pt": {
+      "bytes": 129561515,
+      "sha256": "1c5b25e7f06b304f358ede81973e04a223a9137aed344fc36be4059fab688c0d"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_2024_best_inference.pt": {
+      "bytes": 43180085,
+      "sha256": "dddebdee7654843566b35942d18dcacbc3c7cb391eabf1926b7e60da95483466"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_2024_best_pooled.pt": {
+      "bytes": 129565929,
+      "sha256": "cd477f8c78625f77f630a40a20d31df54f5ea1a2965d2917c5cfcdf889c959cf"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_2024_last.pt": {
+      "bytes": 129562219,
+      "sha256": "fa65d648e85bbcc8151439656d55363b4a8eeee6e0c939b0675b91ac07601954"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_42_best.pt": {
+      "bytes": 129560455,
+      "sha256": "c69d1e808bddf377713c895cb2b0dcd2eff62b91e5d16823941cbecca59a415b"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_42_best_inference.pt": {
+      "bytes": 43179811,
+      "sha256": "5fd1871a2d2f5ef618db6af88698e7eb9afaf41a9b700117812a7904912978a4"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_42_best_pooled.pt": {
+      "bytes": 129564869,
+      "sha256": "a507c60f70615ae5bfc67b468bdd649907a43caf1d2c9bbc158eae6ee2bc9ea7"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_42_last.pt": {
+      "bytes": 129561159,
+      "sha256": "727750b085952df077a927c602383603fad08784414437d024cd585ce192a9c1"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/configs/a5_lite_experiment_config.json": {
+      "bytes": 3578,
+      "sha256": "712e3028ac83dde55e8e63244de489a096b0593bb456eeae1e950de931da8bb2"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/configs/environment_info.json": {
+      "bytes": 407,
+      "sha256": "deec44eea6b62c3e3cb92a335d53fa3d669a2e4bd44b3414c76eec6abf030718"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/figures/training/a5_lite_three_seed_training_curves.png": {
+      "bytes": 275592,
+      "sha256": "cc2045a86c2a63b20863505d439027e8bc16ad5d82eb21d43ba2471e85289b74"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/figures/validation/a5_lite_val_threshold_curves.png": {
+      "bytes": 92034,
+      "sha256": "de8a51e65ded62d481a9e2faa10be49f50f31748ffa09c18b4ddbd673f5d6e7f"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/histories/seed_123_history.csv": {
+      "bytes": 9823,
+      "sha256": "087083e6cc32d7289b81ccab892b2980f002afa9c74d2ad0c38a323fe8425112"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/histories/seed_2024_history.csv": {
+      "bytes": 16926,
+      "sha256": "17ad299f2dda4d0ba39adae63df7dc1a5a64fa61337f2c163b0c4a0f3349b430"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/histories/seed_42_history.csv": {
+      "bytes": 12790,
+      "sha256": "98be9692ccb4f517b38e25a26abdc87b9d15804631040e978470588946b395ae"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/reports/a5_lite_preflight_report.md": {
+      "bytes": 10599,
+      "sha256": "d476a5e753ae3b98e368be5404a1a3be692923da5632dc3b30070ba63ced2efd"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/reports/a5_lite_wst_mtunet_v2_report.md": {
+      "bytes": 2394,
+      "sha256": "81c7a4fb65241c806187e306b648af8784b76598521152d5ff4b59a11848f90f"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/validation/training_run_summaries.json": {
+      "bytes": 1488,
+      "sha256": "3ab5a9eb18cda51a07e3536bac6ca7ecd7b1c01b0eb1811da391adc636f23ec2"
+    },
+    "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/validation/validation_metrics.json": {
+      "bytes": 25348,
+      "sha256": "957d9ca97a2809e79099d0b2812dcfc3667575a939797c80533403fda76f5f38"
+    },
+    "wildfire_v2/tests/test_v29_ablation_a5_lite.py": {
+      "bytes": 14754,
+      "sha256": "d80b12aca1e7a8116776da8d38094e81314c163c04fa0f3d2dc04e765cf72cab"
+    },
+    "wildfire_v2/training/v29_ablation_a5_lite_runner.py": {
+      "bytes": 42530,
+      "sha256": "a7da88cf0b1b656fa9dd6cbd034c688e944d433cb8fb263bafc7efa7af704171"
+    }
+  }
+}

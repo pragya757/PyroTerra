@@ -1,0 +1,57 @@
+{
+  "phase": "V2.9_Stage2_SmokeTest",
+  "dataset": "CaBuAr_common_terrain_ready_cohort",
+  "cohort_sizes": {
+    "train": 293,
+    "val": 63,
+    "test_locked_untouched": 66
+  },
+  "smoke_train_indices": [
+    29,
+    70,
+    145,
+    195,
+    249,
+    251,
+    259,
+    272
+  ],
+  "smoke_train_sample_ids": [
+    "1286cd7d-feb6-4638-a35a-576644290de8_1",
+    "3cc39771-65bb-4f6c-9dec-df97df7db9d3_0",
+    "996910ac-c9c3-4a9d-b6b7-fbe20d4a9535_0",
+    "adc21d31-1ed9-4466-8d1d-91cf03e1c7c9_2",
+    "dfe332c3-56d3-481b-be9d-768d73e795e3_8",
+    "e23e6cba-4ef0-4e9f-84ec-a363f945de50_0",
+    "edc26d10-4a59-495b-8176-543e46c5cfdd_0",
+    "ee00694d-3d15-4e5d-a627-5f4db851ff72_7"
+  ],
+  "smoke_val_indices": [
+    7,
+    33,
+    35,
+    47
+  ],
+  "smoke_val_sample_ids": [
+    "317ec3fd-4dfd-4198-a177-27fc9f796e88_0",
+    "abf18d65-4db9-4f88-a6c9-e07bb422b5aa_4",
+    "b2dc67c1-4d0c-4ebe-b32c-a77feff92805_0",
+    "c90b185b-3b2f-4e6a-a62b-8b847f0f7628_2"
+  ],
+  "model": "MTUNet(dataset_mode='floga', base_filters=32, norm='group', bottleneck_dropout=0.2)",
+  "input_shape": [
+    2,
+    18,
+    512,
+    512
+  ],
+  "loss": "Masked Weighted BCE (pos_weight=1.0) + Masked Soft Dice (smooth=1.0)",
+  "optimizer": "AdamW(lr=0.0001, weight_decay=0.0001)",
+  "epochs": 3,
+  "batch_size": 2,
+  "seed": 42,
+  "threshold": 0.5,
+  "torch_version": "2.16.0",
+  "mps_available": true,
+  "test_set_accessed": false
+}

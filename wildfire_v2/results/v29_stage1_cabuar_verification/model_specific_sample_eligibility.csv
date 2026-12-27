@@ -1,0 +1,13 @@
+model,split,eligible_samples,eligible_events,excluded_from_split,exclusion_reason
+MTUNet (temporal 18-ch),train,293,165,147,147 post-fire-only (no pre-fire)
+SiameseUNet (9+9-ch),train,293,165,147,147 post-fire-only (no pre-fire)
+WSTMTUNet (9+9+5+HYBAS),train,293,165,147,147 post-only + 0 paired without terrain
+Common 3-Model Fair Subset,train,293,165,147,Locked paired+terrain intersection (147 post-only + 0 no-terrain excluded)
+MTUNet (temporal 18-ch),val,63,35,31,31 post-fire-only (no pre-fire)
+SiameseUNet (9+9-ch),val,63,35,31,31 post-fire-only (no pre-fire)
+WSTMTUNet (9+9+5+HYBAS),val,63,35,31,31 post-only + 0 paired without terrain
+Common 3-Model Fair Subset,val,63,35,31,Locked paired+terrain intersection (31 post-only + 0 no-terrain excluded)
+MTUNet (temporal 18-ch),test,68,20,0,0 post-fire-only (no pre-fire)
+SiameseUNet (9+9-ch),test,68,20,0,0 post-fire-only (no pre-fire)
+WSTMTUNet (9+9+5+HYBAS),test,66,20,2,0 post-only + 2 paired without terrain
+Common 3-Model Fair Subset,test,66,20,2,Locked paired+terrain intersection (0 post-only + 2 no-terrain excluded)

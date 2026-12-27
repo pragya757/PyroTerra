@@ -1,0 +1,11 @@
+pair_num,floga_event_id,floga_year,floga_exact_dates,b2s_fire_date_utc,b2s_pass1_scene_time_utc,b2s_pass1_age_days,b2s_pass2_scene_time_utc,b2s_pass2_age_days,year_diff_b2s_minus_floga,temporal_relationship
+1,2019/637342_48,2019,Unavailable in GeoTIFF tags/manifest (year-level only),2023-08-21,2023-09-12T09:19:08,21.95,2024-04-09T09:19:03,231.95,4,LATER_SEASON_(+4_yr)
+2,2019/637342_48,2019,Unavailable in GeoTIFF tags/manifest (year-level only),2023-09-20,2023-11-19T09:29:00,59.97,2024-07-16T09:29:06,299.97,4,LATER_SEASON_(+4_yr)
+3,2019/637342_48,2019,Unavailable in GeoTIFF tags/manifest (year-level only),2024-06-18,2024-08-17T09:19:07,59.85,2024-12-30T09:19:08,194.85,5,LATER_SEASON_(+5_yr)
+4,2019/637342_48,2019,Unavailable in GeoTIFF tags/manifest (year-level only),2024-08-09,2024-08-15T09:29:06,5.58,2024-12-18T09:29:02,130.58,5,LATER_SEASON_(+5_yr)
+5,2019/637342_48,2019,Unavailable in GeoTIFF tags/manifest (year-level only),2021-09-01,2021-09-25T09:29:06,23.54,2022-05-25T09:19:07,265.53,2,LATER_SEASON_(+2_yr)
+6,2021/887929_754,2021,Unavailable in GeoTIFF tags/manifest (year-level only),2023-08-21,2023-09-12T09:19:08,21.95,2024-04-09T09:19:03,231.95,2,LATER_SEASON_(+2_yr)
+7,2021/887929_754,2021,Unavailable in GeoTIFF tags/manifest (year-level only),2023-09-20,2023-11-19T09:29:00,59.97,2024-07-16T09:29:06,299.97,2,LATER_SEASON_(+2_yr)
+8,2021/887929_754,2021,Unavailable in GeoTIFF tags/manifest (year-level only),2024-06-18,2024-08-17T09:19:07,59.85,2024-12-30T09:19:08,194.85,3,LATER_SEASON_(+3_yr)
+9,2021/887929_754,2021,Unavailable in GeoTIFF tags/manifest (year-level only),2024-08-09,2024-08-15T09:29:06,5.58,2024-12-18T09:29:02,130.58,3,LATER_SEASON_(+3_yr)
+10,2021/887929_754,2021,Unavailable in GeoTIFF tags/manifest (year-level only),2021-09-01,2021-09-25T09:29:06,23.54,2022-05-25T09:19:07,265.53,0,SAME_FIRE_SEASON

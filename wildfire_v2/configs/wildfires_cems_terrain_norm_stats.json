@@ -1,0 +1,49 @@
+{
+  "wildfires_cems_terrain_5band_land_only": {
+    "computed_from_split": "train_only",
+    "uses_val_or_test_pixels": false,
+    "hybas_id_normalized": false,
+    "aspect_in_unit_range": true,
+    "bands": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "relative_elevation"
+    ],
+    "dem_source": "COPERNICUS/DEM/GLO30_2024_1",
+    "hydro_source": "WWF/HydroSHEDS/v1/Basins/hybas_12",
+    "native_dem_resolution_m": 30.0,
+    "train_scenes": 279,
+    "valid_land_pixels": 464782539,
+    "mean": [
+      492.420976,
+      11.412192,
+      -0.009883,
+      0.005568,
+      0.102182
+    ],
+    "std": [
+      435.603371,
+      9.426164,
+      0.659409,
+      0.680956,
+      45.178742
+    ],
+    "observed_min": [
+      -2.3375,
+      0.0,
+      -1.0,
+      -1.0,
+      -426.1845
+    ],
+    "observed_max": [
+      3574.7788,
+      77.7698,
+      1.0,
+      1.0,
+      595.1367
+    ],
+    "created_utc": "2026-12-23T10:32:19.652812+00:00"
+  }
+}

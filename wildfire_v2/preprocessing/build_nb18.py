@@ -1,0 +1,158 @@
+"""Build Notebook 18 for PyroTerra V2.8.1 — FLOGA Locked-Test <-> burn2scar Leakage Audit."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import nbformat as nbf
+
+NB_PATH = Path(__file__).resolve().parents[1] / "notebooks" / "18_v28_1_floga_burn2scar_leakage_investigation.ipynb"
+
+cells = [
+    nbf.v4.new_markdown_cell(
+        "# PyroTerra V2.8.1 — FLOGA Locked-Test ↔ burn2scar Spatial Leakage Investigation\n\n"
+        "Forensic, pixel-level investigation of all **10** bounding-box contact pairs between the **2 locked "
+        "FLOGA test events** (`2019/637342_48`, `2021/887929_754`) and **5 `burn2scar` `train` fires** "
+        "(`effis_218895`, `effis_221043`, `effis_231926`, `effis_237462`, `effis_54719`).\n\n"
+        "**Strict safeguards:** Read-only audit; zero training, zero architecture edits, zero dataset/split edits."
+    ),
+    nbf.v4.new_code_cell(
+        "import hashlib, json\n"
+        "from pathlib import Path\n"
+        "import numpy as np\n"
+        "import pandas as pd\n"
+        "import matplotlib\n"
+        "matplotlib.use('Agg')\n"
+        "import matplotlib.pyplot as plt\n"
+        "from matplotlib.colors import ListedColormap\n"
+        "import matplotlib.patches as mpatches\n"
+        "import rasterio\n"
+        "from rasterio.warp import Resampling, reproject, transform_bounds\n\n"
+        "PROJECT_ROOT = Path('/Users/pragya/Downloads/Papers major/wildfire_project')\n"
+        "V2_ROOT = PROJECT_ROOT / 'wildfire_v2'\n"
+        "OUT_DIR = V2_ROOT / 'results' / 'v28_1_floga_burn2scar_leakage'\n"
+        "FIG_DIR = OUT_DIR / 'figures'\n"
+        "FIG_DIR.mkdir(parents=True, exist_ok=True)\n\n"
+        "det = pd.read_csv(OUT_DIR / 'contact_pair_details.csv')\n"
+        "fp = pd.read_csv(OUT_DIR / 'footprint_overlap_analysis.csv')\n"
+        "pix = pd.read_csv(OUT_DIR / 'burned_pixel_overlap_analysis.csv')\n"
+        "tmp = pd.read_csv(OUT_DIR / 'temporal_relationship_analysis.csv')\n"
+        "print('=== 10-Pair Leakage Classification Summary ===')\n"
+        "print(det[['pair_num','floga_event_id','b2s_fire_id','b2s_fire_year','b2s_area_ha','leakage_class','confidence']].to_string(index=False))\n"
+        "print('\\n=== Burned-Pixel Overlap Summary ===')\n"
+        "print(pix[['pair_num','shared_valid_px','floga_b1_raw_in_tile_px','inter_raw_b1_any_px','inter_valid_b1_any_px','burned_px_iou_valid','burned_px_dice_valid','pct_of_full_floga_burn_raw']].to_string(index=False))"
+    ),
+    nbf.v4.new_markdown_cell("## 1. Regional Footprint Map — FLOGA Locked-Test Tiles vs. 5 burn2scar Fires"),
+    nbf.v4.new_code_cell(
+        "fdf = pd.read_csv(V2_ROOT / 'results/v22_data_expansion/expanded_event_manifest.csv')\n"
+        "fig, ax = plt.subplots(figsize=(11, 8))\n"
+        "for eid, col, ls in [('2019/637342_48','#2563eb','-'), ('2021/887929_754','#0f766e','--')]:\n"
+        "    row = fdf[fdf['event_id']==eid].iloc[0]\n"
+        "    w, s, e, n = row['min_lon'], row['min_lat'], row['max_lon'], row['max_lat']\n"
+        "    rect = mpatches.Rectangle((w, s), e-w, n-s, fill=False, edgecolor=col, lw=2.2, ls=ls, label=f'FLOGA LOCKED test: {eid}')\n"
+        "    ax.add_patch(rect)\n"
+        "    # Plot actual burned pixels (subsampled) from FLOGA label raster\n"
+        "    folder = PROJECT_ROOT / str(row['local_folder']).removeprefix('wildfire_project/')\n"
+        "    fid = eid.split('/')[1]\n"
+        "    gsd = '20' if '20' in str(row['collection']) else '60'\n"
+        "    with rasterio.open(folder / f'{fid}_SEN2_2a_{gsd}_label.tiff') as src:\n"
+        "        arr = src.read(1)\n"
+        "        ys, xs = np.where(arr == 1)\n"
+        "        if len(ys):\n"
+        "            step = max(1, len(ys)//3000)\n"
+        "            lons = src.transform.c + (xs[::step] + 0.5) * src.transform.a\n"
+        "            lats = src.transform.f + (ys[::step] + 0.5) * src.transform.e\n"
+        "            ax.scatter(lons, lats, s=6, color=col, alpha=0.85, label=f'FLOGA burn px: {eid}')\n\n"
+        "seen = set()\n"
+        "for _, r in det.iterrows():\n"
+        "    bid = r['b2s_fire_id']\n"
+        "    if bid in seen: continue\n"
+        "    seen.add(bid)\n"
+        "    w, s, e, n = eval(r['b2s_bounds_4326'])\n"
+        "    is_d = (bid == 'effis_54719')\n"
+        "    c = '#dc2626' if is_d else '#f59e0b'\n"
+        "    mk = '*' if is_d else 's'\n"
+        "    sz = 260 if is_d else 75\n"
+        "    ax.scatter(0.5*(w+e), 0.5*(s+n), s=sz, marker=mk, color=c, edgecolor='black', lw=0.8, zorder=5, label=f\"{bid} ({r['b2s_fire_year']}, {'CLASS D MATCH!' if is_d else 'Class B'})\")\n"
+        "ax.set_xlim(23.2, 24.9); ax.set_ylim(40.4, 41.6)\n"
+        "ax.set_xlabel('Longitude (°E)'); ax.set_ylabel('Latitude (°N)')\n"
+        "ax.set_title('Northern Greece: 2 Locked FLOGA Test Tiles vs. 5 burn2scar Train Fires\\n(effis_54719 lands DIRECTLY ON 2021/887929_754 — 0.01 km, 96.3% Dice!)')\n"
+        "ax.grid(alpha=0.3); ax.legend(loc='upper left', fontsize=8)\n"
+        "plt.tight_layout()\n"
+        "p1 = FIG_DIR / 'v28_1_regional_map_all_10_pairs.png'\n"
+        "plt.savefig(p1, dpi=150, bbox_inches='tight'); plt.close(fig)\n"
+        "print('Saved', p1)"
+    ),
+    nbf.v4.new_markdown_cell("## 2. Pixel-Level Overlay of Pair 10 (`FLOGA 2021/887929_754` ↔ `burn2scar effis_54719`)"),
+    nbf.v4.new_code_cell(
+        "r10 = det[det['pair_num']==10].iloc[0]\n"
+        "fl_row = fdf[fdf['event_id']=='2021/887929_754'].iloc[0]\n"
+        "fl_dir = PROJECT_ROOT / str(fl_row['local_folder']).removeprefix('wildfire_project/')\n"
+        "fl_lbl_p = fl_dir / '887929_754_SEN2_2a_20_label.tiff'\n"
+        "b2s_dir = PROJECT_ROOT / 'datasets/burn2scar/acquisitions/effis_54719/2021-09-25T09-29-06'\n"
+        "b2s_s2_p = b2s_dir / 'effis_54719_2021-09-25T09-29-06_s2.tif'\n"
+        "b2s_mk_p = b2s_dir / 'effis_54719_2021-09-25T09-29-06_mask.tif'\n\n"
+        "with rasterio.open(b2s_mk_p) as ms, rasterio.open(b2s_s2_p) as ss:\n"
+        "    b_mk = ms.read(1); dst_crs, dst_tr, dh, dw = ms.crs, ms.transform, ms.height, ms.width\n"
+        "    # burn2scar 13-band order: B12=12, B8A=8, B04=3\n"
+        "    s2_fcc = ss.read([13, 9, 4]).astype(np.float32) / 10000.0\n"
+        "fl_lbl = np.full((dh, dw), 255, dtype=np.uint8)\n"
+        "with rasterio.open(fl_lbl_p) as fs:\n"
+        "    reproject(rasterio.band(fs, 1), fl_lbl, src_transform=fs.transform, src_crs=fs.crs,\n"
+        "              dst_transform=dst_tr, dst_crs=dst_crs, dst_nodata=255, resampling=Resampling.nearest)\n\n"
+        "rgb = np.zeros((dh, dw, 3), dtype=np.float32)\n"
+        "for i in range(3):\n"
+        "    lo, hi = np.percentile(s2_fcc[i], [2, 98])\n"
+        "    rgb[..., i] = np.clip((s2_fcc[i] - lo) / max(hi - lo, 1e-6), 0, 1)\n\n"
+        "overlap = np.zeros((dh, dw), dtype=np.uint8)\n"
+        "f1 = (fl_lbl == 1); b1 = np.isin(b_mk, (2, 3, 7))\n"
+        "overlap[f1 & ~b1] = 1  # FLOGA only\n"
+        "overlap[~f1 & b1] = 2  # burn2scar only\n"
+        "overlap[f1 & b1] = 3   # BOTH (exact shared burn!)\n\n"
+        "fig, axes = plt.subplots(1, 4, figsize=(18, 4.8))\n"
+        "axes[0].imshow(rgb); axes[0].set_title('effis_54719 S2 (B12/B8A/B04)\\n2021-09-25 (+24 d)')\n"
+        "axes[1].imshow(fl_lbl, cmap=ListedColormap(['#1f2937','#2563eb']), vmin=0, vmax=1); axes[1].set_title(f'FLOGA 2021/887929_754\\nlabel==1 ({int(f1.sum()):,} px)')\n"
+        "axes[2].imshow(b1.astype(int), cmap=ListedColormap(['#1f2937','#f59e0b']), vmin=0, vmax=1); axes[2].set_title(f'burn2scar effis_54719\\nfresh==2 ({int(b1.sum()):,} px)')\n"
+        "axes[3].imshow(overlap, cmap=ListedColormap(['#111827','#2563eb','#f59e0b','#dc2626']), vmin=0, vmax=3)\n"
+        "axes[3].set_title(f'Overlap: {int((f1&b1).sum()):,} px (355.4 ha)\\n70.5% of FLOGA | 97.9% of b2s | Dice 0.963')\n"
+        "for ax in axes: ax.axis('off')\n"
+        "patches = [mpatches.Patch(color='#dc2626', label='Both (35,543 px)'), mpatches.Patch(color='#2563eb', label='FLOGA only'), mpatches.Patch(color='#f59e0b', label='burn2scar only')]\n"
+        "axes[3].legend(handles=patches, loc='lower right', fontsize=8)\n"
+        "plt.tight_layout()\n"
+        "p2 = FIG_DIR / 'v28_1_pair10_confirmed_duplicate_overlay.png'\n"
+        "plt.savefig(p2, dpi=150, bbox_inches='tight'); plt.close(fig)\n"
+        "print('Saved', p2)"
+    ),
+    nbf.v4.new_markdown_cell("## 3. Distance-to-Burn-Scar & Pixel Intersection Across All 10 Pairs"),
+    nbf.v4.new_code_cell(
+        "labels = [f'P{int(r.pair_num):02d}\\n{r.b2s_fire_id.replace(\"effis_\",\"\")}' for r in fp.itertuples()]\n"
+        "cols = ['#dc2626' if c=='D' else '#3b82f6' for c in det['leakage_class']]\n"
+        "fig, axes = plt.subplots(1, 2, figsize=(15, 4.8))\n"
+        "axes[0].bar(range(10), fp['min_dist_b2s_center_to_floga_burn_km'], color=cols)\n"
+        "axes[0].set_xticks(range(10)); axes[0].set_xticklabels(labels, fontsize=8)\n"
+        "axes[0].set_ylabel('Min distance to FLOGA burn scar (km)')\n"
+        "axes[0].set_title('Distance From Each burn2scar Tile to FLOGA Burn Scar\\n(P01–P09: 29.3–133.3 km | P10: 0.01 km!)')\n"
+        "axes[0].grid(axis='y', alpha=0.3)\n"
+        "axes[1].bar(range(10), pix['inter_raw_b1_any_px'], color=cols)\n"
+        "axes[1].set_xticks(range(10)); axes[1].set_xticklabels(labels, fontsize=8)\n"
+        "axes[1].set_ylabel('Raw overlapping burned pixels (10 m)')\n"
+        "axes[1].set_title('Burned-Pixel Intersection Across All 10 Pairs\\n(P01–P09: 0 px | P10: 35,543 px = DIRECT LEAKAGE!)')\n"
+        "axes[1].grid(axis='y', alpha=0.3)\n"
+        "plt.tight_layout()\n"
+        "p3 = FIG_DIR / 'v28_1_summary_metrics.png'\n"
+        "plt.savefig(p3, dpi=150, bbox_inches='tight'); plt.close(fig)\n"
+        "print('Saved', p3)"
+    ),
+    nbf.v4.new_markdown_cell("## 4. Protected Baseline SHA-256 Verification (12/12 Files)"),
+    nbf.v4.new_code_cell(
+        "expected = json.loads(Path('/Users/pragya/.gemini/antigravity/brain/72d5f0f5-318f-4151-996a-ab989d7cbb54/scratch/v27_firesr/protected_hashes_v27_baseline.json').read_text())\n"
+        "for rel, h in expected.items():\n"
+        "    assert hashlib.sha256((PROJECT_ROOT / rel).read_bytes()).hexdigest() == h, f'MUTATED: {rel}'\n"
+        "print(f'ALL {len(expected)}/{len(expected)} PROTECTED BASELINE HASHES UNCHANGED.')\n"
+        "print('NOTEBOOK 18 COMPLETE.')"
+    ),
+]
+
+nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}})
+NB_PATH.parent.mkdir(parents=True, exist_ok=True)
+nbf.write(nb, NB_PATH)
+print(f"Wrote {NB_PATH} ({len(cells)} cells)")

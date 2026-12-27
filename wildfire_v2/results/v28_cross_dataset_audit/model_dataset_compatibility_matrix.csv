@@ -1,0 +1,17 @@
+dataset,model,status,input_shape,target_heads,exclusion_or_caveat
+FLOGA,MTU-Net (floga 18-ch),Directly compatible,"(B,18,H,W)",1-ch burn,Primary Track A dataset; scar-age strictly disabled.
+FLOGA,Siamese U-Net (9+9-ch),Directly compatible,"pre/post (B,9,H,W)",1-ch burn,Primary Track A dataset; shared-weight Siamese encoder.
+FLOGA,WST-MTUNet (9+9+5+HYBAS),Directly compatible,pre/post+5 ter+int64 WS,1-ch burn,Primary Track A dataset; 46/46 aligned DEM+uint32 HYBAS L12.
+CaBuAr,MTU-Net (floga 18-ch),Compatible after preprocessing,"(B,18,512,512)",1-ch burn,424 paired samples ONLY (178 post-only excluded); separate CaBuAr train-only norm stats.
+CaBuAr,Siamese U-Net (9+9-ch),Compatible after preprocessing,"pre/post (B,9,512,512)",1-ch burn,424 paired samples ONLY (178 post-only excluded).
+CaBuAr,WST-MTUNet (9+9+5+HYBAS),Compatible after preprocessing,pre/post+5 ter+int64 WS,1-ch burn,422 paired+terrain samples (2 unverified coastal patches excluded); lossless int64 HYBAS_ID.
+Wildfires-CEMS,"MTU-Net (burn2scar 9-ch, burn-only)",Compatible after preprocessing,"(B,9,H,W)",1-ch DEL burn,Track B post-only ONLY; float32 unit reflectance (scale=1.0); 431 usable scenes (2 del_nonbinary excl.). GRA needs new 5-class head.
+Wildfires-CEMS,MTU-Net (floga 18-ch),Not compatible,"(B,18,H,W)",1-ch burn,No pre-fire imagery exists; adapter raises ValueError.
+Wildfires-CEMS,Siamese U-Net (9+9-ch),Not compatible,"pre/post (B,9,H,W)",1-ch burn,No pre-fire imagery exists; adapter raises ValueError.
+Wildfires-CEMS,WST-MTUNet (9+9+5+HYBAS),Not compatible,pre/post+5 ter+int64 WS,1-ch burn,No pre-fire imagery exists (terrain IS ready for future post-only terrain model).
+FireSR,MTU-Net (18-ch or 9-ch),Not compatible,"3-ch (B12,B08,B04)",1-ch NBAC burn,"Missing 7/9 canonical bands (incl. B8A, B11); full 73.4 GB archive not downloaded; Track C requires new 3-ch model."
+FireSR,Siamese U-Net (9+9-ch),Not compatible,3-ch per branch,1-ch NBAC burn,Missing 7/9 canonical bands; S2/pre not downloaded.
+FireSR,WST-MTUNet (9+9+5+HYBAS),Not compatible,3-ch+5 ter+int64 WS,1-ch NBAC burn,Missing 7/9 canonical bands; terrain alignment verified on 2/2 samples.
+burn2scar,MTU-Net (burn2scar 9-ch),Directly compatible,"(B,9,256,256)",1-ch burn + 4-ch scar-age,Separate Track B/post-only L1C TOA track; scar-age != burn severity; NOT L2A BOA.
+burn2scar,Siamese U-Net (9+9-ch),Not compatible,"pre/post (B,9,H,W)",1-ch burn,"Two passes are BOTH post-fire (5-60d & 120-300d), NOT pre+post!"
+burn2scar,WST-MTUNet (9+9+5+HYBAS),Not compatible,pre/post+5 ter+int64 WS,1-ch burn,No pre-fire imagery AND no DEM/HydroBASINS terrain layers prepared.

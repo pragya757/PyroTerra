@@ -1,0 +1,27 @@
+{
+  "phase": "V2.8",
+  "status": "COMPLETE_PASS",
+  "mode": "READ_ONLY_AUDIT_AND_EXPERIMENT_DESIGN",
+  "training_started": false,
+  "architectures_modified": false,
+  "datasets_modified": false,
+  "firesr_full_archive_downloaded": false,
+  "github_pushed": false,
+  "datasets_audited": ["FLOGA", "CaBuAr", "Wildfires-CEMS", "FireSR", "burn2scar"],
+  "models_audited": ["MTUNet", "SiameseUNet", "WSTMTUNet"],
+  "track_a_common_3_model_datasets": ["FLOGA (46 events, 2 locked test)", "CaBuAr (422 paired+terrain, 20 test events)"],
+  "track_b_separate_post_only_datasets": ["Wildfires-CEMS (431 usable DEL, 312 GRA)", "burn2scar (597 L1C TOA burn+scar_age)"],
+  "track_c_future_3ch_dataset": "FireSR (1,079 NBAC, 73.417 GB archive deferred; 3 bands B12/B08/B04)",
+  "independent_severity_validation": "PARTIAL_ONLY_VIA_CEMS_GRA_RAPID_MAPPING (no field CBI plots)",
+  "independent_recovery_validation": "NOT_AVAILABLE",
+  "cross_dataset_overlaps_nonzero": {
+    "FLOGA <-> Wildfires-CEMS": {"pairs": 72, "max_iou": 0.049012, "touches_test": 1, "floga_locked_test": 0},
+    "FLOGA <-> burn2scar": {"pairs": 117, "max_iou": 0.000822, "touches_test": 25, "floga_locked_test": 10},
+    "Wildfires-CEMS <-> burn2scar": {"pairs": 23, "max_iou": 0.162693, "touches_test": 14}
+  },
+  "cross_dataset_disjoint_pairs_count": 7,
+  "norm_configs_contaminated": 0,
+  "hybas_id_normalized_anywhere": false,
+  "deliverables_count": 10,
+  "notebook_path": "wildfire_v2/notebooks/17_v28_cross_dataset_scientific_audit.ipynb"
+}

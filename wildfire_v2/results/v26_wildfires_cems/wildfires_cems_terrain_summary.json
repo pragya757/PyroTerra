@@ -1,0 +1,15 @@
+{
+  "aois_attempted": 244,
+  "aois_ok": 244,
+  "aois_failed": 0,
+  "scenes_terrain_available": 431,
+  "scenes_usable_total": 431,
+  "dem_valid_pct_median": 100.0,
+  "watershed_valid_pct_median": 100.0,
+  "total_basins_max_per_scene": 16,
+  "elev_min_m": -8.53,
+  "elev_max_m": 3574.78,
+  "slope_max_deg": 77.77,
+  "aspect_all_in_unit_range": true,
+  "elapsed_sec": 341.07
+}

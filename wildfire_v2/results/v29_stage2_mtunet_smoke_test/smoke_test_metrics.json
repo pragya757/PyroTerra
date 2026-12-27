@@ -1,0 +1,45 @@
+{
+  "phase": "V2.9_Stage2_SmokeTest",
+  "status": "COMPLETE_PASS",
+  "label": "SMOKE_TEST_VALIDATION_ONLY_NOT_RESEARCH_BENCHMARK",
+  "test_set_accessed": false,
+  "devices_tested": [
+    "cpu",
+    "mps"
+  ],
+  "cpu_vs_mps": {
+    "ep1_train_loss_abs_diff": 0.001442,
+    "ep3_val_loss_abs_diff": 0.039986,
+    "speedup_mps_vs_cpu": 5.0
+  },
+  "per_device_final_val_metrics": {
+    "cpu": {
+      "threshold": 0.5,
+      "valid_pixels": 1048576,
+      "tp": 170255,
+      "fp": 94299,
+      "tn": 765616,
+      "fn": 18406,
+      "precision": 0.643555,
+      "recall": 0.902439,
+      "f1": 0.751321,
+      "dice": 0.751321,
+      "iou": 0.601693
+    },
+    "mps": {
+      "threshold": 0.5,
+      "valid_pixels": 1048576,
+      "tp": 177554,
+      "fp": 129949,
+      "tn": 729966,
+      "fn": 11107,
+      "precision": 0.577406,
+      "recall": 0.941127,
+      "f1": 0.715707,
+      "dice": 0.715707,
+      "iou": 0.557277
+    }
+  },
+  "protected_hashes_ok": 12,
+  "protected_hashes_total": 12
+}

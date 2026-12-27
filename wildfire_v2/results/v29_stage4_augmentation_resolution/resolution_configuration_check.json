@@ -1,0 +1,13 @@
+{
+  "resolution": "512x512",
+  "random_crops": false,
+  "grid_spacing_m": 20.0,
+  "native_dem_resolution_m": 30.0,
+  "dataset": "CaBuAr_common_terrain_ready_cohort",
+  "models_verified_512x512": {
+    "mtu_net": {"input": [18, 512, 512], "verified": true},
+    "siamese_unet": {"input_pre": [9, 512, 512], "input_post": [9, 512, 512], "verified": true},
+    "wst_mtunet": {"input_pre": [9, 512, 512], "input_post": [9, 512, 512], "input_terrain": [5, 512, 512], "watershed_ids": [512, 512], "verified": true}
+  },
+  "preserves_full_watershed_context": true
+}

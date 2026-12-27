@@ -1,0 +1,48 @@
+{
+  "phase5b_patches": 597,
+  "phase5b_events": 300,
+  "phase5b_splits_events": {
+    "test": 60,
+    "train": 180,
+    "val": 60
+  },
+  "raw_s2_tifs_scanned": 600,
+  "crs_count_unique": 8,
+  "passes_per_fire": {
+    "2": 300
+  },
+  "internal_overlap_pairs_gt0": 35,
+  "internal_cross_split_overlap_pairs_gt0": 0,
+  "internal_max_iou": 0.95469,
+  "bbox_lonlat": [
+    -15.7547,
+    27.938,
+    26.8889,
+    45.8451
+  ],
+  "selected_csv_rows": 584,
+  "selected_csv_fires": 292,
+  "countries": {
+    "EL": 73,
+    "ES": 73,
+    "FR": 73,
+    "IT": 73
+  },
+  "years": {
+    "2020": 49,
+    "2021": 45,
+    "2022": 41,
+    "2023": 41,
+    "2024": 41,
+    "2025": 41,
+    "2026": 34
+  },
+  "age_days_min_med_max": [
+    4.54,
+    89.97,
+    300.06
+  ],
+  "fire_dnbr_flag_counts": {
+    "burn": 584
+  }
+}

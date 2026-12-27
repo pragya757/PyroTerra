@@ -1,0 +1,47 @@
+{
+  "phase": "V2.8.1",
+  "status": "COMPLETE_PASS",
+  "mode": "READ_ONLY_LEAKAGE_INVESTIGATION",
+  "common_projected_crs": "EPSG:32635",
+  "pairs_investigated": 10,
+  "classification_counts": {
+    "A_bbox_only": 0,
+    "B_footprint_overlap_no_burn_overlap": 9,
+    "C_burn_overlap_unconfirmed_event": 0,
+    "D_confirmed_shared_wildfire_event": 1,
+    "E_nearby_independent": 0,
+    "F_inconclusive": 0
+  },
+  "confirmed_shared_event_pair": {
+    "pair_num": 10,
+    "floga_event_id": "2021/887929_754",
+    "floga_split": "test_locked",
+    "b2s_fire_id": "effis_54719",
+    "b2s_split": "train",
+    "b2s_fire_date": "2021-09-01",
+    "b2s_region": "Κεντρική Μακεδονία",
+    "b2s_area_ha": 508.0,
+    "distance_km": 0.01,
+    "inter_raw_b1_any_px_10m": 35543,
+    "inter_raw_b1_pass2_px_10m": 35543,
+    "inter_valid_b1_fresh2_px_10m": 17330,
+    "burned_px_iou_valid": 0.928774,
+    "burned_px_dice_valid": 0.963072,
+    "pct_of_full_floga_burn_raw": 70.4994,
+    "pct_of_b2s_burn_raw": 97.8849
+  },
+  "burn2scar_safe_unfiltered_with_floga_locked_test": false,
+  "mandatory_exclusion_for_strict_event_independence": ["effis_54719"],
+  "conservative_exclusion_for_geographic_independence": [
+    "effis_54719",
+    "effis_218895",
+    "effis_221043",
+    "effis_231926",
+    "effis_237462"
+  ],
+  "floga_metadata_limitation": "GeoTIFF tags carry no acquisition date; event year taken from event_id.",
+  "training_started": false,
+  "datasets_modified": false,
+  "architectures_modified": false,
+  "notebook_path": "wildfire_v2/notebooks/18_v28_1_floga_burn2scar_leakage_investigation.ipynb"
+}

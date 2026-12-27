@@ -1,0 +1,210 @@
+{
+  "total_events_from_mask_pre": 1079,
+  "total_events_mask_post": 1079,
+  "total_events_modis": 1079,
+  "all_1079_exact_match_pre_post_modis": true,
+  "s2_post_samples_inspected_in_prefix": 9,
+  "s2_post_details": [
+    {
+      "event_id": "CA_2017_AB_204",
+      "bands": 3,
+      "shape": [
+        905,
+        1604
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32611",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 17425431
+    },
+    {
+      "event_id": "CA_2017_AB_2418",
+      "bands": 3,
+      "shape": [
+        1274,
+        1271
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32611",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 19439253
+    },
+    {
+      "event_id": "CA_2017_AB_3184",
+      "bands": 3,
+      "shape": [
+        1230,
+        1227
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32612",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 18118461
+    },
+    {
+      "event_id": "CA_2017_AB_347",
+      "bands": 3,
+      "shape": [
+        1273,
+        1269
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32611",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 19393443
+    },
+    {
+      "event_id": "CA_2017_AB_532",
+      "bands": 3,
+      "shape": [
+        1344,
+        1265
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32612",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 20410545
+    },
+    {
+      "event_id": "CA_2017_BC_1005",
+      "bands": 3,
+      "shape": [
+        870,
+        1123
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32610",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 11729901
+    },
+    {
+      "event_id": "CA_2017_BC_1014",
+      "bands": 3,
+      "shape": [
+        1346,
+        803
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32610",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 12978693
+    },
+    {
+      "event_id": "CA_2017_BC_1040",
+      "bands": 3,
+      "shape": [
+        1248,
+        1244
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32610",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 18638193
+    },
+    {
+      "event_id": "CA_2017_BC_1127",
+      "bands": 3,
+      "shape": [
+        1253,
+        1249
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:32610",
+      "res_m": 20.0,
+      "nan_px": 0,
+      "zero_px": 0,
+      "bytes": 18788043
+    }
+  ],
+  "year_counts": {
+    "2017": 164,
+    "2018": 139,
+    "2019": 62,
+    "2020": 8,
+    "2021": 222,
+    "2022": 111,
+    "2023": 373
+  },
+  "province_counts": {
+    "AB": 83,
+    "BC": 193,
+    "MB": 117,
+    "NL": 4,
+    "NS": 2,
+    "NT": 180,
+    "ON": 87,
+    "PC": 13,
+    "PCGL": 1,
+    "PCJA": 1,
+    "PCKO": 2,
+    "PCNA": 6,
+    "PCPA": 1,
+    "PCWB": 17,
+    "PCWL": 1,
+    "QC": 86,
+    "SK": 164,
+    "YT": 121
+  },
+  "proposed_split_counts": {
+    "train": 595,
+    "test": 373,
+    "val": 111
+  },
+  "crs_counts": {
+    "EPSG:32612": 123,
+    "EPSG:32611": 144,
+    "EPSG:32610": 156,
+    "EPSG:32609": 107,
+    "EPSG:32614": 112,
+    "EPSG:32615": 51,
+    "EPSG:32613": 144,
+    "EPSG:32608": 69,
+    "EPSG:32616": 18,
+    "EPSG:32617": 33,
+    "EPSG:32618": 47,
+    "EPSG:32607": 52,
+    "EPSG:32619": 19,
+    "EPSG:32621": 2,
+    "EPSG:32620": 2
+  },
+  "mask_post_nonbin_total_px": 0,
+  "mask_pre_nonbin_total_px": 0,
+  "mask_post_shape_mismatch_count": 0,
+  "events_with_modis_nans": 536,
+  "total_modis_nan_px": 92383,
+  "burned_pct_describe": {
+    "count": 1079.0,
+    "mean": 16.901,
+    "std": 10.34,
+    "min": 2.963,
+    "25%": 5.879,
+    "50%": 19.133,
+    "75%": 24.796,
+    "max": 46.268
+  },
+  "burned_area_ha_total_est": 24061112.1,
+  "lon_min": -141.1714,
+  "lat_min": 43.5246,
+  "lon_max": -55.3336,
+  "lat_max": 68.6838,
+  "internal_overlap_pairs_iou_ge_0_1": 338,
+  "internal_cross_split_overlap_pairs_iou_ge_0_1": 161,
+  "cross_dataset_overlap_counts": {},
+  "elapsed_sec": 13.82
+}

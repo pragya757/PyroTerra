@@ -1,0 +1,18 @@
+check,status,detail
+raw_exists:512x512.hdf5,PASS,"5,880,491,288 bytes"
+raw_exists:chabud_test.h5,PASS,"667,341,172 bytes"
+raw_exists:metadata.parquet,PASS,"8,113,831 bytes"
+raw_hdf5_readable,PASS,"512x512 keys=534, chabud_test keys=68, metadata.parquet rows=65340"
+manifest_copies_identical,PASS,sha256=138b5adf51e1c598... match=True
+no_duplicate_sample_ids,PASS,"rows=602, unique_sample_id=602, dups=0"
+canonical_9_band_mapping,PASS,"indices=(1, 2, 3, 4, 5, 6, 8, 10, 11) -> ('B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B8A', 'B11', 'B12')"
+event_uuid_zero_leakage,PASS,"train=246, val=52, test=20, shared=0"
+cross_split_patch_bbox_overlap_audit,PASS,cross-split pairs IoU>0: 162 (max IoU=1.00000)
+all_424_paired_npz_integrity,PASS,"checked=424, bad_shape=0, bad_mask=0, nan_valid=0"
+all_422_paired_terrain_integrity,PASS,"checked=422, bad_ter=0, bad_ws=0, ws_non_int64=0"
+spectral_norm_train_only,PASS,"bands=['B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B8A', 'B11', 'B12'], valid_px=187,358,501, scale=0.0001"
+terrain_norm_train_only_no_hybas,PASS,"bands=['elevation', 'slope', 'aspect_sin', 'aspect_cos', 'relative_elevation'], aspect_in_unit_range=True, hybas_id_normalized=False"
+adapter_common_train_lengths,PASS,"mtu=293, sia=293, wst=293"
+forward_smoke_all_3_models:cpu,PASS,"batch=2, 256x256, all outputs finite in [0,1]"
+forward_smoke_all_3_models:mps,PASS,"batch=2, 256x256, all outputs finite in [0,1]"
+protected_12_baseline_hashes,PASS,12/12 exact match

@@ -1,0 +1,5 @@
+split,total_patches,unique_events_total,paired_patches,unique_events_paired,paired_and_terrain_patches,unique_events_paired_and_terrain,post_only_patches,unique_events_post_only,terrain_unavailable_patches,terrain_unavailable_ids
+train,440,246,293,165,293,165,147,81,0,
+val,94,52,63,35,63,35,31,17,0,
+test,68,20,68,20,66,20,0,0,2,ee31cbad-6974-4bbc-be80-1fddfe4abdf0_1;ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13
+TOTAL,602,318,424,220,422,220,178,98,2,ee31cbad-6974-4bbc-be80-1fddfe4abdf0_1;ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13

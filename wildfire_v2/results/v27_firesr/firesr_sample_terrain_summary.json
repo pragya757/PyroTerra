@@ -1,0 +1,36 @@
+[
+  {
+    "event_id": "CA_2017_AB_204",
+    "crs": "EPSG:32611",
+    "shape": [
+      905,
+      1604
+    ],
+    "dem_valid_pct": 100.0,
+    "elev_min_m": 611.6,
+    "elev_max_m": 733.88,
+    "slope_max_deg": 14.04,
+    "aspect_in_unit_range": true,
+    "watershed_valid_pct": 100.0,
+    "n_basins": 14,
+    "hybas_id_min": 8120291340,
+    "hybas_id_max": 8120450440
+  },
+  {
+    "event_id": "CA_2017_AB_2418",
+    "crs": "EPSG:32611",
+    "shape": [
+      1274,
+      1271
+    ],
+    "dem_valid_pct": 100.0,
+    "elev_min_m": 1271.59,
+    "elev_max_m": 2924.11,
+    "slope_max_deg": 75.21,
+    "aspect_in_unit_range": true,
+    "watershed_valid_pct": 100.0,
+    "n_basins": 13,
+    "hybas_id_min": 7120293290,
+    "hybas_id_max": 7120970200
+  }
+]
