@@ -1,0 +1,644 @@
+{
+  "freeze_id": "PyroTerra_FLOGA_Harmonized_V1_Stage1_Freeze",
+  "created_utc": "2026-12-27T17:22:47.899474+00:00",
+  "status": "FROZEN_VERIFIED",
+  "dataset_version": "FLOGA-Harmonized-V1",
+  "original_dataset_version": "FLOGA V2 (unharmonized, wildfire_v2/preprocessing/floga_io.py)",
+  "conversion_formula": "rho = (DN - 1000.0) / 10000.0",
+  "normalization_policy": "Frozen CaBuAr train-only stats verbatim (cabuar_harmonized_v1_norm_stats.json + cabuar_terrain_norm_stats.json); zero FLOGA fitting.",
+  "counts": {
+    "n_nontest_events": 44,
+    "n_nonzero_events": 43,
+    "n_zero_burned_events": 1,
+    "zero_burned_events": [
+      "2020/743489_37"
+    ],
+    "n_20m_events": 6,
+    "n_60m_events": 37,
+    "excluded_locked_test_events": [
+      "2019/637342_48",
+      "2021/887929_754"
+    ],
+    "n_models": 6,
+    "n_seeds_per_model": 3,
+    "n_frozen_checkpoints": 18,
+    "n_floga_source_geotiffs_verified": 88,
+    "n_floga_source_geotiffs_total": 88
+  },
+  "all_18_checkpoints_verified": true,
+  "floga_source_geotiff_mismatches": [],
+  "cabuar_protocol_hash_checks": {},
+  "known_limitations": [
+    "1 single pixel out of 6,241,268 in 2021/877515_493 (0.000016%) had partial-band DN=0 and is masked as NaN in FLOGA-Harmonized-V1.",
+    "Original ESA .SAFE MTD_MSIL2A.xml files are absent locally; offset provenance relies on 2,347/2,347 N0500 DBF records + 5-scene GEE pixel-to-pixel proof.",
+    "3 event pair(s) share identical pre/post GeoTIFF SHA-256 rasters (distinct fire keys/polygon labels over same S2 scene).",
+    "NB29 did not persist raw tp/fp/tn/fn for MTU-Net/A1/A5/A7, restricting paired pooled pixel comparisons to A3/A6.",
+    "Only 6 native 20m events (low statistical power); 37 events are 60m cross-resolution."
+  ],
+  "frozen_checkpoints": [
+    {
+      "model": "MTU-Net",
+      "role": "secondary",
+      "seed": 42,
+      "tau_star": 0.45,
+      "best_epoch": 19,
+      "path": "wildfire_v2/results/v29_model_training/mtu_net_harmonized_v1/checkpoints/mtu_net_seed_42_best_inference.pt",
+      "bytes": 31436487,
+      "sha256": "1f80adb60e991dc6c44e7d816e10641acf7bd631ec510ab9105765cf3101d4e2",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "MTU-Net",
+      "role": "secondary",
+      "seed": 123,
+      "tau_star": 0.5,
+      "best_epoch": 25,
+      "path": "wildfire_v2/results/v29_model_training/mtu_net_harmonized_v1/checkpoints/mtu_net_seed_123_best_inference.pt",
+      "bytes": 31436549,
+      "sha256": "934c7467f422d630f7395aef53c5c583f1a5727943177b885396830f1c29be2e",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "MTU-Net",
+      "role": "secondary",
+      "seed": 2024,
+      "tau_star": 0.6,
+      "best_epoch": 21,
+      "path": "wildfire_v2/results/v29_model_training/mtu_net_harmonized_v1/checkpoints/mtu_net_seed_2024_best_inference.pt",
+      "bytes": 31436611,
+      "sha256": "461b2ee4042f7836596275050af5054ee5e7c2c47d6b7a049e40264411be50c5",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A1: Siamese",
+      "role": "primary",
+      "seed": 42,
+      "tau_star": 0.75,
+      "best_epoch": 23,
+      "path": "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_42_best_inference.pt",
+      "bytes": 35629665,
+      "sha256": "9357b7864186eb843442f71231c814ca8fd97c3e4adb11c25f7e7e7caab0f967",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A1: Siamese",
+      "role": "primary",
+      "seed": 123,
+      "tau_star": 0.6,
+      "best_epoch": 15,
+      "path": "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_123_best_inference.pt",
+      "bytes": 35629742,
+      "sha256": "b6e03bf8602cf41f5eebbccaa4224207202695e569ee1225b1211ef6dd876ff8",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A1: Siamese",
+      "role": "primary",
+      "seed": 2024,
+      "tau_star": 0.6,
+      "best_epoch": 27,
+      "path": "wildfire_v2/results/v29_model_training/siamese_unet_harmonized_v1/checkpoints/siamese_unet_seed_2024_best_inference.pt",
+      "bytes": 35629819,
+      "sha256": "58b6245d20e1293839f0b4ea76c68fba25734aae32cac91f19313c117e021b9b",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A3: Terrain FiLM",
+      "role": "primary",
+      "seed": 42,
+      "tau_star": 0.1,
+      "best_epoch": 20,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A3_siamese_terrain_film/checkpoints/a3_seed_42_best_inference.pt",
+      "bytes": 57303290,
+      "sha256": "74d9398355d1555819b965ebe5874f0924df16d85514751908b4dfa019b3b375",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": true,
+      "status": "PASS"
+    },
+    {
+      "model": "A3: Terrain FiLM",
+      "role": "primary",
+      "seed": 123,
+      "tau_star": 0.2,
+      "best_epoch": 25,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A3_siamese_terrain_film/checkpoints/a3_seed_123_best_inference.pt",
+      "bytes": 57303407,
+      "sha256": "f19cac3bea9352fb966f295400aba486fdc1a7e1bf1618273f288002ff21bdb6",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": true,
+      "status": "PASS"
+    },
+    {
+      "model": "A3: Terrain FiLM",
+      "role": "primary",
+      "seed": 2024,
+      "tau_star": 0.4,
+      "best_epoch": 31,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A3_siamese_terrain_film/checkpoints/a3_seed_2024_best_inference.pt",
+      "bytes": 57303524,
+      "sha256": "46fb8da7024878597d2a35b3f7ba479c6fa7ffe026e26aa7e01a28bb03706582",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": true,
+      "status": "PASS"
+    },
+    {
+      "model": "A5: WST-MTUNet",
+      "role": "primary",
+      "seed": 42,
+      "tau_star": 0.45,
+      "best_epoch": 20,
+      "path": "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_42_best_inference.pt",
+      "bytes": 61507447,
+      "sha256": "7bbcaffd02d6f3b79c47a21990a42e6e7c68168aa4c3f9dffe5cbaf72e9c3ce5",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": true,
+      "status": "PASS"
+    },
+    {
+      "model": "A5: WST-MTUNet",
+      "role": "primary",
+      "seed": 123,
+      "tau_star": 0.4,
+      "best_epoch": 30,
+      "path": "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_123_best_inference.pt",
+      "bytes": 61507579,
+      "sha256": "095236d72c457f399e7e067404a0ecaefdca1ece67e524e84ef5d2593802b3c7",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": true,
+      "status": "PASS"
+    },
+    {
+      "model": "A5: WST-MTUNet",
+      "role": "primary",
+      "seed": 2024,
+      "tau_star": 0.8,
+      "best_epoch": 22,
+      "path": "wildfire_v2/results/v29_model_training/wst_mtunet_harmonized_v1/checkpoints/wst_mtunet_seed_2024_best_inference.pt",
+      "bytes": 61507711,
+      "sha256": "68f654dee12095b6624d9e06af969356045d60d91ff37faa50c04124984d072f",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": true,
+      "status": "PASS"
+    },
+    {
+      "model": "A6: Cap-Matched",
+      "role": "primary",
+      "seed": 42,
+      "tau_star": 0.7,
+      "best_epoch": 19,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_42_best_inference.pt",
+      "bytes": 58099167,
+      "sha256": "1a09d92ace2dff9b7d0598f4a145116d8e5d31baae9ca0fcf934a3d7262e8857",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A6: Cap-Matched",
+      "role": "primary",
+      "seed": 123,
+      "tau_star": 0.75,
+      "best_epoch": 32,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_123_best_inference.pt",
+      "bytes": 58099244,
+      "sha256": "354f112c7bb3f4c7cf171abaf6d38b1a949e694b7378f90e416177fce74d4038",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A6: Cap-Matched",
+      "role": "primary",
+      "seed": 2024,
+      "tau_star": 0.75,
+      "best_epoch": 20,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A6_siamese_capacity_matched/checkpoints/a6_seed_2024_best_inference.pt",
+      "bytes": 58099321,
+      "sha256": "25ac239ef44ee5de161252ca0a9cf6ca97c7803d49133dd1d46647713117de24",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A7: A5-Lite",
+      "role": "secondary",
+      "seed": 42,
+      "tau_star": 0.3,
+      "best_epoch": 22,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_42_best_inference.pt",
+      "bytes": 43179811,
+      "sha256": "5fd1871a2d2f5ef618db6af88698e7eb9afaf41a9b700117812a7904912978a4",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A7: A5-Lite",
+      "role": "secondary",
+      "seed": 123,
+      "tau_star": 0.7,
+      "best_epoch": 13,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_123_best_inference.pt",
+      "bytes": 43179948,
+      "sha256": "17de5bd1fdfc2f7ccc6a790e405e79bc8afc05a51665dd7664170e78a70cc164",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    },
+    {
+      "model": "A7: A5-Lite",
+      "role": "secondary",
+      "seed": 2024,
+      "tau_star": 0.75,
+      "best_epoch": 41,
+      "path": "wildfire_v2/results/v29_model_training/ablations/A5_lite_wst_mtunet_v2/checkpoints/a5_lite_seed_2024_best_inference.pt",
+      "bytes": 43180085,
+      "sha256": "dddebdee7654843566b35942d18dcacbc3c7cb391eabf1926b7e60da95483466",
+      "matches_pre_post_audit": true,
+      "matches_phase1_snapshot": true,
+      "matches_checkpoint_freeze_manifest": null,
+      "status": "PASS"
+    }
+  ],
+  "frozen_files": {
+    "wildfire_v2/preprocessing/floga_harmonized_v1.py": {
+      "category": "adapter",
+      "bytes": 12310,
+      "sha256": "6946a308a34a17831ae2126025f803ef5907bb880454aaf6fc990234581277e0",
+      "expected_sha256": "6946a308a34a17831ae2126025f803ef5907bb880454aaf6fc990234581277e0",
+      "match_expected": true
+    },
+    "wildfire_v2/preprocessing/floga_io.py": {
+      "category": "original_adapter_reference",
+      "bytes": 8921,
+      "sha256": "e9fe5ed8967efb027ac736a465b633b3fe7c122b81c0291fb8c0d058f427fc94",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/tests/test_floga_harmonized_v1.py": {
+      "category": "unit_tests",
+      "bytes": 9264,
+      "sha256": "3655a00744eb1a0acf3750f15d170a35666b7a471206374df4609e326c4a94e9",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/data/processed/floga_harmonized_v1/dataset_manifest.json": {
+      "category": "dataset_manifest",
+      "bytes": 16790,
+      "sha256": "c91d44e4befa3b5cab79886d3a081037fc696eadc754697d07bd40a0e8951864",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/data/processed/floga_harmonized_v1/scene_provenance_manifest.csv": {
+      "category": "scene_provenance",
+      "bytes": 34695,
+      "sha256": "a7d4987f15a9b7d09412d664d352741974f3caa630d47d51b0ee35f690179232",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/adapter_validation_report.md": {
+      "category": "evaluation_artifact",
+      "bytes": 1722,
+      "sha256": "ec92f0ee0b6878285e15c58242472cc927e54db4028fc532128385853c8db835",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/analyze_and_report.py": {
+      "category": "evaluation_artifact",
+      "bytes": 42715,
+      "sha256": "50d8fa7a46bf2c48ae00d8e7be8b2427d8f16d93fb09b04fb8eaa520642fa8bc",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/checkpoint_sha256_pre_post.json": {
+      "category": "evaluation_artifact",
+      "bytes": 9193,
+      "sha256": "05598a6914e93dcf5a8fb0e29ef1367f504ca5a2ee750bb73ed4a0e2a5c00024",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/event_macro_metrics.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 22378,
+      "sha256": "6610b3a6905bca6be5e95dc93749c8e31ea273b4fc350447f5ba37d537585b59",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/harmonization_manifest.json": {
+      "category": "evaluation_artifact",
+      "bytes": 1649,
+      "sha256": "c32830ac07f03cf955be0fe6b77852faa535f9257619e40a7203caa3c71397e8",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/integrity_verification_report.md": {
+      "category": "evaluation_artifact",
+      "bytes": 3115,
+      "sha256": "e0115d2f172e5b085cc0cc8c9900e832fc884517738c8e276618670964482b0a",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/paired_original_vs_corrected.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 22382,
+      "sha256": "032c44539d5b04495cc8dc657743bfdc46b49602c3b782a10593e08ba800817c",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/paired_statistical_tests.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 48247,
+      "sha256": "a486d42f12f6d7f113a843a97d8d50c3a0b8baddd4888df8a84cebf7ee70e23f",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/per_event_metrics.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 162579,
+      "sha256": "7ae5439646db4820d596e7996700a8a643b8e51710c41384ecabadc0c066d02a",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/per_sample_metrics.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 1400905,
+      "sha256": "805beed67a1277f867686a393bdef3d5d96c798f69fa164dfb0b688b09198dce",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/per_seed_metrics.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 22248,
+      "sha256": "a854e24cdfae8d66d2174e9708629c371a071d0052db98d1606fd6512560a65c",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/phase1_integrity_snapshot.json": {
+      "category": "evaluation_artifact",
+      "bytes": 23170,
+      "sha256": "3d32c39e7ab9057d594fcf6e24fdaa53bad7969fe8134b0ceff3958442a6ca78",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/pooled_metrics.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 7403,
+      "sha256": "a98bb48b26a50eae2d0bb1edacd4324859852d20070c4b3755774d4f1fc1c507",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/preprocessing_comparison.csv": {
+      "category": "evaluation_artifact",
+      "bytes": 1430,
+      "sha256": "58269ce460eac860a31ea28bca85fe1d6be3f8cd68fa3353f221752cac519e74",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/reflectance_distribution_summary.json": {
+      "category": "evaluation_artifact",
+      "bytes": 59952,
+      "sha256": "4ff2a85f9c7297e43721b12c8bd26c2691cdc3a0422199a6c0b5b2b9bcb2df48",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/run_floga_harmonized_evaluation.py": {
+      "category": "evaluation_artifact",
+      "bytes": 21040,
+      "sha256": "8b46b7553c1249ba38ca283c21131ca658a2be8599be01acc08f01232794eea5",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/run_phase1_integrity_and_build_manifest.py": {
+      "category": "evaluation_artifact",
+      "bytes": 20312,
+      "sha256": "af28f1ca34c535b42bfe0262d26c62d88bbafa9154fa56678a9ffbaa45efe4d4",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/vis_cache_harmonized.npz": {
+      "category": "evaluation_artifact",
+      "bytes": 7227746,
+      "sha256": "bf4f5ae51b7b6f3cceaaef997353a556fece0ea0667f1ab3d51db9fe8a56f7e9",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/zero_shot_evaluation_report.md": {
+      "category": "evaluation_artifact",
+      "bytes": 13433,
+      "sha256": "a5f17f6a87f0488e85047a2b6ee43a384393f2a2a79d2f49e147d559f23bc92f",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/01_reflectance_distributions_orig_vs_harm.png": {
+      "category": "evaluation_figure",
+      "bytes": 243768,
+      "sha256": "8cd7ebddee4972dd29e70c42ddd7781fa3b8a6f95391bfd317f422c8d840c09e",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/02_per_band_radiometric_shift.png": {
+      "category": "evaluation_figure",
+      "bytes": 53106,
+      "sha256": "56b581dda473d75282e32bf5688b9d557497aa72c2178f1625dea6f490d35422",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/03_pr_auc_orig_vs_harm.png": {
+      "category": "evaluation_figure",
+      "bytes": 94698,
+      "sha256": "fe54ced39d616f2d7a73d401e127a82c60613157fd043ad94b573f5d11c8660b",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/04_dice_iou_orig_vs_harm.png": {
+      "category": "evaluation_figure",
+      "bytes": 89449,
+      "sha256": "c9a4be2d3fcea43697d5261ab876a603264d027eb94277269976fa590ea9a5c4",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/05_per_event_delta_pr_auc.png": {
+      "category": "evaluation_figure",
+      "bytes": 90931,
+      "sha256": "2f84ce46f7b2b731fc3afa0acb382b9303f67681e7e49310c3dd181a6c08e9b0",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/06_20m_vs_60m_comparison.png": {
+      "category": "evaluation_figure",
+      "bytes": 92774,
+      "sha256": "e5f082d1edf8a50ddcad1600bca4d31793bf65f4f39b866b75c1379dcc0c2fc5",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/floga_harmonized_v1_evaluation/figures/07_model_improvement_deterioration.png": {
+      "category": "evaluation_figure",
+      "bytes": 105407,
+      "sha256": "8fd4df3203f35e7a76ec8025d0c9358838c157a3f91f0ca8ff704ad1e69b79c3",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json": {
+      "category": "frozen_norm",
+      "bytes": 3217,
+      "sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2",
+      "expected_sha256": "e9bb8ea723c4635ce4d5294cf3b765e25510e9ded56f125e055fda0afeaf92b2",
+      "match_expected": true
+    },
+    "wildfire_v2/configs/cabuar_terrain_norm_stats.json": {
+      "category": "frozen_norm",
+      "bytes": 1392,
+      "sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb",
+      "expected_sha256": "ddef65123ac39ae64007f9d7b3770df33e03a9a615cdf96b9b75c2e35d0832cb",
+      "match_expected": true
+    },
+    "wildfire_v2/configs/floga_v2_train_norm_stats.json": {
+      "category": "floga_norm_ref",
+      "bytes": 17585,
+      "sha256": "de85797904ee2b434cd607cb4ac8318577de3e13f03efa47fbec9e5ac5493f03",
+      "expected_sha256": "de85797904ee2b434cd607cb4ac8318577de3e13f03efa47fbec9e5ac5493f03",
+      "match_expected": true
+    },
+    "wildfire_v2/configs/floga_v23_terrain_norm_stats.json": {
+      "category": "floga_norm_ref",
+      "bytes": 5894,
+      "sha256": "f7efef19076fe118a03d9e8515f60cfc128391f53ae67252662fc47712b203a3",
+      "expected_sha256": "f7efef19076fe118a03d9e8515f60cfc128391f53ae67252662fc47712b203a3",
+      "match_expected": true
+    },
+    "wildfire_v2/data/processed/cabuar_harmonized_v1/metadata/cabuar_split_manifest.csv": {
+      "category": "split_manifest",
+      "bytes": 473520,
+      "sha256": "87cfce7dd97751016868cb3b62f6a364f6910862e8e937d58c910c0d8f6ce6cd",
+      "expected_sha256": "87cfce7dd97751016868cb3b62f6a364f6910862e8e937d58c910c0d8f6ce6cd",
+      "match_expected": true
+    },
+    "wildfire_v2/results/v22_data_expansion/expanded_event_manifest.csv": {
+      "category": "split_manifest",
+      "bytes": 15097,
+      "sha256": "110030964c9129f91f1c1a48076a7a19b9abda3cf550754bb99fa8e2befa21ea",
+      "expected_sha256": "110030964c9129f91f1c1a48076a7a19b9abda3cf550754bb99fa8e2befa21ea",
+      "match_expected": true
+    },
+    "wildfire_v2/results/final_protocol/checkpoint_freeze_manifest.json": {
+      "category": "frozen_protocol",
+      "bytes": 33862,
+      "sha256": "15b0f56969c2ec70f7ceb30e9cc881a257a2814d8e69ecefb69982276e8195dd",
+      "expected_sha256": "15b0f56969c2ec70f7ceb30e9cc881a257a2814d8e69ecefb69982276e8195dd",
+      "match_expected": true
+    },
+    "wildfire_v2/results/final_protocol/preprocessing_freeze_manifest.json": {
+      "category": "frozen_protocol",
+      "bytes": 24422,
+      "sha256": "e086818842389179889965f2c29c5a2a2b73f791007693761d94d12233c9c470",
+      "expected_sha256": "e086818842389179889965f2c29c5a2a2b73f791007693761d94d12233c9c470",
+      "match_expected": true
+    },
+    "wildfire_v2/results/final_protocol/final_evaluation_protocol.json": {
+      "category": "frozen_protocol",
+      "bytes": 26058,
+      "sha256": "89dd217b0b56a5c315df31dd8f7cf9c98ec64b5fb52baa87c953518719068b29",
+      "expected_sha256": "89dd217b0b56a5c315df31dd8f7cf9c98ec64b5fb52baa87c953518719068b29",
+      "match_expected": true
+    },
+    "wildfire_v2/results/floga_radiometric_provenance_audit/radiometric_provenance_manifest.json": {
+      "category": "prior_audit",
+      "bytes": 1097,
+      "sha256": "02706485c97789539ee26c7b4ea43409310052ba058635d099832581418ec7fc",
+      "expected_sha256": "02706485c97789539ee26c7b4ea43409310052ba058635d099832581418ec7fc",
+      "match_expected": true
+    },
+    "wildfire_v2/results/floga_upstream_lineage_verification/upstream_lineage_verification_manifest.json": {
+      "category": "prior_audit",
+      "bytes": 1498,
+      "sha256": "edeed9b24e43fb1f1361fd3d1a890c92724422e4a16f8fe89dd6202e0f7e9c36",
+      "expected_sha256": null,
+      "match_expected": null
+    },
+    "wildfire_v2/results/v29_external_validation_floga/external_per_event_metrics.csv": {
+      "category": "prior_eval",
+      "bytes": 75732,
+      "sha256": "80409b676fa799505af5d1e566df70de92bfee6541381852dff8d2eb7d73513c",
+      "expected_sha256": "80409b676fa799505af5d1e566df70de92bfee6541381852dff8d2eb7d73513c",
+      "match_expected": true
+    },
+    "wildfire_v2/results/v29_external_validation_floga/external_generalization_report.md": {
+      "category": "prior_eval",
+      "bytes": 6212,
+      "sha256": "107bf71d4cc53a65dec55b0d4464bfd02ec0196030d505bc1709148c07a2b23e",
+      "expected_sha256": "107bf71d4cc53a65dec55b0d4464bfd02ec0196030d505bc1709148c07a2b23e",
+      "match_expected": true
+    },
+    "wildfire_v2/results/v29_external_validation_floga_a3_a6/a3_a6_external_per_event_metrics.csv": {
+      "category": "prior_eval",
+      "bytes": 49160,
+      "sha256": "2a2de366600ddae0655d0a804f93a5dc70b68bc13c0a97d414888518b6be6312",
+      "expected_sha256": "2a2de366600ddae0655d0a804f93a5dc70b68bc13c0a97d414888518b6be6312",
+      "match_expected": true
+    },
+    "wildfire_v2/results/v29_external_validation_floga_a3_a6/a3_a6_external_generalization_report.md": {
+      "category": "prior_eval",
+      "bytes": 12240,
+      "sha256": "b75aaebab66084e1c14a1fdd77d0c8e80c64d3c394fbe201b3355ee5eb8e3848",
+      "expected_sha256": "b75aaebab66084e1c14a1fdd77d0c8e80c64d3c394fbe201b3355ee5eb8e3848",
+      "match_expected": true
+    },
+    "wildfire_v2/notebooks/27_v29_a1_a7_statistical_comparison.ipynb": {
+      "category": "notebook",
+      "bytes": 1582304,
+      "sha256": "a16c93374b33dd5533847373075cce761cf8999f983d9eb3e29bbe8a8f28871a",
+      "expected_sha256": "a16c93374b33dd5533847373075cce761cf8999f983d9eb3e29bbe8a8f28871a",
+      "match_expected": true
+    },
+    "wildfire_v2/notebooks/28_v29_a7_architecture_contribution_diagnostic.ipynb": {
+      "category": "notebook",
+      "bytes": 918958,
+      "sha256": "6dda0804d687d3af0bb86954bf1f62bd0320d4380ad043fe4b75bee8b06009cc",
+      "expected_sha256": "6dda0804d687d3af0bb86954bf1f62bd0320d4380ad043fe4b75bee8b06009cc",
+      "match_expected": true
+    },
+    "wildfire_v2/notebooks/29_v29_external_generalization_floga.ipynb": {
+      "category": "notebook",
+      "bytes": 9077579,
+      "sha256": "3419dac40ba299071e545409a960505add5f381be0b72a8bb0edeef51aac4a73",
+      "expected_sha256": "3419dac40ba299071e545409a960505add5f381be0b72a8bb0edeef51aac4a73",
+      "match_expected": true
+    },
+    "wildfire_v2/notebooks/30_v29_a3_a6_external_generalization.ipynb": {
+      "category": "notebook",
+      "bytes": 8233999,
+      "sha256": "2cb44906502fc490c747d7f24e38f751fb70d85386247743cdc0dc15b5bc55a3",
+      "expected_sha256": "2cb44906502fc490c747d7f24e38f751fb70d85386247743cdc0dc15b5bc55a3",
+      "match_expected": true
+    }
+  }
+}
