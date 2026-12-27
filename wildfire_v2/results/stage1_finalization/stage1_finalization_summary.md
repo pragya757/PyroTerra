@@ -11,7 +11,7 @@
 | **Task 1 — Freeze `FLOGA-Harmonized-V1`** | **COMPLETE (`FROZEN_VERIFIED`)** | `floga_v1_freeze_manifest.json`, `floga_v1_freeze_report.md` |
 | **Task 2 — Independent Reproducibility & Statistical Audit** | **COMPLETE (`0 FAIL / 4 WARNING / 16 PASS`)** | `independent_reproducibility_audit.md`, `stage1_audit_results.json`, `run_stage1_freeze_and_audit.py` |
 | **Task 3 — Consolidate Original vs Harmonized Results** | **COMPLETE** | `floga_original_vs_harmonized_comparison.md` |
-| **GitHub Commit & Push (Stage 1 artifacts only)** | **PENDING PUSH** *(see live Git verification output after this commit)* | Branch `main` → `https://github.com/pragya757/PyroTerra.git` |
+| **GitHub Commit & Push (Stage 1 artifacts only)** | **SUCCESS** (`main`, commit `7b80a0f`) | Branch `main` → `https://github.com/pragya757/PyroTerra.git` |
 
 ## 2. Files Created (Only Inside `wildfire_v2/results/stage1_finalization/`)
 
