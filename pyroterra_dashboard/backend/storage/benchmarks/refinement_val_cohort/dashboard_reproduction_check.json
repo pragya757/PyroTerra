@@ -1,0 +1,34 @@
+[
+  {
+    "model": "A1",
+    "seed": 42,
+    "dashboard_ref_id": "ref_28bad0af6d",
+    "sample_id": "c90b185b-3b2f-4e6a-a62b-8b847f0f7628_2",
+    "config_id": "E_combined",
+    "dash_dice": 0.391493,
+    "exp_dice": 0.391493,
+    "dash_bf1_t2": 0.023853,
+    "exp_bf1_t2": 0.023853,
+    "dash_removed": 41,
+    "exp_removed": 41,
+    "dash_added": 309,
+    "exp_added": 309,
+    "exact_match": true
+  },
+  {
+    "model": "A5",
+    "seed": 42,
+    "dashboard_ref_id": "ref_1618be310d",
+    "sample_id": "c90b185b-3b2f-4e6a-a62b-8b847f0f7628_2",
+    "config_id": "E_combined",
+    "dash_dice": 0.297121,
+    "exp_dice": 0.297121,
+    "dash_bf1_t2": 0.025634,
+    "exp_bf1_t2": 0.025634,
+    "dash_removed": 43,
+    "exp_removed": 43,
+    "dash_added": 75,
+    "exp_added": 75,
+    "exact_match": true
+  }
+]

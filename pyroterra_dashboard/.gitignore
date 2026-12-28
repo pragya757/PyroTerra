@@ -1,0 +1,18 @@
+# Frontend build & dependencies
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+
+# Backend runtime storage & local database (never commit user data or large rasters)
+backend/.venv/
+backend/storage/pyroterra.db
+backend/storage/pyroterra.db-wal
+backend/storage/pyroterra.db-shm
+backend/storage/uploads/
+backend/storage/processed/
+backend/storage/previews/
+backend/storage/outputs/
+backend/storage/reports/
+
+# Cached binary prediction arrays inside benchmark folder (keep CSV/JSON/MD/PNG reports)
+backend/storage/benchmarks/refinement_val_cohort/pred_cache/

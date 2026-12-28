@@ -1,0 +1,6 @@
+comparison_id,date_pre,date_post,valid_px_common4,pre_ndvi_mean,post_ndvi_mean,mean_dndvi,mean_dndmi,mean_dnbr,interpretation
+A_immediate_2021_fire,2021-02-06,2021-03-28,2655289,0.66337,0.54009,-0.12328,-0.08228,0.13623,Immediate 2021 Similipal fire-season spectral change (50 days)
+B_inter_2021_to_pre2023,2021-02-06,2023-01-27,2655289,0.66337,0.67201,0.00864,0.01051,-0.02173,2-yr winter-to-winter pre-2023 comparison (post-2021 fire recovery/phenology)
+C_2021pre_to_2023post_CONFLATED,2021-02-06,2023-03-13,2655289,0.66337,0.5334,-0.12997,-0.10463,0.16131,WARNING: Conflates 2021 fire + 2-yr change + March 2023 fire! NOT immediate 2021 impact.
+D1_post2021_to_pre2023,2021-03-28,2023-01-27,2655289,0.54009,0.67201,0.13191,0.0928,-0.15795,Post-2021 fire -> Jan 2023 greenness rebound (includes seasonal winter difference)
+D2_pre2023_to_post2023_fire,2023-01-27,2023-03-13,2655289,0.67201,0.5334,-0.13861,-0.11515,0.18304,Separate 2023 Similipal fire-season spectral change (45 days)

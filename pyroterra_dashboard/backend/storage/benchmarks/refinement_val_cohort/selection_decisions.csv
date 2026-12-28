@@ -1,0 +1,6 @@
+scope,selected_config,qualifying_count,rationale
+OVERALL_4MODEL,A_baseline,0,"No configuration passed all pre-registered criteria (Holm-adjusted p<0.05 positive Dice AND IoU, non-degrading BF1@2px, Small-tier safety). Original unrefined prediction is preferable."
+A1,A_baseline,0,"No configuration passed all pre-registered criteria (Holm-adjusted p<0.05 positive Dice AND IoU, non-degrading BF1@2px, Small-tier safety). Original unrefined prediction is preferable."
+A3,A_baseline,0,"No configuration passed all pre-registered criteria (Holm-adjusted p<0.05 positive Dice AND IoU, non-degrading BF1@2px, Small-tier safety). Original unrefined prediction is preferable."
+A5,A_baseline,0,"No configuration passed all pre-registered criteria (Holm-adjusted p<0.05 positive Dice AND IoU, non-degrading BF1@2px, Small-tier safety). Original unrefined prediction is preferable."
+A7,A_baseline,0,"No configuration passed all pre-registered criteria (Holm-adjusted p<0.05 positive Dice AND IoU, non-degrading BF1@2px, Small-tier safety). Original unrefined prediction is preferable."

@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-obsidian: #080b0a;
+  --color-forest-deep: #0c1210;
+  --color-panel: rgba(16, 22, 19, 0.84);
+  --color-panel-solid: #101613;
+  --color-panel-elevated: #161f1b;
+  --color-border-subtle: rgba(148, 173, 158, 0.16);
+  --color-border-strong: rgba(255, 106, 26, 0.42);
+  --color-fire: #ff6a1a;
+  --color-fire-soft: #ff8e47;
+  --color-amber: #f5a623;
+  --color-crimson: #e0483a;
+  --color-pine: #3ea36b;
+  --color-cyan-data: #36b5c9;
+  --color-text-primary: #eef2ef;
+  --color-text-secondary: #a6b4ac;
+  --color-text-muted: #7e8d85;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #080b0a;
+  --bg-forest-deep: #0c1210;
+  --accent-fire: #ff6a1a;
+  --accent-amber: #f5a623;
+  --border-subtle: rgba(148, 173, 158, 0.18);
+  --border-ui-strong: rgba(173, 196, 182, 0.34);
+  --slider-track-size: 0.45rem;
+  --slider-thumb-size: 1.15rem;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: #eef2ef;
+  font-family: var(--font-sans);
+  min-block-size: 100dvh;
+  overflow-x: clip;
+}
+
+/* Subtle dark forest-ember ambient backdrop */
+.pyro-backdrop {
+  background-color: #080b0a;
+  background-image:
+    radial-gradient(ellipse 70% 42% at 52% -6%, rgba(255, 106, 26, 0.12), transparent 62%),
+    radial-gradient(ellipse 50% 38% at 88% 12%, rgba(224, 72, 58, 0.08), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 10% 30%, rgba(34, 68, 52, 0.18), transparent 60%);
+}
+
+/* Glass-dark research card */
+.pyro-card {
+  background: rgba(15, 21, 18, 0.86);
+  border: 1px solid rgba(148, 173, 158, 0.2);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+.pyro-card:hover {
+  border-color: rgba(168, 192, 178, 0.3);
+}
+
+.pyro-card-accent {
+  border-color: rgba(255, 106, 26, 0.34);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 106, 26, 0.08) inset;
+}
+
+/* Accessible focus rings */
+:is(a, button, input, select):focus-visible {
+  outline: 2px solid #ff8e47;
+  outline-offset: 2px;
+}
+
+/* Native accessible range slider (before/after comparison) */
+input[type="range"].pyro-compare-slider {
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+input[type="range"].pyro-compare-slider::-webkit-slider-runnable-track {
+  block-size: 0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ff6a1a var(--slider-progress, 50%),
+    rgba(166, 180, 172, 0.35) var(--slider-progress, 50%)
+  );
+}
+
+input[type="range"].pyro-compare-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin-block-start: -0.4rem;
+  border-radius: 50%;
+  border: 2px solid #080b0a;
+  background: #ff6a1a;
+  box-shadow: 0 0 10px rgba(255, 106, 26, 0.55);
+}
+
+input[type="range"].pyro-compare-slider::-moz-range-track {
+  block-size: 0.35rem;
+  border-radius: 999px;
+  background: rgba(166, 180, 172, 0.35);
+}
+
+input[type="range"].pyro-compare-slider::-moz-range-progress {
+  block-size: 0.35rem;
+  border-radius: 999px;
+  background: #ff6a1a;
+}
+
+input[type="range"].pyro-compare-slider::-moz-range-thumb {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 50%;
+  border: 2px solid #080b0a;
+  background: #ff6a1a;
+  box-shadow: 0 0 10px rgba(255, 106, 26, 0.55);
+}
+
+/* MapLibre dark control styling */
+.maplibregl-ctrl-group {
+  background: rgba(13, 18, 16, 0.92) !important;
+  border: 1px solid rgba(148, 173, 158, 0.25) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: transparent !important;
+  border-color: rgba(148, 173, 158, 0.16) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(255, 106, 26, 0.18) !important;
+}
+
+.maplibregl-ctrl-icon {
+  filter: invert(0.92) sepia(0.05) saturate(0.2);
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(8, 11, 10, 0.82) !important;
+  color: #a6b4ac !important;
+  font-size: 11px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #ff8e47 !important;
+}
+
+.maplibregl-popup-content {
+  background: #101714 !important;
+  color: #eef2ef !important;
+  border: 1px solid rgba(255, 106, 26, 0.4) !important;
+  border-radius: 0.65rem !important;
+  padding: 0.75rem 0.9rem !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #101714 !important;
+  border-bottom-color: #101714 !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #a6b4ac !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: #ff8e47 !important;
+  background: transparent !important;
+}
+
+/* Smooth reduced-motion-safe subtle transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .pyro-fade-in {
+    animation: pyroFadeIn 260ms ease-out;
+  }
+}
+
+@keyframes pyroFadeIn {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .pyro-card,
+  .pyro-card-accent {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

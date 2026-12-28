@@ -1,0 +1,184 @@
+{
+  "audit_mode": "READ_ONLY_INDEPENDENT",
+  "formula_checks_total": 54,
+  "formula_checks_pass": 54,
+  "formula_max_abs_err": 0.0,
+  "formula_total_mask_mismatches": 0,
+  "formula_total_val_mismatches": 0,
+  "change_class_checks_total": 24,
+  "change_class_checks_pass": 24,
+  "cloud_mask_findings": [
+    {
+      "analysis_id": "veg_5d5e35ffc4",
+      "sensor": "modis",
+      "date": "2021-01-28",
+      "valid_before_qa": 30780,
+      "valid_after_qa_impl": 21962,
+      "qa_masked_impl": 8818,
+      "extra_missed_by_impl": 8,
+      "note": "Impl omits bit 10 (internal_cloud), bit 12 (snow), bit 13 (adj_cloud). Extra missed(b10/b12)=8 px, adj(b13)=9 px.",
+      "status": "FAIL"
+    },
+    {
+      "analysis_id": "veg_5d5e35ffc4",
+      "sensor": "modis",
+      "date": "2021-03-14",
+      "valid_before_qa": 30780,
+      "valid_after_qa_impl": 30669,
+      "qa_masked_impl": 111,
+      "extra_missed_by_impl": 116,
+      "note": "Impl omits bit 10 (internal_cloud), bit 12 (snow), bit 13 (adj_cloud). Extra missed(b10/b12)=116 px, adj(b13)=236 px.",
+      "status": "FAIL"
+    },
+    {
+      "analysis_id": "veg_5d5e35ffc4",
+      "sensor": "modis",
+      "date": "2023-01-20",
+      "valid_before_qa": 30780,
+      "valid_after_qa_impl": 27727,
+      "qa_masked_impl": 3053,
+      "extra_missed_by_impl": 235,
+      "note": "Impl omits bit 10 (internal_cloud), bit 12 (snow), bit 13 (adj_cloud). Extra missed(b10/b12)=235 px, adj(b13)=286 px.",
+      "status": "FAIL"
+    },
+    {
+      "analysis_id": "veg_5d5e35ffc4",
+      "sensor": "modis",
+      "date": "2023-03-09",
+      "valid_before_qa": 30780,
+      "valid_after_qa_impl": 18184,
+      "qa_masked_impl": 12596,
+      "extra_missed_by_impl": 9,
+      "note": "Impl omits bit 10 (internal_cloud), bit 12 (snow), bit 13 (adj_cloud). Extra missed(b10/b12)=9 px, adj(b13)=0 px.",
+      "status": "FAIL"
+    },
+    {
+      "analysis_id": "veg_7609a1347b",
+      "sensor": "landsat",
+      "date": "2021-02-02",
+      "valid_before_qa": 743626,
+      "valid_after_qa_impl": 743626,
+      "qa_masked_impl": 0,
+      "extra_missed_by_impl": 0,
+      "note": "Impl checks bits 0-4 (fill,dilated,cirrus,cloud,shadow); bit 5 (snow) not checked (missed=0 px here).",
+      "status": "WARNING"
+    },
+    {
+      "analysis_id": "veg_7609a1347b",
+      "sensor": "landsat",
+      "date": "2021-03-22",
+      "valid_before_qa": 1229877,
+      "valid_after_qa_impl": 1214925,
+      "qa_masked_impl": 14952,
+      "extra_missed_by_impl": 0,
+      "note": "Impl checks bits 0-4 (fill,dilated,cirrus,cloud,shadow); bit 5 (snow) not checked (missed=0 px here).",
+      "status": "WARNING"
+    },
+    {
+      "analysis_id": "veg_7609a1347b",
+      "sensor": "landsat",
+      "date": "2023-01-23",
+      "valid_before_qa": 1229877,
+      "valid_after_qa_impl": 1229877,
+      "qa_masked_impl": 0,
+      "extra_missed_by_impl": 0,
+      "note": "Impl checks bits 0-4 (fill,dilated,cirrus,cloud,shadow); bit 5 (snow) not checked (missed=0 px here).",
+      "status": "WARNING"
+    },
+    {
+      "analysis_id": "veg_7609a1347b",
+      "sensor": "landsat",
+      "date": "2023-03-12",
+      "valid_before_qa": 1229877,
+      "valid_after_qa_impl": 1228498,
+      "qa_masked_impl": 1379,
+      "extra_missed_by_impl": 0,
+      "note": "Impl checks bits 0-4 (fill,dilated,cirrus,cloud,shadow); bit 5 (snow) not checked (missed=0 px here).",
+      "status": "WARNING"
+    },
+    {
+      "analysis_id": "veg_bc764c9b74",
+      "sensor": "cabuar_s2",
+      "date": "2020-01-14",
+      "valid_before_qa": 262144,
+      "valid_after_qa_impl": 262144,
+      "qa_masked_impl": 0,
+      "extra_missed_by_impl": 0,
+      "note": "No QA band available for CaBuAr NPZ",
+      "status": "WARNING"
+    },
+    {
+      "analysis_id": "veg_bc764c9b74",
+      "sensor": "cabuar_s2",
+      "date": "2021-01-21",
+      "valid_before_qa": 262144,
+      "valid_after_qa_impl": 262144,
+      "qa_masked_impl": 0,
+      "extra_missed_by_impl": 0,
+      "note": "No QA band available for CaBuAr NPZ",
+      "status": "WARNING"
+    }
+  ],
+  "temporal_comparisons_s2": [
+    {
+      "comparison_id": "A_immediate_2021_fire",
+      "date_pre": "2021-02-06",
+      "date_post": "2021-03-28",
+      "valid_px_common4": 2655289,
+      "pre_ndvi_mean": 0.66337,
+      "post_ndvi_mean": 0.54009,
+      "mean_dndvi": -0.12328,
+      "mean_dndmi": -0.08228,
+      "mean_dnbr": 0.13623,
+      "interpretation": "Immediate 2021 Similipal fire-season spectral change (50 days)"
+    },
+    {
+      "comparison_id": "B_inter_2021_to_pre2023",
+      "date_pre": "2021-02-06",
+      "date_post": "2023-01-27",
+      "valid_px_common4": 2655289,
+      "pre_ndvi_mean": 0.66337,
+      "post_ndvi_mean": 0.67201,
+      "mean_dndvi": 0.00864,
+      "mean_dndmi": 0.01051,
+      "mean_dnbr": -0.02173,
+      "interpretation": "2-yr winter-to-winter pre-2023 comparison (post-2021 fire recovery/phenology)"
+    },
+    {
+      "comparison_id": "C_2021pre_to_2023post_CONFLATED",
+      "date_pre": "2021-02-06",
+      "date_post": "2023-03-13",
+      "valid_px_common4": 2655289,
+      "pre_ndvi_mean": 0.66337,
+      "post_ndvi_mean": 0.5334,
+      "mean_dndvi": -0.12997,
+      "mean_dndmi": -0.10463,
+      "mean_dnbr": 0.16131,
+      "interpretation": "WARNING: Conflates 2021 fire + 2-yr change + March 2023 fire! NOT immediate 2021 impact."
+    },
+    {
+      "comparison_id": "D1_post2021_to_pre2023",
+      "date_pre": "2021-03-28",
+      "date_post": "2023-01-27",
+      "valid_px_common4": 2655289,
+      "pre_ndvi_mean": 0.54009,
+      "post_ndvi_mean": 0.67201,
+      "mean_dndvi": 0.13191,
+      "mean_dndmi": 0.0928,
+      "mean_dnbr": -0.15795,
+      "interpretation": "Post-2021 fire -> Jan 2023 greenness rebound (includes seasonal winter difference)"
+    },
+    {
+      "comparison_id": "D2_pre2023_to_post2023_fire",
+      "date_pre": "2023-01-27",
+      "date_post": "2023-03-13",
+      "valid_px_common4": 2655289,
+      "pre_ndvi_mean": 0.67201,
+      "post_ndvi_mean": 0.5334,
+      "mean_dndvi": -0.13861,
+      "mean_dndmi": -0.11515,
+      "mean_dnbr": 0.18304,
+      "interpretation": "Separate 2023 Similipal fire-season spectral change (45 days)"
+    }
+  ]
+}

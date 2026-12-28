@@ -1,0 +1,37 @@
+size_tier,num_events,config_id,label,mean_delta_dice,mean_delta_iou,mean_delta_precision,mean_delta_recall,mean_delta_bf1_t2,tp_removed_px_total,tp_removed_pct_of_orig_tp,fn_delta_px_total,small_ref_comps_detected_total,small_ref_comps_lost_total,small_ref_comps_lost_pct
+Small,21,A_baseline,Original Baseline (No Refinement),0.0,0.0,0.0,0.0,0.0,0,0.0,0,25,0,0.0
+Small,21,B1_min_comp_4,Min Component ≥ 4 px (8-conn),2e-06,1.5e-05,3.1e-05,-8.2e-05,-4.9e-05,8,0.0045,8,25,1,4.0
+Small,21,B2_min_comp_8,Min Component ≥ 8 px (8-conn),-1.4e-05,0.000182,8.1e-05,-0.000252,0.000934,27,0.0152,27,25,1,4.0
+Small,21,B3_min_comp_16,Min Component ≥ 16 px (Noise Cleanup),0.000136,0.000578,0.000586,-0.00072,0.002168,81,0.0456,81,25,2,8.0
+Small,21,C1_fill_25,Fill Holes ≤ 25 px,4.5e-05,7.5e-05,1e-06,7.7e-05,0.000516,0,0.0,-34,25,0,0.0
+Small,21,C2_fill_100,Fill Holes ≤ 100 px,4.4e-05,7.4e-05,0.0,7.7e-05,0.00056,0,0.0,-34,25,0,0.0
+Small,21,C3_fill_250,Fill Holes ≤ 250 px,4.1e-05,7.3e-05,-1e-06,7.7e-05,0.000649,0,0.0,-34,25,0,0.0
+Small,21,D1_open_1,Opening r=1 px,-0.000961,-0.000591,0.000917,-0.002348,-0.000887,181,0.102,181,25,1,4.0
+Small,21,D2_close_1,Closing r=1 px,0.000165,4.4e-05,-0.000241,0.000428,0.000387,0,0.0,-63,25,0,0.0
+Small,21,D3_open_close_1,Opening r=1 → Closing r=1,-0.000921,-0.000582,0.000825,-0.002137,-0.000473,181,0.102,130,25,1,4.0
+Small,21,D4_close_open_1,Closing r=1 → Opening r=1,-0.00052,-0.000351,0.000685,-0.001669,-0.000207,169,0.0952,107,25,1,4.0
+Small,21,E_combined,Combined (Close1+Fill250+Min16+Sm1×1),-4.8e-05,0.000403,0.00054,-0.000968,0.00258,134,0.0755,52,25,2,8.0
+Medium,7,A_baseline,Original Baseline (No Refinement),0.0,0.0,0.0,0.0,0.0,0,0.0,0,0,0,0.0
+Medium,7,B1_min_comp_4,Min Component ≥ 4 px (8-conn),5.2e-05,6.4e-05,8.9e-05,-1.4e-05,0.000286,10,0.0021,10,0,0,0.0
+Medium,7,B2_min_comp_8,Min Component ≥ 8 px (8-conn),0.00016,0.000199,0.000257,-2.8e-05,0.000836,20,0.0043,20,0,0,0.0
+Medium,7,B3_min_comp_16,Min Component ≥ 16 px (Noise Cleanup),0.000485,0.00063,0.000789,-9.5e-05,0.002229,68,0.0145,68,0,0,0.0
+Medium,7,C1_fill_25,Fill Holes ≤ 25 px,0.000109,0.000204,-6.6e-05,0.000335,0.00132,0,0.0,-234,0,0,0.0
+Medium,7,C2_fill_100,Fill Holes ≤ 100 px,0.000429,0.000675,-0.000103,0.001259,0.002474,0,0.0,-875,0,0,0.0
+Medium,7,C3_fill_250,Fill Holes ≤ 250 px,0.00087,0.001346,-2.1e-05,0.002008,0.003381,0,0.0,-1418,0,0,0.0
+Medium,7,D1_open_1,Opening r=1 px,0.000574,0.000701,0.001068,-0.00038,0.002206,201,0.0427,201,0,0,0.0
+Medium,7,D2_close_1,Closing r=1 px,-0.000191,-0.000171,-0.000481,0.000365,0.000878,0,0.0,-248,0,0,0.0
+Medium,7,D3_open_close_1,Opening r=1 → Closing r=1,0.00047,0.00063,0.000731,-5.6e-05,0.002831,199,0.0423,-20,0,0,0.0
+Medium,7,D4_close_open_1,Closing r=1 → Opening r=1,0.000288,0.000421,0.000431,2.1e-05,0.002642,176,0.0374,-71,0,0,0.0
+Medium,7,E_combined,Combined (Close1+Fill250+Min16+Sm1×1),0.00139,0.002064,0.000479,0.002526,0.005689,116,0.0247,-1792,0,0,0.0
+Large,7,A_baseline,Original Baseline (No Refinement),0.0,0.0,0.0,0.0,0.0,0,0.0,0,0,0,0.0
+Large,7,B1_min_comp_4,Min Component ≥ 4 px (8-conn),-7e-06,2e-06,4.3e-05,-1.4e-05,7.3e-05,122,0.0011,122,0,0,0.0
+Large,7,B2_min_comp_8,Min Component ≥ 8 px (8-conn),-2.9e-05,-3e-06,6.7e-05,-4.6e-05,4.1e-05,349,0.0032,349,0,0,0.0
+Large,7,B3_min_comp_16,Min Component ≥ 16 px (Noise Cleanup),-0.000174,-6.8e-05,0.000189,-0.00018,0.000292,1226,0.0113,1226,0,0,0.0
+Large,7,C1_fill_25,Fill Holes ≤ 25 px,7e-05,0.0001,-0.000104,0.000228,0.002191,0,0.0,-3995,0,0,0.0
+Large,7,C2_fill_100,Fill Holes ≤ 100 px,0.000427,0.000573,-0.000145,0.000955,0.005089,0,0.0,-17403,0,0,0.0
+Large,7,C3_fill_250,Fill Holes ≤ 250 px,0.000593,0.000858,-0.000243,0.001448,0.006554,0,0.0,-31672,0,0,0.0
+Large,7,D1_open_1,Opening r=1 px,-0.00026,-0.000123,0.000437,-0.000391,0.000468,3410,0.0315,3410,0,0,0.0
+Large,7,D2_close_1,Closing r=1 px,0.00018,0.000153,-0.000346,0.000449,0.002458,0,0.0,-6280,0,0,0.0
+Large,7,D3_open_close_1,Opening r=1 → Closing r=1,-0.000114,1.8e-05,0.000221,-1.7e-05,0.002765,3377,0.0312,-2051,0,0,0.0
+Large,7,D4_close_open_1,Closing r=1 → Opening r=1,-4.1e-05,4.3e-05,-3.5e-05,0.000135,0.003007,2588,0.0239,-3660,0,0,0.0
+Large,7,E_combined,Combined (Close1+Fill250+Min16+Sm1×1),0.00057,0.000915,-0.000304,0.001633,0.008288,2109,0.0195,-35573,0,0,0.0

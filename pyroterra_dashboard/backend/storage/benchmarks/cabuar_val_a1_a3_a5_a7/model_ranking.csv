@@ -1,0 +1,5 @@
+id,name,params,pooled_pr_auc_mean,macro_obs_pr_auc_mean,pooled_dice_mean,pooled_iou_mean,pooled_precision_mean,pooled_recall_mean,pooled_fp_rate_mean,rank_pooled_pr_auc,rank_macro_obs_pr_auc,rank_pooled_dice,rank_pooled_iou,rank_pooled_fpr,avg_rank_core4
+A7,WST-MTUNet Lite,10783254,0.813259,0.745444,0.852507,0.742942,0.840552,0.865039,0.0131,2,1,2,2,3,1.75
+A1,Siamese U-Net,8900865,0.811638,0.730023,0.855511,0.747562,0.845573,0.866149,0.012645,3,4,1,1,1,2.25
+A3,Terrain FiLM,14316001,0.824424,0.731593,0.847813,0.735895,0.839408,0.856662,0.013083,1,3,3,3,2,2.5
+A5,WST-MTUNet,15365537,0.795384,0.742772,0.83045,0.71031,0.821844,0.839639,0.014593,4,2,4,4,4,3.5
