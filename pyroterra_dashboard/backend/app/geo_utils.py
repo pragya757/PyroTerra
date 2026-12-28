@@ -157,25 +157,56 @@ def extract_upload_metadata_and_preview(
             "tags": dict(src.tags()),
         }
 
-        # Render safe thumbnail preview (max 1024px)
+        named_upper = [str(d).upper().strip() if d else "" for d in descs]
+        s2_norm_map = {"B2": "B02", "B3": "B03", "B4": "B04", "B5": "B05", "B6": "B06", "B7": "B07", "B8": "B08"}
+        named_norm = [s2_norm_map.get(n, n) for n in named_upper]
+        detected_sensor = "unknown"
+        if all(b in named_norm for b in ("B04", "B03", "B02", "B11", "B12")):
+            detected_sensor = "sentinel2_l2a"
+        elif all(b in named_upper for b in ("SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B6", "SR_B7")):
+            detected_sensor = "landsat_8_9_l2"
+        elif all(b in named_upper for b in ("SUR_REFL_B01", "SUR_REFL_B02", "SUR_REFL_B06", "SUR_REFL_B07")):
+            detected_sensor = "modis_mod09ga"
+        elif "SCL" in named_upper:
+            detected_sensor = "sentinel2_scl_qa"
+        elif "QA_PIXEL" in named_upper:
+            detected_sensor = "landsat_qa_pixel"
+        elif "STATE_1KM" in named_upper:
+            detected_sensor = "modis_state_1km"
+        elif "BURNDATE" in named_upper:
+            detected_sensor = "modis_mcd64a1_ref"
+        elif "ELEVATION" in named_upper:
+            detected_sensor = "copernicus_dem_glo30"
+        meta["detected_sensor"] = detected_sensor
+        meta["normalized_band_names"] = named_norm
+
+        # Render safe true-color (and optional false-color NIR) thumbnail preview (max 1024px)
         preview_written: Optional[Path] = None
+        valid_pixel_pct: Optional[float] = None
         try:
             scale = min(1.0, 1024.0 / max(h, w, 1))
             out_h = max(1, int(round(h * scale)))
             out_w = max(1, int(round(w * scale)))
             if count >= 3:
-                # Prefer B04/B03/B02 when named, otherwise bands 1,2,3
-                named_upper = [str(d).upper() if d else "" for d in descs]
-                if all(b in named_upper for b in ("B04", "B03", "B02")):
-                    rgb_idx = [named_upper.index("B04") + 1, named_upper.index("B03") + 1, named_upper.index("B02") + 1]
+                if all(b in named_norm for b in ("B04", "B03", "B02")):
+                    rgb_idx = [named_norm.index("B04") + 1, named_norm.index("B03") + 1, named_norm.index("B02") + 1]
+                    meta["preview_composite"] = "Sentinel-2 True Color (B4/B3/B2)"
+                elif all(b in named_upper for b in ("SR_B4", "SR_B3", "SR_B2")):
+                    rgb_idx = [named_upper.index("SR_B4") + 1, named_upper.index("SR_B3") + 1, named_upper.index("SR_B2") + 1]
+                    meta["preview_composite"] = "Landsat C2 L2 True Color (SR_B4/SR_B3/SR_B2)"
+                elif all(b in named_upper for b in ("SUR_REFL_B01", "SUR_REFL_B04", "SUR_REFL_B03")):
+                    rgb_idx = [named_upper.index("SUR_REFL_B01") + 1, named_upper.index("SUR_REFL_B04") + 1, named_upper.index("SUR_REFL_B03") + 1]
+                    meta["preview_composite"] = "MODIS MOD09GA True Color (b01/b04/b03)"
                 else:
                     rgb_idx = [1, 2, 3]
+                    meta["preview_composite"] = "Bands 1/2/3 (verify band order)"
                 arr = src.read(rgb_idx, out_shape=(3, out_h, out_w), resampling=Resampling.bilinear).astype(np.float32)
                 nodata_mask = np.zeros((out_h, out_w), dtype=bool)
                 if src.nodata is not None:
                     nodata_mask = np.any(arr == float(src.nodata), axis=0)
                 rgb = np.zeros((out_h, out_w, 3), dtype=np.uint8)
                 alpha = np.where(nodata_mask | ~np.all(np.isfinite(arr), axis=0), 0, 255).astype(np.uint8)
+                valid_pixel_pct = round(float((alpha > 0).mean() * 100.0), 2)
                 for c in range(3):
                     vals = arr[c][alpha > 0]
                     if vals.size > 0:
@@ -183,11 +214,32 @@ def extract_upload_metadata_and_preview(
                         hi = max(hi, lo + 1e-6)
                         rgb[:, :, c] = np.clip((arr[c] - lo) / (hi - lo) * 255.0, 0, 255).astype(np.uint8)
                 Image.fromarray(np.dstack([rgb, alpha]), mode="RGBA").save(preview_dest, format="PNG")
+                # Optional NIR False-Color composite saved alongside preview when NIR/Red/Green present
+                fc_idx = None
+                if all(b in named_norm for b in ("B08", "B04", "B03")):
+                    fc_idx = [named_norm.index("B08") + 1, named_norm.index("B04") + 1, named_norm.index("B03") + 1]
+                elif all(b in named_upper for b in ("SR_B5", "SR_B4", "SR_B3")):
+                    fc_idx = [named_upper.index("SR_B5") + 1, named_upper.index("SR_B4") + 1, named_upper.index("SR_B3") + 1]
+                elif all(b in named_upper for b in ("SUR_REFL_B02", "SUR_REFL_B01", "SUR_REFL_B04")):
+                    fc_idx = [named_upper.index("SUR_REFL_B02") + 1, named_upper.index("SUR_REFL_B01") + 1, named_upper.index("SUR_REFL_B04") + 1]
+                if fc_idx:
+                    fc_dest = preview_dest.with_name(preview_dest.stem + "_falsecolor.png")
+                    farr = src.read(fc_idx, out_shape=(3, out_h, out_w), resampling=Resampling.bilinear).astype(np.float32)
+                    frgb = np.zeros((out_h, out_w, 3), dtype=np.uint8)
+                    for c in range(3):
+                        vals = farr[c][alpha > 0]
+                        if vals.size > 0:
+                            lo, hi = np.percentile(vals, [2, 98])
+                            hi = max(hi, lo + 1e-6)
+                            frgb[:, :, c] = np.clip((farr[c] - lo) / (hi - lo) * 255.0, 0, 255).astype(np.uint8)
+                    Image.fromarray(np.dstack([frgb, alpha]), mode="RGBA").save(fc_dest, format="PNG")
+                    meta["false_color_preview_path"] = str(fc_dest)
             else:
                 band1 = src.read(1, out_shape=(out_h, out_w), resampling=Resampling.nearest).astype(np.float32)
                 valid = np.isfinite(band1)
                 if src.nodata is not None:
                     valid &= band1 != float(src.nodata)
+                valid_pixel_pct = round(float(valid.mean() * 100.0), 2)
                 gray = np.zeros((out_h, out_w), dtype=np.uint8)
                 if valid.any():
                     lo, hi = np.percentile(band1[valid], [2, 98])
@@ -195,18 +247,20 @@ def extract_upload_metadata_and_preview(
                         gray[valid] = np.clip((band1[valid] - lo) / (hi - lo) * 255.0, 0, 255).astype(np.uint8)
                 alpha = np.where(valid, 255, 0).astype(np.uint8)
                 Image.fromarray(np.dstack([gray, gray, gray, alpha]), mode="RGBA").save(preview_dest, format="PNG")
+                meta["preview_composite"] = f"Single band ({descs[0] or 'Band 1'})"
             preview_written = preview_dest
         except Exception:
             preview_written = None
+        meta["valid_pixel_pct_sampled"] = valid_pixel_pct
 
-    # Validate classification
+    # Validate classification (recognizes B2->B02..B7->B07 aliases cleanly!)
     warnings: List[str] = []
     errors: List[str] = []
     if not is_georef:
         warnings.append("GeoTIFF lacks CRS or uses an identity transform; cannot overlay accurately on the map.")
         classification = "requires_preprocessing"
     else:
-        named_set = {str(d).upper() for d in descs if d}
+        named_set = set(meta.get("normalized_band_names") or [])
         has_all_9 = all(b in named_set for b in CANONICAL_S2_9)
         if role in ("pre_fire", "post_fire", "single_scene"):
             if has_all_9:
@@ -215,7 +269,7 @@ def extract_upload_metadata_and_preview(
                 warnings.append("9 bands found without canonical header names (B02..B12); verify band order before inference.")
                 classification = "requires_preprocessing"
             else:
-                warnings.append(f"Found {count} bands; canonical PyroTerra models require all 9 Sentinel-2 L2A bands (B02,B03,B04,B05,B06,B07,B8A,B11,B12).")
+                warnings.append(f"Found {count} bands ({meta.get('detected_sensor')}); canonical burned-area models require 9 Sentinel-2 L2A bands (B02..B07,B8A,B11,B12). Optical index modules (Modules 3 & 4) still support Landsat/MODIS.")
                 classification = "requires_preprocessing"
         else:
             classification = "georeferenced_analysis_ready"
@@ -223,7 +277,8 @@ def extract_upload_metadata_and_preview(
     val = {
         "status": classification,
         "is_analysis_ready": classification == "georeferenced_analysis_ready",
-        "has_canonical_9_band_names": all(b in {str(d).upper() for d in descs if d} for b in CANONICAL_S2_9),
+        "has_canonical_9_band_names": all(b in set(meta.get("normalized_band_names") or []) for b in CANONICAL_S2_9),
+        "detected_sensor": meta.get("detected_sensor"),
         "warnings": warnings,
         "errors": errors,
     }

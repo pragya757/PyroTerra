@@ -12,7 +12,13 @@ import type {
   RefinementParams,
   RefinementRecord,
   RefinementSource,
+  ReferenceLabelAudit,
   ResultRecord,
+  SeverityAnalysisRecord,
+  SeverityCatalogDataset,
+  SeverityClassSpec,
+  SeverityCompareResponse,
+  SeverityThresholdPreset,
   StudyArea,
   UploadRecord,
   VegAnalysisRecord,
@@ -197,4 +203,40 @@ export const api = {
     reqJson<{ lon: number; lat: number; values: Record<string, number | null> }>(`/api/v1/vegetation/analyses/${analysisId}/pixel?lon=${lon}&lat=${lat}`),
   deleteVegAnalysis: (analysisId: string) =>
     reqJson<{ deleted: boolean }>(`/api/v1/vegetation/analyses/${analysisId}`, { method: "DELETE" }),
+  getSeveritySources: () =>
+    reqJson<{
+      datasets: SeverityCatalogDataset[];
+      sensors: Array<{ id: string; name: string; native_res_m: number; default_scale_note: string }>;
+      severity_classes: SeverityClassSpec[];
+      threshold_presets: Record<string, SeverityThresholdPreset>;
+      reference_label_audit: ReferenceLabelAudit;
+    }>("/api/v1/severity/sources"),
+  getSeverityCompatibility: () =>
+    reqJson<{ reference_label_audit: ReferenceLabelAudit; rows: Array<Record<string, string>> }>("/api/v1/severity/dataset-compatibility"),
+  listSeverityAnalyses: (eventId?: string) =>
+    reqJson<{ analyses: SeverityAnalysisRecord[] }>(
+      eventId ? `/api/v1/severity/analyses?event_id=${encodeURIComponent(eventId)}` : "/api/v1/severity/analyses"
+    ),
+  runSeverityAnalysis: (payload: Record<string, unknown>) =>
+    reqJson<SeverityAnalysisRecord>("/api/v1/severity/analyses", { method: "POST", body: JSON.stringify(payload) }),
+  compareSeverityAnalyses: (analysisIds: string[]) =>
+    reqJson<SeverityCompareResponse>("/api/v1/severity/analyses/compare", {
+      method: "POST",
+      body: JSON.stringify({ analysis_ids: analysisIds }),
+    }),
+  inspectSeverityPixel: (analysisId: string, lon: number, lat: number) =>
+    reqJson<{ lon: number; lat: number; values: Record<string, number | null>; class_label: string | null }>(
+      `/api/v1/severity/analyses/${analysisId}/pixel?lon=${lon}&lat=${lat}`
+    ),
+  deleteSeverityAnalysis: (analysisId: string) =>
+    reqJson<{ deleted: boolean }>(`/api/v1/severity/analyses/${analysisId}`, { method: "DELETE" }),
+  getSimilipalInventory: () => reqJson<Record<string, unknown>>("/api/v1/similipal/inventory"),
+  listSimilipalWorkflows: (seasonId?: string) =>
+    reqJson<{ workflows: Array<Record<string, unknown>> }>(
+      seasonId ? `/api/v1/similipal/workflows?season_id=${encodeURIComponent(seasonId)}` : "/api/v1/similipal/workflows"
+    ),
+  runSimilipalWorkflow: (payload: Record<string, unknown>) =>
+    reqJson<Record<string, unknown>>("/api/v1/similipal/workflows/run", { method: "POST", body: JSON.stringify(payload) }),
+  deleteSimilipalWorkflow: (wfId: string) =>
+    reqJson<{ deleted: boolean }>(`/api/v1/similipal/workflows/${wfId}`, { method: "DELETE" }),
 };

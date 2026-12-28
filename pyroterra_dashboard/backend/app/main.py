@@ -31,11 +31,15 @@ from .db import (
     get_project_detail,
     get_refinement,
     get_result,
+    get_severity_analysis,
+    get_similipal_workflow,
     get_upload,
     get_veg_analysis,
     init_db,
     list_projects,
     list_refinements,
+    list_severity_analyses,
+    list_similipal_workflows,
     list_veg_analyses,
     touch_project,
     update_job,
@@ -54,6 +58,7 @@ from .model_registry import list_models_public
 from .refinement_service import (
     REFINEMENTS_DIR,
     list_refinement_sources,
+    resolve_result_provenance,
     run_boundary_refinement,
 )
 from .report_service import generate_result_report_files
@@ -65,6 +70,21 @@ from .vegetation_change_service import (
     inspect_pixel_value,
     run_vegetation_analysis,
 )
+from .burn_severity_service import (
+    REFERENCE_LABEL_AUDIT,
+    SEV_OUT_DIR,
+    SEVERITY_CLASSES,
+    THRESHOLD_PRESETS,
+    build_severity_catalog,
+    compare_severity_analyses,
+    inspect_severity_pixel,
+    run_severity_analysis,
+)
+from .similipal_service import (
+    SIM_OUT_DIR,
+    build_similipal_inventory,
+    run_similipal_workflow,
+)
 from .schemas import (
     CompatibilityRequest,
     ImageRole,
@@ -72,6 +92,9 @@ from .schemas import (
     PreprocessRequest,
     ProjectCreate,
     RefinementRequest,
+    SeverityAnalysisCreate,
+    SeverityCompareRequest,
+    SimilipalWorkflowRequest,
     StudyAreaSave,
     UploadRoleUpdate,
     VegAnalysisCreate,
@@ -609,6 +632,7 @@ def _attach_refinement_urls(rec: Dict[str, Any]) -> Dict[str, Any]:
         "post_fire_preview_url": art.get("post_fire_preview_url"),
         "reference_mask_png": art.get("reference_mask_png"),
     }
+    rec["provenance"] = resolve_result_provenance(rec["source_result_id"])
     return rec
 
 
@@ -812,6 +836,227 @@ def api_delete_veg_analysis(analysis_id: str) -> Dict[str, Any]:
     with get_conn() as conn:
         conn.execute("DELETE FROM vegetation_analyses WHERE id=?", (analysis_id,))
     return {"deleted": True, "analysis_id": analysis_id}
+
+
+# ---------------- Module 3: Burn Severity Assessment ----------------
+def _attach_sev_urls(rec: Dict[str, Any]) -> Dict[str, Any]:
+    aid = rec["id"]
+    art = rec.get("artifacts") or {}
+    rec["urls"] = {k: f"/api/v1/severity/analyses/{aid}/asset/{k}" for k in art.keys()}
+    return rec
+
+
+@app.get("/api/v1/severity/sources")
+def api_sev_sources() -> Dict[str, Any]:
+    return {
+        "datasets": build_severity_catalog(),
+        "sensors": list(SENSOR_ADAPTERS.values()),
+        "severity_classes": SEVERITY_CLASSES,
+        "threshold_presets": THRESHOLD_PRESETS,
+        "reference_label_audit": REFERENCE_LABEL_AUDIT,
+    }
+
+
+@app.get("/api/v1/severity/dataset-compatibility")
+def api_sev_dataset_compatibility() -> Dict[str, Any]:
+    csv_p = BENCHMARKS_DIR / "burn_severity_audit" / "severity_dataset_compatibility.csv"
+    rows: List[Dict[str, str]] = []
+    if csv_p.exists():
+        import csv as _csv
+        with csv_p.open() as f:
+            rows = list(_csv.DictReader(f))
+    return {"reference_label_audit": REFERENCE_LABEL_AUDIT, "rows": rows}
+
+
+@app.post("/api/v1/severity/analyses", status_code=201)
+def api_create_sev_analysis(req: SeverityAnalysisCreate) -> Dict[str, Any]:
+    try:
+        return _attach_sev_urls(run_severity_analysis(req))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/v1/severity/analyses")
+def api_list_sev_analyses(
+    project_id: Optional[str] = Query(default=None),
+    event_id: Optional[str] = Query(default=None),
+) -> Dict[str, Any]:
+    return {"analyses": [_attach_sev_urls(r) for r in list_severity_analyses(project_id, event_id)]}
+
+
+@app.post("/api/v1/severity/analyses/compare")
+def api_compare_sev_analyses(req: SeverityCompareRequest) -> Dict[str, Any]:
+    try:
+        return compare_severity_analyses(req.analysis_ids)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/v1/severity/analyses/{analysis_id}")
+def api_get_sev_analysis(analysis_id: str) -> Dict[str, Any]:
+    r = get_severity_analysis(analysis_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Burn severity analysis not found.")
+    return _attach_sev_urls(r)
+
+
+@app.get("/api/v1/severity/analyses/{analysis_id}/statistics")
+def api_get_sev_statistics(analysis_id: str) -> Dict[str, Any]:
+    r = get_severity_analysis(analysis_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Burn severity analysis not found.")
+    s = r["summary"]
+    return {
+        "id": analysis_id,
+        "event_id": s["event_id"],
+        "sensor": s["sensor"],
+        "indices": s["indices"],
+        "classes": s["classes"],
+        "area_summary": s["area_summary"],
+        "dnbr_histogram": s["dnbr_histogram"],
+        "reference_validation": s["reference_validation"],
+    }
+
+
+@app.get("/api/v1/severity/analyses/{analysis_id}/layers")
+def api_get_sev_layers(analysis_id: str) -> Dict[str, Any]:
+    raw = get_severity_analysis(analysis_id)
+    if not raw:
+        raise HTTPException(status_code=404, detail="Burn severity analysis not found.")
+    r = _attach_sev_urls(raw)
+    return {
+        "id": analysis_id,
+        "bounds_wgs84": r["bounds_wgs84"],
+        "urls": r["urls"],
+        "severity_classes": SEVERITY_CLASSES,
+        "thresholds": r["summary"]["thresholds"],
+    }
+
+
+@app.get("/api/v1/severity/analyses/{analysis_id}/pixel")
+def api_inspect_sev_pixel(analysis_id: str, lon: float = Query(...), lat: float = Query(...)) -> Dict[str, Any]:
+    try:
+        return inspect_severity_pixel(analysis_id, lon, lat)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
+@app.get("/api/v1/severity/analyses/{analysis_id}/asset/{asset_key}")
+def api_sev_asset(analysis_id: str, asset_key: str):
+    r = get_severity_analysis(analysis_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Burn severity analysis not found.")
+    fp = (r.get("artifacts") or {}).get(asset_key)
+    if not fp:
+        raise HTTPException(status_code=404, detail=f"Asset '{asset_key}' unavailable.")
+    p = resolve_under(SEV_OUT_DIR, fp)
+    if not p.exists():
+        raise HTTPException(status_code=404, detail="Asset file missing on disk.")
+    ext = p.suffix.lower()
+    mt = (
+        "image/tiff" if ext == ".tif"
+        else ("image/png" if ext == ".png"
+        else ("application/pdf" if ext == ".pdf"
+        else ("text/csv" if ext == ".csv"
+        else ("application/geo+json" if ext == ".geojson"
+        else ("text/markdown" if ext == ".md"
+        else "application/json")))))
+    )
+    return FileResponse(p, media_type=mt, filename=p.name)
+
+
+@app.delete("/api/v1/severity/analyses/{analysis_id}")
+def api_delete_sev_analysis(analysis_id: str) -> Dict[str, Any]:
+    r = get_severity_analysis(analysis_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Burn severity analysis not found.")
+    adir = SEV_OUT_DIR / analysis_id
+    if adir.exists():
+        shutil.rmtree(adir, ignore_errors=True)
+    with get_conn() as conn:
+        conn.execute("DELETE FROM burn_severity_analyses WHERE id=?", (analysis_id,))
+    return {"deleted": True, "analysis_id": analysis_id}
+
+
+# ---------------- Unified Similipal Hub (7 Capabilities / 14 Steps) ----------------
+def _attach_sim_urls(rec: Dict[str, Any]) -> Dict[str, Any]:
+    wid = rec["id"]
+    art = rec.get("artifacts") or {}
+    rec["urls"] = {k: f"/api/v1/similipal/workflows/{wid}/asset/{k}" for k in art.keys()}
+    return rec
+
+
+@app.get("/api/v1/similipal/inventory")
+def api_similipal_inventory() -> Dict[str, Any]:
+    return build_similipal_inventory()
+
+
+@app.post("/api/v1/similipal/workflows/run", status_code=201)
+def api_run_similipal_workflow(req: SimilipalWorkflowRequest) -> Dict[str, Any]:
+    try:
+        rec = run_similipal_workflow(
+            name=req.name,
+            season_id=req.season_id,
+            model_id=req.model_id,
+            seed=req.seed,
+            bbox_wgs84=req.bbox_wgs84,
+            tile_stride=req.tile_stride,
+            threshold_override=req.threshold_override,
+            refinement_params=req.refinement_params,
+        )
+        return _attach_sim_urls(rec)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.get("/api/v1/similipal/workflows")
+def api_list_similipal_workflows(season_id: Optional[str] = Query(default=None)) -> Dict[str, Any]:
+    return {"workflows": [_attach_sim_urls(r) for r in list_similipal_workflows(season_id)]}
+
+
+@app.get("/api/v1/similipal/workflows/{wf_id}")
+def api_get_similipal_workflow(wf_id: str) -> Dict[str, Any]:
+    r = get_similipal_workflow(wf_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Similipal workflow not found.")
+    return _attach_sim_urls(r)
+
+
+@app.get("/api/v1/similipal/workflows/{wf_id}/asset/{asset_key}")
+def api_similipal_asset(wf_id: str, asset_key: str):
+    r = get_similipal_workflow(wf_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Similipal workflow not found.")
+    fp = (r.get("artifacts") or {}).get(asset_key)
+    if not fp:
+        raise HTTPException(status_code=404, detail=f"Asset '{asset_key}' unavailable.")
+    p = Path(fp).resolve()
+    # Allow serving linked M3 GeoTIFFs strictly inside OUTPUTS_DIR as well as SIM_OUT_DIR
+    if not str(p).startswith(str(OUTPUTS_DIR.resolve())) or not p.exists():
+        raise HTTPException(status_code=404, detail="Asset missing or outside allowed storage.")
+    ext = p.suffix.lower()
+    mt = (
+        "image/tiff" if ext == ".tif"
+        else ("image/png" if ext == ".png"
+        else ("application/pdf" if ext == ".pdf"
+        else ("text/csv" if ext == ".csv"
+        else ("application/geo+json" if ext == ".geojson"
+        else "application/json"))))
+    )
+    return FileResponse(p, media_type=mt, filename=p.name)
+
+
+@app.delete("/api/v1/similipal/workflows/{wf_id}")
+def api_delete_similipal_workflow(wf_id: str) -> Dict[str, Any]:
+    r = get_similipal_workflow(wf_id)
+    if not r:
+        raise HTTPException(status_code=404, detail="Similipal workflow not found.")
+    wdir = SIM_OUT_DIR / wf_id
+    if wdir.exists():
+        shutil.rmtree(wdir, ignore_errors=True)
+    with get_conn() as conn:
+        conn.execute("DELETE FROM similipal_workflows WHERE id=?", (wf_id,))
+    return {"deleted": True, "workflow_id": wf_id}
 
 
 @app.exception_handler(Exception)

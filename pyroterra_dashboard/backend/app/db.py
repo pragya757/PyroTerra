@@ -143,6 +143,37 @@ def init_db() -> None:
                 created_utc TEXT NOT NULL,
                 updated_utc TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS burn_severity_analyses (
+                id TEXT PRIMARY KEY,
+                project_id TEXT,
+                name TEXT NOT NULL,
+                event_id TEXT NOT NULL,
+                dataset_id TEXT NOT NULL,
+                sensor TEXT NOT NULL,
+                status TEXT NOT NULL,
+                config_json TEXT NOT NULL,
+                summary_json TEXT,
+                artifacts_json TEXT,
+                bounds_wgs84_json TEXT,
+                error_detail TEXT,
+                created_utc TEXT NOT NULL,
+                updated_utc TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS similipal_workflows (
+                id TEXT PRIMARY KEY,
+                season_id TEXT NOT NULL,
+                name TEXT NOT NULL,
+                status TEXT NOT NULL,
+                config_json TEXT NOT NULL,
+                summary_json TEXT,
+                artifacts_json TEXT,
+                bounds_wgs84_json TEXT,
+                error_detail TEXT,
+                created_utc TEXT NOT NULL,
+                updated_utc TEXT NOT NULL
+            );
             """
         )
 
@@ -285,6 +316,63 @@ def get_veg_analysis(analysis_id: str) -> Optional[Dict[str, Any]]:
     with get_conn() as conn:
         row = conn.execute("SELECT * FROM vegetation_analyses WHERE id=?", (analysis_id,)).fetchone()
         return _row_to_veg(row) if row else None
+
+
+def _row_to_severity(r: sqlite3.Row) -> Dict[str, Any]:
+    d = dict(r)
+    d["config"] = json.loads(d.pop("config_json"))
+    d["summary"] = json.loads(d.pop("summary_json")) if d["summary_json"] else None
+    d["artifacts"] = json.loads(d.pop("artifacts_json")) if d["artifacts_json"] else {}
+    d["bounds_wgs84"] = json.loads(d.pop("bounds_wgs84_json")) if d["bounds_wgs84_json"] else None
+    return d
+
+
+def list_severity_analyses(project_id: Optional[str] = None, event_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    q = "SELECT * FROM burn_severity_analyses"
+    clauses, vals = [], []
+    if project_id:
+        clauses.append("project_id=?")
+        vals.append(project_id)
+    if event_id:
+        clauses.append("event_id=?")
+        vals.append(event_id)
+    if clauses:
+        q += " WHERE " + " AND ".join(clauses)
+    q += " ORDER BY created_utc DESC"
+    with get_conn() as conn:
+        return [_row_to_severity(r) for r in conn.execute(q, vals).fetchall()]
+
+
+def get_severity_analysis(analysis_id: str) -> Optional[Dict[str, Any]]:
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM burn_severity_analyses WHERE id=?", (analysis_id,)).fetchone()
+        return _row_to_severity(row) if row else None
+
+
+def _row_to_similipal(r: sqlite3.Row) -> Dict[str, Any]:
+    d = dict(r)
+    d["config"] = json.loads(d.pop("config_json"))
+    d["summary"] = json.loads(d.pop("summary_json")) if d["summary_json"] else None
+    d["artifacts"] = json.loads(d.pop("artifacts_json")) if d["artifacts_json"] else {}
+    d["bounds_wgs84"] = json.loads(d.pop("bounds_wgs84_json")) if d["bounds_wgs84_json"] else None
+    return d
+
+
+def list_similipal_workflows(season_id: Optional[str] = None) -> List[Dict[str, Any]]:
+    q = "SELECT * FROM similipal_workflows"
+    vals: List[Any] = []
+    if season_id:
+        q += " WHERE season_id=?"
+        vals.append(season_id)
+    q += " ORDER BY created_utc DESC"
+    with get_conn() as conn:
+        return [_row_to_similipal(r) for r in conn.execute(q, vals).fetchall()]
+
+
+def get_similipal_workflow(wf_id: str) -> Optional[Dict[str, Any]]:
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM similipal_workflows WHERE id=?", (wf_id,)).fetchone()
+        return _row_to_similipal(row) if row else None
 
 
 def touch_project(project_id: str) -> None:

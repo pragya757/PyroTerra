@@ -8,6 +8,7 @@ export type PageId =
   | "vegetation"
   | "burn-severity"
   | "boundary-refinement"
+  | "similipal"
   | "benchmarking"
   | "satellites"
   | "reports";
@@ -434,6 +435,13 @@ export interface BenchmarkSummaryResponse {
   };
 }
 
+export interface RefinementProvenance {
+  split: "train" | "val" | "test" | "unknown";
+  sample_id: string | null;
+  event_id: string | null;
+  source_filename: string | null;
+}
+
 export interface RefinementSource {
   result_id: string;
   project_id: string;
@@ -450,6 +458,7 @@ export interface RefinementSource {
   resolution: [number, number];
   created_utc: string;
   original_metrics: Record<string, number | null> | null;
+  provenance?: RefinementProvenance;
 }
 
 export interface RefinementParams {
@@ -527,6 +536,7 @@ export interface RefinementRecord {
   };
   bounds_wgs84: [number, number][] | null;
   has_reference_mask: boolean;
+  provenance?: RefinementProvenance;
   urls: {
     refined_mask_tif: string;
     refined_mask_geojson: string;
@@ -753,4 +763,212 @@ export interface VegAnalysisRecord {
     warnings: string[];
     duration_sec: number;
   };
+}
+
+// ── Module 3: Burn Severity Assessment Types ─────────────────────────────────
+export interface SeverityThresholds {
+  t_regrowth: number;
+  t_low_change: number;
+  t_unburned_upper: number;
+  t_low_upper: number;
+  t_mod_low_upper: number;
+  t_mod_high_upper: number;
+}
+
+export interface SeverityClassSpec {
+  code: number;
+  key: string;
+  label: string;
+  short: string;
+  is_burned_severity: boolean;
+  rgba: number[];
+}
+
+export interface SeverityClassStat extends SeverityClassSpec {
+  range_label: string;
+  pixels: number;
+  area_ha: number;
+  pct_of_valid: number;
+}
+
+export interface SeverityCatalogDataset {
+  id: string;
+  event_id: string;
+  event_name: string;
+  name: string;
+  sensor: string;
+  sensor_name: string;
+  native_res_m: number;
+  crs: string;
+  shape: [number, number];
+  has_cloud_qa: boolean;
+  qa_description: string;
+  has_thermal_lst: boolean;
+  scale_info: string;
+  default_clip_bbox_wgs84: number[] | null;
+  pre_observation: { date: string; stage: string; label: string; path: string; qa_path: string | null; reflectance_mode: string };
+  post_observations: Array<{ date: string; stage: string; label: string; path: string; qa_path: string | null; reflectance_mode: string }>;
+  reference_burn_mask_path: string | null;
+  reference_burn_mask_label: string | null;
+  dem_path: string | null;
+  notes: string;
+}
+
+export interface SeverityThresholdPreset {
+  name: string;
+  description: string;
+  t_regrowth: number;
+  t_low_change: number;
+  t_unburned_upper: number;
+  t_low_upper: number;
+  t_mod_low_upper: number;
+  t_mod_high_upper: number;
+}
+
+export interface ReferenceLabelAudit {
+  bitemporal_severity_ground_truth_available: boolean;
+  supervised_severity_evaluation_enabled: boolean;
+  verdict: string;
+  datasets: Array<{ id: string; label_type: string; is_severity_truth: boolean; note: string }>;
+}
+
+export interface SeverityAnalysisRecord {
+  id: string;
+  project_id: string | null;
+  name: string;
+  event_id: string;
+  dataset_id: string;
+  sensor: string;
+  status: string;
+  bounds_wgs84: [number, number][] | null;
+  urls: Record<string, string>;
+  created_utc: string;
+  summary: {
+    id: string;
+    name: string;
+    processing_version: string;
+    event_id: string;
+    event_name: string;
+    sensor: string;
+    sensor_name: string;
+    has_thermal_lst: boolean;
+    thermal_lst_note: string;
+    pre_date: string;
+    post_date: string;
+    temporal_gap_days: number;
+    threshold_scheme: string;
+    threshold_scheme_label: string;
+    thresholds: SeverityThresholds;
+    formulas: Record<string, string | null>;
+    grid: {
+      crs: string;
+      height: number;
+      width: number;
+      resolution: number[];
+      native_res_m: number;
+      total_pixels: number;
+      common_valid_pixels: number;
+      valid_coverage_pct: number;
+      pixel_area_ha: number;
+      pixel_area_method: string;
+    };
+    cloud_mask_summary: string;
+    observations: Array<{
+      role: string;
+      date: string;
+      label: string;
+      filename: string;
+      sha256: string;
+      sensor: string;
+      crs: string;
+      resolution: number[];
+      band_used: Record<string, string>;
+      scale_note: string;
+      qa_applied: boolean;
+      qa_note: string;
+      cloud_masked_px: number;
+      valid_pct_native: number;
+    }>;
+    indices: Record<string, VegIndexStats | null>;
+    zero_denom_masked: Record<string, number>;
+    dnbr_histogram: Array<{ bin_start: number; bin_end: number; label: string; count: number; pct: number }>;
+    classes: SeverityClassStat[];
+    area_summary: {
+      total_assessed_ha: number;
+      enhanced_regrowth_ha: number;
+      unburned_total_ha: number;
+      low_severity_ha: number;
+      moderate_severity_ha: number;
+      moderate_low_ha: number;
+      moderate_high_ha: number;
+      high_severity_ha: number;
+      burned_severity_combined_ha: number;
+    };
+    burn_mask_context: {
+      label: string | null;
+      note: string;
+      burned_pixels_in_valid: number;
+      unburned_pixels_in_valid: number;
+      burned_region_dnbr_mean: number | null;
+      unburned_region_dnbr_mean: number | null;
+      burned_region_dndvi_mean: number | null;
+      unburned_region_dndvi_mean: number | null;
+    } | null;
+    dem_context: { source: string; native_res_m: number; min_m: number; max_m: number; mean_m: number; note: string } | null;
+    reference_validation: { supervised_metrics_computed: boolean; reason: string };
+    scientific_disclaimer: string;
+    warnings: string[];
+    duration_sec: number;
+  };
+}
+
+export interface SeverityCompareResponse {
+  event_id: string;
+  common_grid: {
+    crs: string;
+    height: number;
+    width: number;
+    resolution_m: number[];
+    common_valid_pixels: number;
+    thresholds_applied_for_agreement: SeverityThresholds;
+  };
+  native_and_common_summaries: Array<{
+    id: string;
+    name: string;
+    sensor: string;
+    sensor_name: string;
+    pre_date: string;
+    post_date: string;
+    temporal_gap_days: number;
+    native_res_m: number;
+    crs: string;
+    valid_coverage_pct: number;
+    dnbr_mean_native: number | null;
+    dnbr_median_native: number | null;
+    dnbr_mean_common_grid: number | null;
+    dnbr_median_common_grid: number | null;
+    area_summary: SeverityAnalysisRecord["summary"]["area_summary"];
+    classes: SeverityClassStat[];
+  }>;
+  pairwise_agreement: Array<{
+    analysis_a: string;
+    sensor_a: string;
+    res_a_m: number;
+    analysis_b: string;
+    sensor_b: string;
+    res_b_m: number;
+    pre_date_diff_days: number;
+    post_date_diff_days: number;
+    common_pixels: number;
+    pearson_r: number | null;
+    spearman_rho: number | null;
+    mae_dnbr: number | null;
+    rmse_dnbr: number | null;
+    bias_a_minus_b: number | null;
+    class_agreement_pct: number | null;
+    inter_sensor_kappa: number | null;
+    metric_disclaimer: string;
+  }>;
+  resampling_notes: string[];
+  limitations: string[];
 }

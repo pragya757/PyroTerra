@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import { Layers, Pentagon, Square, Trash2, Undo2 } from "lucide-react";
+import { BASEMAP_FALLBACK, BASEMAP_PRIMARY, createGlobalBasemapStyle } from "../config/basemapConfig";
 
 export interface RasterOverlayLayer {
   id: string;
@@ -20,8 +21,12 @@ interface StudyAreaMapProps {
   rasterFootprints?: GeoJSON.FeatureCollection | null;
   overlays?: RasterOverlayLayer[];
   burnedPolygonsGeoJsonUrl?: string | null;
+  vectorStyle?: { fill: string; line: string; fillOpacity?: number };
   overlayOpacity?: number;
+  resetKey?: string;
   onGeometryChange?: (geom: GeoJSON.Polygon | null) => void;
+  onMapClick?: (lon: number, lat: number) => void;
+  showCursorCoords?: boolean;
   drawable?: boolean;
 }
 
@@ -66,61 +71,39 @@ export function StudyAreaMap({
   rasterFootprints = null,
   overlays = [],
   burnedPolygonsGeoJsonUrl = null,
+  vectorStyle,
   overlayOpacity = 0.78,
+  resetKey,
   onGeometryChange,
+  onMapClick,
+  showCursorCoords = false,
   drawable = false,
 }: StudyAreaMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
+  const [basemapLoading, setBasemapLoading] = useState(true);
   const [tileWarning, setTileWarning] = useState(false);
+  const [fallbackFailed, setFallbackFailed] = useState(false);
+  const [cursorCoords, setCursorCoords] = useState<[number, number] | null>(null);
   const [drawMode, setDrawMode] = useState<"none" | "rectangle" | "polygon">("none");
   const [vertices, setVertices] = useState<[number, number][]>([]);
   const [layerVis, setLayerVis] = useState<Record<string, boolean>>({});
   const drawModeRef = useRef(drawMode);
   const verticesRef = useRef(vertices);
   const onGeomRef = useRef(onGeometryChange);
+  const onClickRef = useRef(onMapClick);
+  const lastOverlayUrlRef = useRef<Record<string, string>>({});
   drawModeRef.current = drawMode;
   verticesRef.current = vertices;
   onGeomRef.current = onGeometryChange;
+  onClickRef.current = onMapClick;
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: {
-        version: 8,
-        sources: {
-          cartoDark: {
-            type: "raster",
-            tiles: ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"],
-            tileSize: 256,
-            attribution: "&copy; OpenStreetMap contributors &copy; CARTO (no API key)",
-          },
-          osmFallback: {
-            type: "raster",
-            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-            tileSize: 256,
-            attribution: "&copy; OpenStreetMap contributors",
-          },
-        },
-        layers: [
-          { id: "bg", type: "background", paint: { "background-color": "#070b09" } },
-          {
-            id: "osm-fallback",
-            type: "raster",
-            source: "osmFallback",
-            layout: { visibility: "none" },
-            paint: { "raster-opacity": 0.65, "raster-saturation": -0.8, "raster-brightness-max": 0.48 },
-          },
-          {
-            id: "carto-primary",
-            type: "raster",
-            source: "cartoDark",
-            paint: { "raster-opacity": 0.94, "raster-brightness-max": 0.9 },
-          },
-        ],
-      },
+      style: createGlobalBasemapStyle(),
       center: initialCenter,
       zoom: initialZoom,
       attributionControl: false,
@@ -128,10 +111,14 @@ export function StudyAreaMap({
 
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: "metric" }), "bottom-right");
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+    map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-left");
+
+    map.on("idle", () => {
+      setBasemapLoading(false);
+    });
 
     map.on("load", () => {
-      // Graticule grid (ensures clean visual reference even fully offline!)
+      // Subtle graticule grid for visual reference even if network tiles are unreachable
       const gridFeats: GeoJSON.Feature[] = [];
       for (let lon = -180; lon <= 180; lon += 30) {
         gridFeats.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[lon, -80], [lon, 80]] } });
@@ -140,7 +127,7 @@ export function StudyAreaMap({
         gridFeats.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[-180, lat], [180, lat]] } });
       }
       map.addSource("offline-grid", { type: "geojson", data: { type: "FeatureCollection", features: gridFeats } });
-      map.addLayer({ id: "offline-grid-line", type: "line", source: "offline-grid", paint: { "line-color": "rgba(148,173,158,0.1)", "line-width": 1 } });
+      map.addLayer({ id: "offline-grid-line", type: "line", source: "offline-grid", paint: { "line-color": "rgba(71,85,105,0.16)", "line-width": 1 } });
 
       // Raster footprints source
       map.addSource("footprints", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -164,7 +151,11 @@ export function StudyAreaMap({
 
       map.on("click", (e) => {
         const mode = drawModeRef.current;
-        if (mode === "none" || !onGeomRef.current) return;
+        if (mode === "none") {
+          if (onClickRef.current) onClickRef.current(+e.lngLat.lng.toFixed(6), +e.lngLat.lat.toFixed(6));
+          return;
+        }
+        if (!onGeomRef.current) return;
         const pt: [number, number] = [+e.lngLat.lng.toFixed(6), +e.lngLat.lat.toFixed(6)];
         const prev = verticesRef.current;
         if (mode === "rectangle") {
@@ -181,18 +172,33 @@ export function StudyAreaMap({
         }
       });
 
+      map.on("mousemove", (e) => {
+        if (showCursorCoords) setCursorCoords([+e.lngLat.lng.toFixed(5), +e.lngLat.lat.toFixed(5)]);
+      });
+
       setReady(true);
     });
 
-    let errCount = 0;
+    let primaryErrCount = 0;
+    let fallbackErrCount = 0;
     map.on("error", (ev) => {
-      if (String(ev.error?.message ?? "").includes("tile") || String((ev as { sourceId?: string }).sourceId ?? "") === "cartoDark") {
-        errCount += 1;
-        if (errCount >= 3) {
+      const srcId = String((ev as { sourceId?: string }).sourceId ?? "");
+      const msg = String(ev.error?.message ?? "");
+      if (srcId === BASEMAP_PRIMARY.id || (msg.includes("tile") && srcId !== BASEMAP_FALLBACK.id)) {
+        primaryErrCount += 1;
+        if (primaryErrCount >= 3) {
           setTileWarning(true);
-          if (map.getLayer("osm-fallback")) {
-            map.setLayoutProperty("osm-fallback", "visibility", "visible");
+          if (map.getLayer(BASEMAP_FALLBACK.layerId)) {
+            map.setLayoutProperty(BASEMAP_FALLBACK.layerId, "visibility", "visible");
           }
+          if (map.getLayer(BASEMAP_PRIMARY.layerId)) {
+            map.setLayoutProperty(BASEMAP_PRIMARY.layerId, "visibility", "none");
+          }
+        }
+      } else if (srcId === BASEMAP_FALLBACK.id) {
+        fallbackErrCount += 1;
+        if (fallbackErrCount >= 3) {
+          setFallbackFailed(true);
         }
       }
     });
@@ -283,6 +289,24 @@ export function StudyAreaMap({
       });
   }, [burnedPolygonsGeoJsonUrl, ready]);
 
+  // Reset manual layer checkboxes when switching workflows/seasons so stale state never leaks
+  useEffect(() => {
+    setLayerVis({});
+  }, [resetKey]);
+
+  // Apply distinct vector styling when provided
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    if (map.getLayer("pred-polygons-fill")) {
+      map.setPaintProperty("pred-polygons-fill", "fill-color", vectorStyle?.fill ?? "#ff6a1a");
+      map.setPaintProperty("pred-polygons-fill", "fill-opacity", vectorStyle?.fillOpacity ?? 0.22);
+    }
+    if (map.getLayer("pred-polygons-line")) {
+      map.setPaintProperty("pred-polygons-line", "line-color", vectorStyle?.line ?? "#ff9f61");
+    }
+  }, [vectorStyle, ready]);
+
   // Sync georeferenced raster image overlays (real outputs & previews!)
   useEffect(() => {
     const map = mapRef.current;
@@ -293,6 +317,7 @@ export function StudyAreaMap({
       if (styleLayer.id.startsWith("img-") && !activeIds.has(styleLayer.id)) {
         map.removeLayer(styleLayer.id);
         if (map.getSource(styleLayer.id)) map.removeSource(styleLayer.id);
+        delete lastOverlayUrlRef.current[styleLayer.id];
       }
     }
     const beforeId = map.getLayer("study-area-fill") ? "study-area-fill" : undefined;
@@ -306,6 +331,7 @@ export function StudyAreaMap({
           url: ov.url,
           coordinates: ov.coordinates as [[number, number], [number, number], [number, number], [number, number]],
         });
+        lastOverlayUrlRef.current[lid] = ov.url;
         map.addLayer(
           {
             id: lid,
@@ -317,6 +343,14 @@ export function StudyAreaMap({
           beforeId
         );
       } else {
+        const existingSrc = map.getSource(lid) as maplibregl.ImageSource | undefined;
+        if (existingSrc && typeof existingSrc.updateImage === "function" && lastOverlayUrlRef.current[lid] !== ov.url) {
+          existingSrc.updateImage({
+            url: ov.url,
+            coordinates: ov.coordinates as [[number, number], [number, number], [number, number], [number, number]],
+          });
+          lastOverlayUrlRef.current[lid] = ov.url;
+        }
         map.setLayoutProperty(lid, "visibility", isVis ? "visible" : "none");
         map.setPaintProperty(lid, "raster-opacity", op);
       }
@@ -438,9 +472,27 @@ export function StudyAreaMap({
         </div>
       )}
 
-      {tileWarning && (
-        <div className="pointer-events-none absolute right-14 top-3 z-10 rounded-lg border border-[#f5a623]/40 bg-[#0a100d]/90 px-2.5 py-1 text-[10px] text-[#ffd07a]">
-          Primary dark tiles unreachable — fallback active
+      {showCursorCoords && cursorCoords && (
+        <div className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-md border border-[#94ad9e]/28 bg-[#0a100d]/90 px-2 py-0.5 font-mono text-[10px] text-[#c7d4cc]">
+          {cursorCoords[1].toFixed(5)}°N, {cursorCoords[0].toFixed(5)}°E
+        </div>
+      )}
+
+      {basemapLoading && (
+        <div className="pointer-events-none absolute right-14 top-3 z-10 rounded-lg border border-slate-500/35 bg-white/90 px-2.5 py-1 text-[10px] font-medium text-slate-700 shadow-sm">
+          Loading {BASEMAP_PRIMARY.label}…
+        </div>
+      )}
+
+      {tileWarning && !fallbackFailed && (
+        <div className="pointer-events-none absolute right-14 top-3 z-10 rounded-lg border border-[#f5a623]/55 bg-[#0a100d]/92 px-2.5 py-1 text-[10px] text-[#ffd07a]">
+          {BASEMAP_PRIMARY.label} unreachable — {BASEMAP_FALLBACK.label} fallback active
+        </div>
+      )}
+
+      {fallbackFailed && (
+        <div className="pointer-events-none absolute right-14 top-3 z-10 rounded-lg border border-rose-500/55 bg-rose-950/92 px-2.5 py-1 text-[10px] text-rose-100">
+          External basemap tiles unreachable — raster overlays remain active on local grid
         </div>
       )}
     </div>

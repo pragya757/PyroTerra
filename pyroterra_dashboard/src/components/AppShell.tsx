@@ -11,6 +11,7 @@ import {
 import type { NavItem, PageId, ProjectSummary } from "../types/pyroterra";
 
 export const WORKSPACE_NAV_ITEMS: NavItem[] = [
+  { id: "similipal", label: "Similipal Hub", shortLabel: "Similipal", group: "primary", description: "Unified 7-capability, 14-step Similipal Forest (Odisha) workflow & results" },
   { id: "overview", label: "Overview", group: "primary", description: "Live workspace status & quick-start workflow" },
   { id: "projects", label: "Projects", group: "primary", description: "Create, manage & reopen wildfire projects" },
   { id: "study-area", label: "Study Area", group: "primary", description: "Draw rectangle/polygon or upload GeoJSON boundary" },
@@ -19,8 +20,8 @@ export const WORKSPACE_NAV_ITEMS: NavItem[] = [
   { id: "results", label: "Result Analysis", shortLabel: "Results", group: "primary", description: "Inspect georeferenced predictions, metrics & downloads" },
   { id: "boundary-refinement", label: "Boundary Refinement", shortLabel: "Refinement", group: "primary", description: "Module 1: Independent post-processing refinement & Boundary F1" },
   { id: "vegetation", label: "Vegetation Change", shortLabel: "Vegetation", group: "primary", description: "Module 2: Multi-temporal NDVI, NDMI, NBR & spectral recovery trends" },
+  { id: "burn-severity", label: "Burn Severity", shortLabel: "Severity", group: "primary", description: "Module 3: Spectral dNBR/RdNBR/RBR burn severity assessment & multi-sensor comparison" },
   { id: "benchmarking", label: "Benchmarking", shortLabel: "Benchmarking", group: "primary", description: "Full CaBuAr Harmonized V1 validation-cohort comparison (A1/A3/A5/A7)" },
-  { id: "burn-severity", label: "Burn Severity Assessment", group: "module", description: "Future module: pending independent severity labels" },
   { id: "satellites", label: "Satellite Explorer", group: "module", description: "Future module: scene catalog & PB baseline audit" },
   { id: "reports", label: "Reports & Exports", group: "module", description: "Download JSON/CSV reports from completed runs" },
 ];

@@ -1,7 +1,7 @@
 import { ModulePlaceholder } from "../components/ModulePlaceholder";
 import type { PageId } from "../types/pyroterra";
 
-type FutureId = Exclude<PageId, "overview" | "projects" | "upload" | "study-area" | "processing" | "results" | "benchmarking" | "boundary-refinement" | "vegetation">;
+type FutureId = Exclude<PageId, "overview" | "projects" | "upload" | "study-area" | "processing" | "results" | "benchmarking" | "boundary-refinement" | "vegetation" | "similipal">;
 
 interface SecondaryPageProps {
   pageId: FutureId;

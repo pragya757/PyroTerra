@@ -102,9 +102,10 @@ def _load_spectral_input(desc: Dict[str, Any], role: str, req_mode: str, allow_f
         prof = {"driver": "GTiff", "height": arr.shape[1], "width": arr.shape[2], "crs": crs, "transform": tf} if (crs and tf) else None
         return arr, valid, prof, crs, tf, bounds, res, map_note, refl_note
 
-    # GeoTIFF path
+    # GeoTIFF path (normalizes B2->B02..B7->B07 aliases used by GEE/Similipal exports)
+    alias = {"B2": "B02", "B3": "B03", "B4": "B04", "B5": "B05", "B6": "B06", "B7": "B07", "B8": "B08"}
     with rasterio.open(path) as src:
-        dnames = [str(d).upper() if d else "" for d in src.descriptions]
+        dnames = [alias.get(str(d).upper().strip(), str(d).upper().strip()) if d else "" for d in src.descriptions]
         if all(b in dnames for b in CANONICAL_S2_9):
             idxs = [dnames.index(b) + 1 for b in CANONICAL_S2_9]
             map_note = "geotiff:matched_by_header_name"
@@ -273,27 +274,63 @@ def main() -> None:
         model = reload_wst_from_checkpoint(ck, device)
     model.eval()
 
-    prob_full = np.full((h_full, w_full), np.nan, dtype=np.float32)
     tile_size = 512
-    with torch.no_grad():
-        for y0 in range(0, h_full, tile_size):
-            for x0 in range(0, w_full, tile_size):
-                th, tw = min(tile_size, h_full - y0), min(tile_size, w_full - x0)
-                sl = (slice(y0, y0 + th), slice(x0, x0 + tw))
-                if not valid[sl].any():
-                    continue
-                xp = torch.from_numpy(_pad_to(pre_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
-                xq = torch.from_numpy(_pad_to(post_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
-                if model_id == "mtu_net":
-                    out = model(torch.cat([xp, xq], dim=1))
-                elif model_id == "siamese_unet":
-                    out = model(xp, xq)
-                else:
-                    xt = torch.from_numpy(_pad_to(ter_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
-                    wi = torch.from_numpy(_pad_to(hyb_arr[sl[0], sl[1]], tile_size, 0)[None]).to(device)
-                    wv = torch.from_numpy(_pad_to(wvm_arr[sl[0], sl[1]], tile_size, 0)[None]).to(device)
-                    out = model(xp, xq, xt, wi, wv)
-                prob_full[sl] = np.where(valid[sl], out["burn_probs"].detach().cpu().numpy()[0, 0, :th, :tw], np.nan)
+    stride = int(cfg.get("tile_stride") or tile_size)
+    if stride <= 0 or stride > tile_size:
+        stride = tile_size
+    if stride < tile_size:
+        # Smooth 2D cosine/Hann weight window to eliminate tile-boundary seams
+        w1 = np.hanning(tile_size).astype(np.float32)
+        w1 = np.clip(w1, 0.05, 1.0)
+        win_w = np.outer(w1, w1)
+        acc = np.zeros((h_full, w_full), dtype=np.float32)
+        wt = np.zeros((h_full, w_full), dtype=np.float32)
+        ys = sorted(set(list(range(0, max(1, h_full - tile_size + 1), stride)) + [max(0, h_full - tile_size)]))
+        xs = sorted(set(list(range(0, max(1, w_full - tile_size + 1), stride)) + [max(0, w_full - tile_size)]))
+        with torch.no_grad():
+            for y0 in ys:
+                for x0 in xs:
+                    th, tw = min(tile_size, h_full - y0), min(tile_size, w_full - x0)
+                    sl = (slice(y0, y0 + th), slice(x0, x0 + tw))
+                    if not valid[sl].any():
+                        continue
+                    xp = torch.from_numpy(_pad_to(pre_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
+                    xq = torch.from_numpy(_pad_to(post_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
+                    if model_id == "mtu_net":
+                        out = model(torch.cat([xp, xq], dim=1))
+                    elif model_id == "siamese_unet":
+                        out = model(xp, xq)
+                    else:
+                        xt = torch.from_numpy(_pad_to(ter_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
+                        wi = torch.from_numpy(_pad_to(hyb_arr[sl[0], sl[1]], tile_size, 0)[None]).to(device)
+                        wv = torch.from_numpy(_pad_to(wvm_arr[sl[0], sl[1]], tile_size, 0)[None]).to(device)
+                        out = model(xp, xq, xt, wi, wv)
+                    pr_tile = out["burn_probs"].detach().cpu().numpy()[0, 0, :th, :tw]
+                    lw = win_w[:th, :tw] * valid[sl].astype(np.float32)
+                    acc[sl] += pr_tile * lw
+                    wt[sl] += lw
+        prob_full = np.where((wt > 0) & valid, acc / np.maximum(wt, 1e-8), np.nan).astype(np.float32)
+    else:
+        prob_full = np.full((h_full, w_full), np.nan, dtype=np.float32)
+        with torch.no_grad():
+            for y0 in range(0, h_full, tile_size):
+                for x0 in range(0, w_full, tile_size):
+                    th, tw = min(tile_size, h_full - y0), min(tile_size, w_full - x0)
+                    sl = (slice(y0, y0 + th), slice(x0, x0 + tw))
+                    if not valid[sl].any():
+                        continue
+                    xp = torch.from_numpy(_pad_to(pre_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
+                    xq = torch.from_numpy(_pad_to(post_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
+                    if model_id == "mtu_net":
+                        out = model(torch.cat([xp, xq], dim=1))
+                    elif model_id == "siamese_unet":
+                        out = model(xp, xq)
+                    else:
+                        xt = torch.from_numpy(_pad_to(ter_z[:, sl[0], sl[1]], tile_size, 0.0)[None]).to(device)
+                        wi = torch.from_numpy(_pad_to(hyb_arr[sl[0], sl[1]], tile_size, 0)[None]).to(device)
+                        wv = torch.from_numpy(_pad_to(wvm_arr[sl[0], sl[1]], tile_size, 0)[None]).to(device)
+                        out = model(xp, xq, xt, wi, wv)
+                    prob_full[sl] = np.where(valid[sl], out["burn_probs"].detach().cpu().numpy()[0, 0, :th, :tw], np.nan)
 
     pred_mask = np.full((h_full, w_full), 255, dtype=np.uint8)
     pred_mask[valid] = (prob_full[valid] >= threshold).astype(np.uint8)

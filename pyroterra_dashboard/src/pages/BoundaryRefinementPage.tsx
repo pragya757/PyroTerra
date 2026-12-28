@@ -49,6 +49,14 @@ function fmtDelta(v: number | null | undefined, lowerIsBetter = false): { text: 
   };
 }
 
+function splitBadge(split: string | undefined): { label: string; cls: string } {
+  const s = (split ?? "unknown").toLowerCase();
+  if (s === "val") return { label: "VALIDATION SPLIT", cls: "border-emerald-500/45 bg-emerald-500/15 text-emerald-300" };
+  if (s === "train") return { label: "TRAINING SPLIT", cls: "border-rose-500/55 bg-rose-500/20 text-rose-200" };
+  if (s === "test") return { label: "LOCKED TEST SPLIT", cls: "border-purple-500/55 bg-purple-500/20 text-purple-200" };
+  return { label: "SPLIT UNKNOWN", cls: "border-[#94ad9e]/35 bg-white/5 text-[#c6d3cb]" };
+}
+
 export function BoundaryRefinementPage() {
   const [sources, setSources] = useState<RefinementSource[]>([]);
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
@@ -293,7 +301,7 @@ export function BoundaryRefinementPage() {
                 >
                   {filteredResults.map((r) => (
                     <option key={r.result_id} value={r.result_id}>
-                      {r.result_id} (S{r.seed})
+                      {r.result_id} (S{r.seed} · {(r.provenance?.split ?? "unknown").toUpperCase()})
                     </option>
                   ))}
                 </select>
@@ -301,7 +309,19 @@ export function BoundaryRefinementPage() {
             </div>
 
             {selectedSource && (
-              <div className="rounded-lg border border-[#94ad9e]/18 bg-white/[0.02] p-2.5 text-[11px] text-[#c6d3cb]">
+              <div className="space-y-1.5 rounded-lg border border-[#94ad9e]/18 bg-white/[0.02] p-2.5 text-[11px] text-[#c6d3cb]">
+                <div className="flex items-center justify-between">
+                  <span>Source Split</span>
+                  <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${splitBadge(selectedSource.provenance?.split).cls}`}>
+                    {splitBadge(selectedSource.provenance?.split).label}
+                  </span>
+                </div>
+                {selectedSource.provenance?.sample_id && (
+                  <div className="flex justify-between gap-2">
+                    <span>Sample</span>
+                    <span className="truncate font-mono text-[10px] text-white" title={selectedSource.provenance.sample_id}>{selectedSource.provenance.sample_id}</span>
+                  </div>
+                )}
                 <div className="flex justify-between"><span>CRS / Shape</span><span className="font-mono text-white">{selectedSource.crs ?? "None"} · {selectedSource.shape[1]}×{selectedSource.shape[0]}</span></div>
                 <div className="flex justify-between"><span>Original Burned</span><span className="font-mono text-white">{selectedSource.burned_pixels.toLocaleString()} px ({selectedSource.burned_area_ha ?? "—"} ha)</span></div>
                 <div className="flex justify-between">
@@ -396,7 +416,12 @@ export function BoundaryRefinementPage() {
                     }`}
                   >
                     <button type="button" onClick={() => setActive(h)} className="min-w-0 flex-1 text-left">
-                      <div className="truncate font-mono">{h.id}{h.stats.label ? ` · ${h.stats.label}` : ""}</div>
+                      <div className="flex items-center gap-1.5 truncate font-mono">
+                        <span className="truncate">{h.id}{h.stats.label ? ` · ${h.stats.label}` : ""}</span>
+                        <span className={`shrink-0 rounded border px-1.5 py-0 text-[9px] font-sans font-semibold ${splitBadge(h.provenance?.split ?? selectedSource?.provenance?.split).cls}`}>
+                          {(h.provenance?.split ?? selectedSource?.provenance?.split ?? "unknown").toUpperCase()}
+                        </span>
+                      </div>
                       <div className="text-[10px] text-[#8fa197]">Δ {h.stats.net_change_pixels >= 0 ? "+" : ""}{h.stats.net_change_pixels} px · {h.stats.duration_sec}s</div>
                     </button>
                     <button type="button" onClick={() => void handleDelete(h.id)} className="text-[#8fa197] hover:text-rose-300" title="Delete refined output only">
@@ -421,6 +446,41 @@ export function BoundaryRefinementPage() {
             </div>
           ) : (
             <>
+              {/* Source Split Provenance & Training-Split Warning */}
+              {(() => {
+                const sp = active.provenance?.split ?? selectedSource?.provenance?.split ?? "unknown";
+                const b = splitBadge(sp);
+                return (
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#94ad9e]/20 bg-[#0b110e] px-3.5 py-2 text-xs">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${b.cls}`}>{b.label}</span>
+                        <span className="font-mono text-[11px] text-[#c6d3cb]">
+                          {active.provenance?.sample_id ?? active.source_result_id}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-[#8fa197]">
+                        {sp === "val"
+                          ? "Single validation-split sample (see full cohort below for statistical evidence)."
+                          : sp === "train"
+                          ? "In-sample training data — NOT validation evidence."
+                          : "Verify split membership before citing metrics."}
+                      </span>
+                    </div>
+                    {sp === "train" && (
+                      <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/55 bg-rose-950/45 px-4 py-3 text-xs text-rose-100">
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                        <div>
+                          <strong>Warning: Training-Split Sample — NOT Validation Evidence.</strong>{" "}
+                          This refinement run uses sample <span className="font-mono text-white">{active.provenance?.sample_id ?? "unknown"}</span> from the model&apos;s{" "}
+                          <strong>training split</strong>. Do not report these counts or metrics as validation or generalization performance.
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
               {/* Pixel Change Cards */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                 <div className="pyro-card p-3">
@@ -498,7 +558,13 @@ export function BoundaryRefinementPage() {
               <div className="pyro-card overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#94ad9e]/20 px-4 py-3">
                   <h2 className="text-sm font-semibold text-white">
-                    {active.metrics ? "Evaluation Metrics: Original Prediction vs. Post-Processed Output" : "Prediction Statistics Only (No Reference Mask)"}
+                    {(active.provenance?.split ?? selectedSource?.provenance?.split) === "train"
+                      ? active.metrics
+                        ? "Training-Split Sample Diagnostics (NOT Validation Evidence)"
+                        : "Prediction Statistics Only (Training Split — No Reference Mask)"
+                      : active.metrics
+                      ? "Validation-Sample Evaluation: Original Prediction vs. Post-Processed Output"
+                      : "Prediction Statistics Only (No Reference Mask)"}
                   </h2>
                   {active.metrics && (
                     <span className="text-[11px] text-[#8fa197]">Ref: {active.metrics.reference_filename} ({active.metrics.reference_sha256_prefix}…)</span>

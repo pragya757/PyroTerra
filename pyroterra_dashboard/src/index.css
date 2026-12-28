@@ -154,13 +154,16 @@ input[type="range"].pyro-compare-slider::-moz-range-thumb {
 }
 
 .maplibregl-ctrl-attrib {
-  background: rgba(8, 11, 10, 0.82) !important;
-  color: #a6b4ac !important;
-  font-size: 11px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #1e293b !important;
+  font-size: 10px !important;
+  border-radius: 4px !important;
+  max-width: 72%;
+  line-height: 1.25 !important;
 }
 
 .maplibregl-ctrl-attrib a {
-  color: #ff8e47 !important;
+  color: #c2410c !important;
 }
 
 .maplibregl-popup-content {

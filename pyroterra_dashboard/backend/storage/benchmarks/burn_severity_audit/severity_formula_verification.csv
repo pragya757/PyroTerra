@@ -1,0 +1,25 @@
+analysis_id,dataset_id,sensor,raster,finite_px,nan_mismatch_px,max_abs_err,max_rel_err,abs_or_rel_tol,status
+sev_b368952741,similipal_2021_s2,sentinel2_l2a,dnbr_tif,2689942,0,2.384e-07,2.119e-07,1e-05 / 1e-05,PASS
+sev_b368952741,similipal_2021_s2,sentinel2_l2a,dndvi_tif,2689942,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_b368952741,similipal_2021_s2,sentinel2_l2a,dndmi_tif,2689942,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_b368952741,similipal_2021_s2,sentinel2_l2a,bai_post_tif,2689942,0,9.766e-03,5.583e-07,1e-05 / 1e-04,PASS
+sev_b368952741,similipal_2021_s2,sentinel2_l2a,rdnbr_tif,2688148,0,4.822e-03,8.072e-05,1e-05 / 1e-04,PASS
+sev_b368952741,similipal_2021_s2,sentinel2_l2a,rbr_tif,2689942,0,3.576e-07,2.586e-07,1e-05 / 1e-04,PASS
+sev_60bcfa7410,similipal_2021_l8,landsat_8_9_l2,dnbr_tif,736026,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_60bcfa7410,similipal_2021_l8,landsat_8_9_l2,dndvi_tif,736026,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_60bcfa7410,similipal_2021_l8,landsat_8_9_l2,dndmi_tif,736026,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_60bcfa7410,similipal_2021_l8,landsat_8_9_l2,bai_post_tif,736026,0,2.441e-04,2.885e-07,1e-05 / 1e-04,PASS
+sev_60bcfa7410,similipal_2021_l8,landsat_8_9_l2,rdnbr_tif,735408,0,3.845e-03,5.013e-05,1e-05 / 1e-04,PASS
+sev_60bcfa7410,similipal_2021_l8,landsat_8_9_l2,rbr_tif,736026,0,1.192e-07,1.192e-07,1e-05 / 1e-04,PASS
+sev_169a2c29a8,similipal_2021_modis,modis_mod09ga,dnbr_tif,21742,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_169a2c29a8,similipal_2021_modis,modis_mod09ga,dndvi_tif,21742,0,1.192e-07,1.192e-07,1e-05 / 1e-05,PASS
+sev_169a2c29a8,similipal_2021_modis,modis_mod09ga,dndmi_tif,21742,0,8.941e-08,8.941e-08,1e-05 / 1e-05,PASS
+sev_169a2c29a8,similipal_2021_modis,modis_mod09ga,bai_post_tif,21742,0,3.052e-05,2.241e-07,1e-05 / 1e-04,PASS
+sev_169a2c29a8,similipal_2021_modis,modis_mod09ga,rdnbr_tif,21738,0,1.068e-04,1.889e-05,1e-05 / 1e-04,PASS
+sev_169a2c29a8,similipal_2021_modis,modis_mod09ga,rbr_tif,21742,0,7.544e-08,7.544e-08,1e-05 / 1e-04,PASS
+sev_ed805664e7,cabuar_val_c90b185b_2,sentinel2_l2a,dnbr_tif,262142,0,0.000e+00,0.000e+00,1e-05 / 1e-05,PASS
+sev_ed805664e7,cabuar_val_c90b185b_2,sentinel2_l2a,dndvi_tif,262142,0,0.000e+00,0.000e+00,1e-05 / 1e-05,PASS
+sev_ed805664e7,cabuar_val_c90b185b_2,sentinel2_l2a,dndmi_tif,262143,0,0.000e+00,0.000e+00,1e-05 / 1e-05,PASS
+sev_ed805664e7,cabuar_val_c90b185b_2,sentinel2_l2a,bai_post_tif,262144,0,0.000e+00,0.000e+00,1e-05 / 1e-04,PASS
+sev_ed805664e7,cabuar_val_c90b185b_2,sentinel2_l2a,rdnbr_tif,262066,0,1.526e-05,2.157e-07,1e-05 / 1e-04,PASS
+sev_ed805664e7,cabuar_val_c90b185b_2,sentinel2_l2a,rbr_tif,262142,0,4.578e-04,5.514e-06,1e-05 / 1e-04,PASS

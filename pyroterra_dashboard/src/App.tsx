@@ -2,11 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { AppShell, WORKSPACE_NAV_ITEMS } from "./components/AppShell";
 import { BenchmarkingPage } from "./pages/BenchmarkingPage";
 import { BoundaryRefinementPage } from "./pages/BoundaryRefinementPage";
+import { BurnSeverityPage } from "./pages/BurnSeverityPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { ProcessingPage } from "./pages/ProcessingPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ResultsPage } from "./pages/ResultsPage";
 import { SecondaryPage } from "./pages/SecondaryPages";
+import { SimilipalPage } from "./pages/SimilipalPage";
 import { StudyAreaPage } from "./pages/StudyAreaPage";
 import { UploadPage } from "./pages/UploadPage";
 import { VegetationChangePage } from "./pages/VegetationChangePage";
@@ -147,10 +149,12 @@ export default function App() {
       )}
       {activePage === "boundary-refinement" && <BoundaryRefinementPage />}
       {activePage === "vegetation" && <VegetationChangePage />}
+      {activePage === "burn-severity" && <BurnSeverityPage />}
+      {activePage === "similipal" && <SimilipalPage />}
       {activePage === "benchmarking" && <BenchmarkingPage />}
-      {["burn-severity", "satellites", "reports"].includes(activePage) && (
+      {["satellites", "reports"].includes(activePage) && (
         <SecondaryPage
-          pageId={activePage as "burn-severity" | "satellites" | "reports"}
+          pageId={activePage as "satellites" | "reports"}
           onBackOverview={() => navigate("overview")}
         />
       )}

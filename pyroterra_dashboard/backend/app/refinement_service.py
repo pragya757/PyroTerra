@@ -22,7 +22,7 @@ import rasterio
 from PIL import Image
 from rasterio.warp import transform_bounds
 
-from .config import OUTPUTS_DIR
+from .config import OUTPUTS_DIR, V2_ROOT
 from .db import get_conn, get_job, get_project_detail, get_result, get_upload, touch_project, utc_now
 from .geo_utils import polygonize_mask_to_wgs84_geojson, sha256_file
 from .schemas import RefinementParams
@@ -350,6 +350,54 @@ def _save_diff_png(orig: np.ndarray, refi: np.ndarray, valid: np.ndarray, out_pn
     Image.fromarray(rgba, mode="RGBA").save(out_png, format="PNG")
 
 
+_SPLIT_CACHE: Optional[Dict[str, Dict[str, str]]] = None
+
+
+def _load_cabuar_split_lookup() -> Dict[str, Dict[str, str]]:
+    """Read-only lookup of CaBuAr Harmonized V1 sample_id -> split provenance."""
+    global _SPLIT_CACHE
+    if _SPLIT_CACHE is not None:
+        return _SPLIT_CACHE
+    out: Dict[str, Dict[str, str]] = {}
+    manifest = V2_ROOT / "data" / "processed" / "cabuar_harmonized_v1" / "metadata" / "cabuar_split_manifest.csv"
+    if manifest.exists():
+        with manifest.open(newline="") as f:
+            for r in csv.DictReader(f):
+                sid = (r.get("sample_id") or r.get("patch_id") or "").strip()
+                if sid:
+                    out[sid] = {
+                        "split": (r.get("split") or "unknown").strip().lower(),
+                        "sample_id": sid,
+                        "event_id": (r.get("event_id") or "").strip() or None,
+                    }
+    _SPLIT_CACHE = out
+    return out
+
+
+def resolve_result_provenance(result_id: str) -> Dict[str, Any]:
+    """Read-only split provenance lookup from upload filename vs. CaBuAr split manifest."""
+    res = get_result(result_id)
+    if not res:
+        return {"split": "unknown", "sample_id": None, "event_id": None, "source_filename": None}
+    fname: Optional[str] = None
+    job = get_job(res["job_id"]) if res.get("job_id") else None
+    params = (job or {}).get("params") or {}
+    for key in ("pre_fire_upload_id", "post_fire_upload_id", "reference_mask_upload_id"):
+        uid = params.get(key)
+        if uid:
+            u = get_upload(uid)
+            if u and u.get("original_filename"):
+                fname = u["original_filename"]
+                break
+    if not fname:
+        return {"split": "unknown", "sample_id": None, "event_id": None, "source_filename": None}
+    stem = Path(fname).stem
+    hit = _load_cabuar_split_lookup().get(stem)
+    if hit:
+        return {**hit, "source_filename": fname}
+    return {"split": "unknown", "sample_id": stem, "event_id": None, "source_filename": fname}
+
+
 def list_refinement_sources() -> List[Dict[str, Any]]:
     """Return every persisted project/result with a real existing predicted_mask.tif."""
     sources: List[Dict[str, Any]] = []
@@ -387,6 +435,7 @@ def list_refinement_sources() -> List[Dict[str, Any]]:
             "resolution": res,
             "created_utc": row["created_utc"],
             "original_metrics": json.loads(row["metrics_json"]) if row["metrics_json"] else None,
+            "provenance": resolve_result_provenance(row["id"]),
         })
     return sources
 

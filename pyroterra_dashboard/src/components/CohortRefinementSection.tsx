@@ -66,8 +66,12 @@ export function CohortRefinementSection() {
           </div>
           <h2 className="text-xl font-bold text-white">Full-Cohort Boundary Refinement Study (A1, A3, A5, A7 × 3 Seeds)</h2>
           <p className="mt-1 max-w-3xl text-xs text-[#a6b4ac]">
-            Evaluates <strong>12 predefined configurations</strong> across all <strong>{data.dataset.eligible_samples} eligible validation samples</strong>{" "}
-            ({data.dataset.eligible_events} events, {data.dataset.observable_events} observable; {data.dataset.excluded_samples} excluded missing pre-fire).
+            Evaluates <strong>12 predefined configurations</strong> across <strong>{data.dataset.eligible_samples} eligible paired validation patches</strong>{" "}
+            from <strong>{data.dataset.eligible_events} eligible events</strong> (out of <strong>94 total CaBuAr validation patches</strong> / 52 events;{" "}
+            <strong>{data.dataset.excluded_samples} excluded patches</strong> across 17 events lack <code>pre_fire</code> imagery; 0 overlap with eligible events).{" "}
+            Of the 35 eligible events, <strong>{data.dataset.observable_events} are flagged observable</strong> (1 low-observability event:{" "}
+            <span className="font-mono text-[#c6d3cb]">49f0aa55-5bcd-41c2-9acd-8d50ff884db7</span>).{" "}
+            <strong>Statistical tests use all n = {data.dataset.eligible_events} eligible events</strong>, including that 1 low-observability event.
             Reference masks were never accessed during refinement.
           </p>
         </div>
@@ -94,9 +98,9 @@ export function CohortRefinementSection() {
       {/* KPIs */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <div className="pyro-card p-3">
-          <div className="text-[10px] uppercase text-[#8fa197]">Eligible Cohort</div>
-          <div className="mt-1 font-mono text-xl font-bold text-white">{data.dataset.eligible_samples} samples</div>
-          <div className="text-[10px] text-[#a6b4ac]">{data.dataset.eligible_events} events · {data.dataset.excluded_samples} excl.</div>
+          <div className="text-[10px] uppercase text-[#8fa197]">Eligible Cohort (Val Only)</div>
+          <div className="mt-1 font-mono text-xl font-bold text-white">{data.dataset.eligible_samples} / 94 patches</div>
+          <div className="text-[10px] text-[#a6b4ac]">{data.dataset.eligible_events} eligible events ({data.dataset.observable_events} observable) · {data.dataset.excluded_samples} excl. (no pre-fire)</div>
         </div>
         <div className="pyro-card p-3">
           <div className="text-[10px] uppercase text-[#8fa197]">Size Tiers (Events)</div>
@@ -192,8 +196,11 @@ export function CohortRefinementSection() {
       <div className="pyro-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#94ad9e]/20 px-4 py-3">
           <div>
-            <h3 className="text-sm font-semibold text-white">Paired Event-Level Wilcoxon + Holm-Bonferroni Tests (n = 35 events)</h3>
-            <p className="text-[11px] text-[#8fa197]">{data.protocol.statistical_test}</p>
+            <h3 className="text-sm font-semibold text-white">Paired Event-Level Wilcoxon + Holm-Bonferroni Tests (n = 35 eligible events)</h3>
+            <p className="text-[11px] text-[#8fa197]">
+              Uses all 35 eligible paired validation events (including 1 low-observability event, <span className="font-mono">49f0aa55-5bcd-41c2-9acd-8d50ff884db7</span>; 34 observable).{" "}
+              {data.protocol.statistical_test}
+            </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             <select value={scope} onChange={(e) => setScope(e.target.value)} className="h-7 rounded border border-[#94ad9e]/28 bg-[#090d0b] px-2 text-[11px] text-white">

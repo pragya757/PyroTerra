@@ -1,0 +1,21 @@
+{
+  "audit_date": "2026-12-28",
+  "formula_checks_passed": 24,
+  "formula_checks_total": 24,
+  "threshold_checks_passed": 15,
+  "threshold_checks_total": 15,
+  "spatial_export_checks_passed": 4,
+  "spatial_export_checks_total": 4,
+  "zero_denom_guards": "PASS",
+  "ellipsoidal_area_check": {
+    "pass": true,
+    "equator_001deg_ha": 1.2309,
+    "lat60_001deg_ha": 0.6217
+  },
+  "reproducibility_check": {
+    "pass": true,
+    "dnbr_mean_diff": 0.0,
+    "high_sev_ha_diff": 0.0
+  },
+  "overall_status": "PASS"
+}

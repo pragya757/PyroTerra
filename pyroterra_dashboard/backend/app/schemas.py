@@ -119,3 +119,62 @@ class VegAnalysisCreate(BaseModel):
     reference_burn_mask_path: Optional[str] = None
     reference_burn_mask_upload_id: Optional[str] = None
     auto_run: bool = True
+
+
+# ── Module 3: Burn Severity Assessment Schemas ───────────────────────────────
+SeverityScheme = Literal["usgs_reference", "sensitive_tropical", "conservative_high", "custom"]
+
+
+class SeverityObservationInput(BaseModel):
+    date: str = Field(min_length=4, max_length=32)
+    stage: VegStage = "early_post_fire"
+    label: str = ""
+    path: Optional[str] = None
+    upload_id: Optional[str] = None
+    qa_path: Optional[str] = None
+    reflectance_mode: Literal[
+        "auto", "uint16_x10000", "int16_x10000", "float_reflectance", "s2_pb0400_0500_offset", "landsat_c2_l2_raw"
+    ] = "auto"
+
+
+class SeverityThresholds(BaseModel):
+    t_regrowth: float = Field(default=-0.25, ge=-2.0, le=2.0)
+    t_low_change: float = Field(default=-0.10, ge=-2.0, le=2.0)
+    t_unburned_upper: float = Field(default=0.10, ge=-2.0, le=2.0)
+    t_low_upper: float = Field(default=0.27, ge=-2.0, le=2.0)
+    t_mod_low_upper: float = Field(default=0.44, ge=-2.0, le=2.0)
+    t_mod_high_upper: float = Field(default=0.66, ge=-2.0, le=2.0)
+
+
+class SeverityAnalysisCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=140)
+    project_id: Optional[str] = None
+    event_id: Optional[str] = None
+    catalog_dataset_id: Optional[str] = None
+    sensor: SensorId = "modis_mod09ga"
+    pre_observation: Optional[SeverityObservationInput] = None
+    post_observations: List[SeverityObservationInput] = Field(default_factory=list)
+    clip_bbox_wgs84: Optional[List[float]] = None
+    apply_cloud_mask: bool = True
+    threshold_scheme: SeverityScheme = "usgs_reference"
+    thresholds: SeverityThresholds = Field(default_factory=SeverityThresholds)
+    compute_rdnbr: bool = True
+    compute_rbr: bool = True
+    include_dem_context: bool = True
+    reference_burn_mask_path: Optional[str] = None
+    reference_burn_mask_upload_id: Optional[str] = None
+
+
+class SeverityCompareRequest(BaseModel):
+    analysis_ids: List[str] = Field(min_length=2, max_length=6)
+
+
+class SimilipalWorkflowRequest(BaseModel):
+    name: str = Field(default="Similipal 2021 — Full Impact Assessment", min_length=2, max_length=140)
+    season_id: Literal["similipal_2021", "similipal_2023"] = "similipal_2021"
+    model_id: Literal["siamese_unet", "mtu_net"] = "siamese_unet"
+    seed: Literal[42, 123, 2024] = 42
+    bbox_wgs84: Optional[List[float]] = None
+    tile_stride: int = Field(default=384, ge=128, le=512)
+    threshold_override: Optional[float] = Field(default=None, ge=0.05, le=0.95)
+    refinement_params: Optional[RefinementParams] = None
