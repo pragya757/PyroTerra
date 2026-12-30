@@ -7,17 +7,19 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
 # Native geospatial libs required by rasterio, pyproj, shapely
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
 RUN apt-get update && apt-get install -y --no-install-recommends \
       gdal-bin libgdal-dev libproj-dev proj-bin libgeos-dev curl \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app/wildfire_project
 
-# Install Python deps + CPU-only PyTorch into a single unified interpreter
+# Install Python deps + PyTorch (CPU default; pass --build-arg TORCH_INDEX_URL=.../cu124 for GPU)
+# Note: wildfire_v2 runner modules imported by inference_worker.py transitively require matplotlib, pandas, and h5py.
 COPY pyroterra_dashboard/backend/requirements.txt /tmp/backend_req.txt
 RUN pip install --upgrade pip \
- && pip install --extra-index-url https://download.pytorch.org/whl/cpu torch>=2.5.0 \
- && pip install -r /tmp/backend_req.txt \
+ && pip install --extra-index-url "${TORCH_INDEX_URL}" "torch>=2.5.0" \
+ && pip install -r /tmp/backend_req.txt "matplotlib>=3.9.0" "pandas>=2.2.0" "h5py>=3.11.0" \
  && rm /tmp/backend_req.txt
 
 # Copy only code & small configs (NEVER bake 15 GB datasets or 368 MB checkpoints into image!)
@@ -30,10 +32,13 @@ COPY wildfire_v2/preprocessing ./wildfire_v2/preprocessing
 COPY wildfire_v2/training ./wildfire_v2/training
 COPY wildfire_v2/configs ./wildfire_v2/configs
 
-# Non-root runtime user
+# Non-root runtime user; pre-create storage subdirs so Docker initializes named volumes with uid 10001 ownership
 RUN useradd --create-home --uid 10001 pyroterra \
- && mkdir -p /data/storage /data/checkpoints_ro /data/datasets_ro \
- && chown -R pyroterra:pyroterra /app /data/storage
+ && mkdir -p /data/storage/uploads /data/storage/processed /data/storage/previews \
+             /data/storage/outputs /data/storage/reports /data/storage/benchmarks \
+             /data/checkpoints_ro /data/datasets_ro \
+ && chown -R pyroterra:pyroterra /app /data/storage \
+ && chmod -R 755 /data/storage
 USER pyroterra
 
 ENV PYROTERRA_PROJECT_ROOT=/app/wildfire_project \

@@ -31,22 +31,50 @@ function url(path: string): string {
   return `${API_BASE}${path}`;
 }
 
-async function reqJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url(path), {
-    ...init,
-    headers: {
-      ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
-      ...(init?.headers ?? {}),
-    },
-  });
+async function reqJson<T>(path: string, init?: RequestInit, timeoutMs = 20000): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let res: Response;
+  try {
+    res = await fetch(url(path), {
+      ...init,
+      signal: init?.signal ?? controller.signal,
+      headers: {
+        ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+        ...(init?.headers ?? {}),
+      },
+    });
+  } catch (err) {
+    if (err instanceof Error && err.name === "AbortError") {
+      throw new Error(`Timed out after ${Math.round(timeoutMs / 1000)}s waiting for PyroTerra backend (${API_BASE || "Vite proxy -> http://127.0.0.1:8000"}).`);
+    }
+    throw new Error(`Cannot reach PyroTerra backend (${API_BASE || "Vite proxy -> http://127.0.0.1:8000"}). Start FastAPI on port 8000.`);
+  } finally {
+    clearTimeout(timer);
+  }
   if (!res.ok) {
     let msg = `Request failed (${res.status})`;
-    try {
-      const data = await res.json();
-      if (typeof data?.detail === "string") msg = data.detail;
-      else if (data?.detail?.message) msg = `${data.detail.message}: ${(data.detail.issues ?? []).join("; ")}`;
-    } catch {
-      // keep status message
+    const text = await res.text().catch(() => "");
+    let parsed = false;
+    if (text) {
+      try {
+        const data = JSON.parse(text);
+        if (typeof data?.detail === "string") {
+          msg = data.detail;
+          parsed = true;
+        } else if (data?.detail?.message) {
+          msg = `${data.detail.message}: ${(data.detail.issues ?? []).join("; ")}`;
+          parsed = true;
+        }
+      } catch {
+        // non-JSON response (e.g. Vite proxy error HTML/plain text)
+      }
+    }
+    if (!parsed && (res.status === 500 || res.status === 502 || res.status === 503 || res.status === 504)) {
+      const target = API_BASE || "http://127.0.0.1:8000 (via Vite /api proxy)";
+      msg = !text.trim() || /ECONNREFUSED|proxy/i.test(text)
+        ? `Backend unreachable at ${target} (HTTP ${res.status}). Start FastAPI: backend/.venv/bin/uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000`
+        : `Server error (HTTP ${res.status}) from ${path}: ${text.slice(0, 180)}`;
     }
     throw new Error(msg);
   }
@@ -198,7 +226,7 @@ export const api = {
   getVegSources: () => reqJson<{ datasets: VegCatalogDataset[]; sensors: Array<{ id: string; name: string; native_res_m: number; default_scale_note: string }>; change_classes: Array<{ code: number; label: string; rgba: number[] }> }>("/api/v1/vegetation/sources"),
   listVegAnalyses: () => reqJson<{ analyses: VegAnalysisRecord[] }>("/api/v1/vegetation/analyses"),
   runVegAnalysis: (payload: Record<string, unknown>) =>
-    reqJson<VegAnalysisRecord>("/api/v1/vegetation/analyses", { method: "POST", body: JSON.stringify(payload) }),
+    reqJson<VegAnalysisRecord>("/api/v1/vegetation/analyses", { method: "POST", body: JSON.stringify(payload) }, 300000),
   inspectVegPixel: (analysisId: string, lon: number, lat: number) =>
     reqJson<{ lon: number; lat: number; values: Record<string, number | null> }>(`/api/v1/vegetation/analyses/${analysisId}/pixel?lon=${lon}&lat=${lat}`),
   deleteVegAnalysis: (analysisId: string) =>
@@ -218,7 +246,7 @@ export const api = {
       eventId ? `/api/v1/severity/analyses?event_id=${encodeURIComponent(eventId)}` : "/api/v1/severity/analyses"
     ),
   runSeverityAnalysis: (payload: Record<string, unknown>) =>
-    reqJson<SeverityAnalysisRecord>("/api/v1/severity/analyses", { method: "POST", body: JSON.stringify(payload) }),
+    reqJson<SeverityAnalysisRecord>("/api/v1/severity/analyses", { method: "POST", body: JSON.stringify(payload) }, 300000),
   compareSeverityAnalyses: (analysisIds: string[]) =>
     reqJson<SeverityCompareResponse>("/api/v1/severity/analyses/compare", {
       method: "POST",
@@ -236,7 +264,7 @@ export const api = {
       seasonId ? `/api/v1/similipal/workflows?season_id=${encodeURIComponent(seasonId)}` : "/api/v1/similipal/workflows"
     ),
   runSimilipalWorkflow: (payload: Record<string, unknown>) =>
-    reqJson<Record<string, unknown>>("/api/v1/similipal/workflows/run", { method: "POST", body: JSON.stringify(payload) }),
+    reqJson<Record<string, unknown>>("/api/v1/similipal/workflows/run", { method: "POST", body: JSON.stringify(payload) }, 600000),
   deleteSimilipalWorkflow: (wfId: string) =>
     reqJson<{ deleted: boolean }>(`/api/v1/similipal/workflows/${wfId}`, { method: "DELETE" }),
 };

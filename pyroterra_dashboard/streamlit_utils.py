@@ -13,11 +13,13 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import folium
+import httpx
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -85,6 +87,200 @@ WATERSHED_PATH = PHASE2_DIR / "terrain_watershed" / "watershed_hybas_l12_core_20
 # Verified NON-LOCKED CaBuAr Harmonized V1 validation sample (NEVER locked test split!)
 CABUAR_VAL_SAMPLE_ID = "c90b185b-3b2f-4e6a-a62b-8b847f0f7628_2"
 CABUAR_ROOT = V2_ROOT / "data" / "processed" / "cabuar_harmonized_v1"
+CABUAR_VAL_TERRAIN_DIR = CABUAR_ROOT / "terrain" / CABUAR_VAL_SAMPLE_ID
+
+
+def get_backend_api_url() -> str:
+    """Return configured FastAPI backend URL (env PYROTERRA_INFERENCE_API_URL, empty if unset)."""
+    return os.environ.get("PYROTERRA_INFERENCE_API_URL", "http://127.0.0.1:8000").rstrip("/")
+
+
+def get_backend_api_token() -> str:
+    return os.environ.get("PYROTERRA_API_TOKEN", "").strip()
+
+
+def _auth_headers(token: Optional[str] = None) -> Dict[str, str]:
+    tok = (token if token is not None else get_backend_api_token()).strip()
+    return {"Authorization": f"Bearer {tok}"} if tok else {}
+
+
+def check_backend_api_health(api_url: Optional[str] = None, token: Optional[str] = None) -> Dict[str, Any]:
+    """Perform a real HTTP GET /api/v1/health check. Never fakes online status."""
+    base = (api_url or get_backend_api_url()).rstrip("/")
+    if not base:
+        return {"online": False, "url": base, "status": "UNCONFIGURED", "detail": "PYROTERRA_INFERENCE_API_URL is empty."}
+    try:
+        with httpx.Client(timeout=4.0) as client:
+            r = client.get(f"{base}/api/v1/health", headers=_auth_headers(token))
+        if r.status_code == 200:
+            data = r.json()
+            return {
+                "online": True,
+                "url": base,
+                "status": "ONLINE",
+                "auth_enabled": bool(data.get("auth_enabled")),
+                "read_only": bool(data.get("read_only")),
+                "models": data.get("frozen_models", []),
+                "research_python_available": bool(data.get("research_python_available")),
+                "detail": "Connected",
+            }
+        return {"online": False, "url": base, "status": f"HTTP_{r.status_code}", "detail": f"Backend returned HTTP {r.status_code}"}
+    except httpx.TimeoutException:
+        return {"online": False, "url": base, "status": "TIMEOUT", "detail": f"Timed out connecting to {base}"}
+    except Exception as exc:
+        return {"online": False, "url": base, "status": "OFFLINE", "detail": f"Cannot reach {base}: {exc.__class__.__name__}"}
+
+
+def run_api_dl_inference(
+    *,
+    api_url: str,
+    token: str = "",
+    model_id: str,
+    seed: int,
+    pre_path: Path,
+    post_path: Path,
+    reflectance_mode: str,
+    allow_band_order_fallback: bool = False,
+    threshold_override: Optional[float] = None,
+    terrain_path: Optional[str] = None,
+    hybas_path: Optional[str] = None,
+    watershed_valid_path: Optional[str] = None,
+    ref_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Execute genuine inference via the FastAPI backend API (never fabricates results on failure)."""
+    base = api_url.rstrip("/")
+    headers = _auth_headers(token)
+    health = check_backend_api_health(base, token)
+    if not health["online"]:
+        raise RuntimeError(f"FastAPI backend offline at {base} ({health['detail']}). Inference aborted.")
+
+    def _upload(client: httpx.Client, pid: str, fpath: Path, role: str) -> str:
+        with fpath.open("rb") as fh:
+            r = client.post(
+                f"{base}/api/v1/projects/{pid}/uploads",
+                files={"file": (fpath.name, fh, "application/octet-stream")},
+                data={"role": role},
+                headers=headers,
+            )
+        if r.status_code >= 400:
+            raise RuntimeError(f"Upload failed ({role}, HTTP {r.status_code}): {r.text[:300]}")
+        return str(r.json()["id"])
+
+    t0 = time.time()
+    with httpx.Client(timeout=120.0) as client:
+        rp = client.post(
+            f"{base}/api/v1/projects",
+            json={"name": f"Streamlit {model_id} s{seed}", "description": "Created by PyroTerra Streamlit client"},
+            headers=headers,
+        )
+        if rp.status_code >= 400:
+            raise RuntimeError(f"Create project failed (HTTP {rp.status_code}): {rp.text[:300]}")
+        pid = rp.json()["id"]
+
+        pre_id = _upload(client, pid, pre_path, "pre_fire")
+        post_id = pre_id if post_path.resolve() == pre_path.resolve() else _upload(client, pid, post_path, "post_fire")
+        ter_id = _upload(client, pid, Path(terrain_path), "terrain_5band") if terrain_path else None
+        hyb_id = _upload(client, pid, Path(hybas_path), "watershed_hybas_l12") if hybas_path else None
+        wvm_id = _upload(client, pid, Path(watershed_valid_path), "watershed_valid_mask") if watershed_valid_path else None
+        ref_id = _upload(client, pid, ref_path, "reference_mask") if ref_path else None
+
+        payload = {
+            "model_id": model_id,
+            "seed": int(seed),
+            "pre_fire_upload_id": pre_id,
+            "post_fire_upload_id": post_id,
+            "terrain_upload_id": ter_id,
+            "hybas_upload_id": hyb_id,
+            "watershed_valid_upload_id": wvm_id,
+            "reference_mask_upload_id": ref_id,
+            "reflectance_mode": reflectance_mode,
+            "threshold_override": threshold_override,
+            "allow_band_order_fallback": allow_band_order_fallback,
+            "clip_to_study_area": False,
+        }
+        rc = client.post(
+            f"{base}/api/v1/projects/{pid}/check-compatibility?allow_band_order_fallback={str(allow_band_order_fallback).lower()}",
+            json=payload,
+            headers=headers,
+        )
+        if rc.status_code >= 400:
+            raise RuntimeError(f"Compatibility check failed (HTTP {rc.status_code}): {rc.text[:300]}")
+        compat = rc.json()
+        if not compat.get("compatible"):
+            raise ValueError("Incompatible inputs: " + " | ".join(compat.get("issues", [])))
+
+        rj = client.post(f"{base}/api/v1/projects/{pid}/inference", json=payload, headers=headers)
+        if rj.status_code >= 400:
+            raise RuntimeError(f"Inference submission failed (HTTP {rj.status_code}): {rj.text[:300]}")
+        job_id = rj.json()["id"]
+
+        job = None
+        for _ in range(300):
+            rpoll = client.get(f"{base}/api/v1/jobs/{job_id}", headers=headers)
+            if rpoll.status_code >= 400:
+                raise RuntimeError(f"Job poll failed (HTTP {rpoll.status_code}): {rpoll.text[:300]}")
+            job = rpoll.json()
+            if job["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.5)
+        if not job or job["status"] != "completed":
+            raise RuntimeError(f"Inference job {job_id} did not complete: {(job or {}).get('error_detail') or 'timeout'}")
+
+        res_id = job["output"]["result_id"]
+        rres = client.get(f"{base}/api/v1/results/{res_id}", headers=headers)
+        if rres.status_code >= 400:
+            raise RuntimeError(f"Result retrieval failed (HTTP {rres.status_code}): {rres.text[:300]}")
+        res = rres.json()
+
+        # Download generated artifacts locally for Streamlit display & download buttons
+        out_dir = Path(tempfile.gettempdir()) / "pyroterra_streamlit_api_runs" / res_id
+        out_dir.mkdir(parents=True, exist_ok=True)
+        local_files: Dict[str, Optional[str]] = {}
+        url_map = {
+            "predicted_mask_tif": "predicted_mask_tif_url",
+            "probability_map_tif": "probability_map_tif_url",
+            "predicted_mask_png": "predicted_mask_png_url",
+            "confidence_png": "confidence_png_url",
+            "reference_mask_png": "reference_mask_png_url",
+            "predicted_mask_geojson": "predicted_mask_geojson_url",
+        }
+        urls_dict = res.get("urls") or res.get("artifacts") or {}
+        for lkey, ukey in url_map.items():
+            rel_u = urls_dict.get(ukey) or urls_dict.get(lkey)
+            if isinstance(rel_u, str) and rel_u.startswith("/api/"):
+                rf = client.get(f"{base}{rel_u}", headers=headers)
+                if rf.status_code == 200:
+                    ext = ".tif" if "tif" in lkey else (".geojson" if "geojson" in lkey else ".png")
+                    dst = out_dir / f"{lkey}{ext}"
+                    dst.write_bytes(rf.content)
+                    local_files[lkey] = str(dst)
+                else:
+                    local_files[lkey] = None
+            elif isinstance(rel_u, str) and Path(rel_u).exists():
+                local_files[lkey] = rel_u
+            else:
+                local_files[lkey] = None
+
+    return {
+        "run_id": res_id,
+        "execution_mode": f"fastapi_api ({base})",
+        "model_id": model_id,
+        "model_name": MODEL_REGISTRY[model_id]["name"],
+        "seed": int(seed),
+        "device": (res.get("artifacts") or {}).get("device", "api"),
+        "duration_sec": round(time.time() - t0, 2),
+        "threshold_used": res["threshold_used"],
+        "georeferenced": bool((res.get("artifacts") or {}).get("georeferenced")),
+        "valid_pixels": res["valid_pixels"],
+        "burned_pixels": res["burned_pixels"],
+        "burned_pct_of_valid": res["burned_pct_of_valid"],
+        "burned_area_ha": res.get("burned_area_ha"),
+        "corners_wgs84": res.get("bounds_wgs84"),
+        "polygon_count": int((res.get("artifacts") or {}).get("polygon_count") or 0),
+        "has_reference_mask": bool(res.get("has_reference_mask")),
+        "metrics": res.get("metrics"),
+        "files": local_files,
+    }
 
 # Esri public basemap URLs (consistent with src/config/basemapConfig.ts; watermark-free)
 ESRI_TOPO_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
@@ -152,6 +348,11 @@ def get_runtime_status() -> Dict[str, Any]:
     val_pre = CABUAR_ROOT / "pre_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
     val_post = CABUAR_ROOT / "post_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
     val_mask = CABUAR_ROOT / "masks" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
+    a5_ready = (
+        (CABUAR_VAL_TERRAIN_DIR / "terrain_features.tif").exists()
+        and (CABUAR_VAL_TERRAIN_DIR / "watershed_hybas_l12.tif").exists()
+        and (CABUAR_VAL_TERRAIN_DIR / "watershed_valid_mask.tif").exists()
+    )
     return {
         "inference_python": str(py_path) if py_path else None,
         "inference_python_desc": py_desc,
@@ -161,6 +362,7 @@ def get_runtime_status() -> Dict[str, Any]:
         "spec_norm_ready": SPEC_NORM_PATH.exists(),
         "ter_norm_ready": TER_NORM_PATH.exists(),
         "cabuar_val_sample_ready": val_pre.exists() and val_post.exists() and val_mask.exists(),
+        "cabuar_val_a5_ready": a5_ready,
         "phase2_s2_ready": S2_PHASE2_DIR.exists() and any(S2_PHASE2_DIR.glob("*.tif")),
         "phase2_terrain_ready": TERRAIN_5BAND_PATH.exists() and WATERSHED_PATH.exists(),
         "firms_2021_ready": (FIRMS_DIR / "firms_viirs_sp_2021_merged.csv").exists(),

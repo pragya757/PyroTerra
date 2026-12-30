@@ -1,5 +1,7 @@
 # PyroTerra Production Caddy Reverse Proxy (Automatic HTTPS)
-# Replace {$PYROTERRA_DOMAIN:localhost} with your real domain in production.
+# Public traffic reaches ONLY the Streamlit UI.
+# The FastAPI inference backend stays on the private `pyroterra_internal` Docker network
+# and is NOT exposed publicly without explicit authentication / access controls.
 
 {$PYROTERRA_DOMAIN:localhost} {
     request_body {
@@ -7,7 +9,7 @@
     }
 
     handle /api/* {
-        reverse_proxy inference-api:8000
+        respond "Inference API is internal-only. Enable authenticated access before exposing publicly." 403
     }
 
     handle {

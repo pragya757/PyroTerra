@@ -208,7 +208,15 @@ export function SimilipalPage() {
         <p className="text-[11px] leading-relaxed">
           <strong>Scientific Safeguards:</strong> No Similipal-trained model checkpoint or pixel-perfect ground-truth burn/severity mask exists locally.
           Zero-shot burned-area detection uses CaBuAr-trained weights (<code>Siamese U-Net A1</code> or <code>MTU-Net</code>) with Hann-blended overlap tiling.
-          <code>WST-MTUNet (A5)</code> is <strong>BLOCKED</strong> (missing 5th terrain channel &amp; rasterized HydroBASINS grid).
+          {inventory?.phase2_a5_inputs?.ready ? (
+            <>
+              <code>WST-MTUNet (A5)</code> Phase 2 inputs are <strong>READY</strong> (5-band terrain incl. TPI &amp; rasterized HydroBASINS L12, 1660×1667, 20 m); this hub runner executes Siamese A1 &amp; MTU-Net only (A5 runnable via Upload/Processing or Streamlit).
+            </>
+          ) : (
+            <>
+              <code>WST-MTUNet (A5)</code> is <strong>BLOCKED</strong> (missing 5th terrain channel &amp; rasterized HydroBASINS grid).
+            </>
+          )}
           Thermal LST is disabled (no <code>ST_B10</code> band). 2021 and 2023 are never merged into one recovery curve.
         </p>
       </div>

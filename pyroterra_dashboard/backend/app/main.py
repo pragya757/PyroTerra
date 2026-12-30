@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hmac
 import json
 import shutil
 import threading
@@ -9,17 +10,19 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import httpx
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
 from .config import (
     ALLOWED_ORIGINS,
+    API_TOKEN,
     BENCHMARKS_DIR,
     MAX_UPLOAD_BYTES,
     OUTPUTS_DIR,
     PREVIEWS_DIR,
     PROCESSED_DIR,
+    READ_ONLY_MODE,
     RESEARCH_PYTHON,
     STORAGE_DIR,
     UPLOADS_DIR,
@@ -116,6 +119,30 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def _security_guard_middleware(request: Request, call_next):
+    path = request.url.path
+    # Keep health endpoint and CORS preflight accessible for container health checks
+    if path == "/api/v1/health" or request.method == "OPTIONS":
+        return await call_next(request)
+    if path.startswith("/api/"):
+        if API_TOKEN:
+            auth = request.headers.get("authorization", "")
+            expected = f"Bearer {API_TOKEN}"
+            if not hmac.compare_digest(auth, expected):
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Unauthorized: valid Bearer token required."},
+                )
+        if READ_ONLY_MODE and request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+            if not path.endswith("/compare"):
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "Server is running in read-only demo mode (PYROTERRA_READ_ONLY=true)."},
+                )
+    return await call_next(request)
+
+
 @app.on_event("startup")
 def _startup() -> None:
     init_db()
@@ -127,10 +154,12 @@ def health() -> Dict[str, Any]:
         "status": "ok",
         "service": "PyroTerra Geospatial API",
         "version": "2.0.0",
-        "api_key_required": False,
+        "api_key_required": bool(API_TOKEN),
+        "auth_enabled": bool(API_TOKEN),
+        "read_only": bool(READ_ONLY_MODE),
         "research_python_available": RESEARCH_PYTHON.exists(),
         "frozen_models": [m["id"] for m in list_models_public()],
-        "storage_dir": str(STORAGE_DIR),
+        "storage_ready": STORAGE_DIR.exists(),
     }
 
 

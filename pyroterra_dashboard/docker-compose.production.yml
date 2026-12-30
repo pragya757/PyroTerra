@@ -46,6 +46,7 @@ services:
       - PYROTERRA_DATASETS_DIR=/data/datasets_ro
       - PYROTERRA_CHECKPOINTS_DIR=/data/checkpoints_ro
       - PYROTERRA_INFERENCE_API_URL=http://inference-api:8000
+      - PYROTERRA_API_TOKEN=${PYROTERRA_API_TOKEN:-}
     volumes:
       - pyroterra_storage:/data/storage:ro
       - ${HOST_DATASETS_PATH:-/srv/pyroterra/datasets}:/data/datasets_ro:ro

@@ -24,6 +24,7 @@ from streamlit_utils import (
     BRAND_LOGO_PATH,
     CABUAR_ROOT,
     CABUAR_VAL_SAMPLE_ID,
+    CABUAR_VAL_TERRAIN_DIR,
     FIRMS_DIR,
     GLOBFIRE_2023_DIR,
     MODEL_REGISTRY,
@@ -37,12 +38,16 @@ from streamlit_utils import (
     WATERSHED_PATH,
     build_local_catalog,
     build_severity_catalog,
+    check_backend_api_health,
     colorize_index,
     dark_plotly_layout,
+    get_backend_api_token,
+    get_backend_api_url,
     get_runtime_status,
     inspect_uploaded_raster_or_npz,
     load_phase2_s2_scene,
     make_folium_map,
+    run_api_dl_inference,
     run_real_dl_inference,
     safe_list_severity,
     safe_list_veg,
@@ -217,11 +222,18 @@ with st.sidebar:
     )
 
     st.divider()
+    api_health = check_backend_api_health()
     st.markdown("**Runtime Health**")
     if status["inference_python"]:
-        st.markdown(f"<span class='pyro-badge-ok'>PyTorch READY</span><br><span class='pyro-sub'>{status['inference_python_desc']}</span>", unsafe_allow_html=True)
+        st.markdown(f"<span class='pyro-badge-ok'>Local PyTorch READY</span><br><span class='pyro-sub'>{status['inference_python_desc']}</span>", unsafe_allow_html=True)
     else:
-        st.markdown("<span class='pyro-badge-no'>PyTorch UNAVAILABLE</span><br><span class='pyro-sub'>Hosted preview / configure PYROTERRA_RESEARCH_PYTHON</span>", unsafe_allow_html=True)
+        st.markdown("<span class='pyro-badge-no'>Local PyTorch UNAVAILABLE</span><br><span class='pyro-sub'>Use FastAPI API mode or mount torch</span>", unsafe_allow_html=True)
+    if api_health["online"]:
+        auth_tag = " · Bearer Auth" if api_health.get("auth_enabled") else ""
+        ro_tag = " · Read-Only" if api_health.get("read_only") else ""
+        st.markdown(f"<div style='margin-top:6px;'><span class='pyro-badge-ok'>FastAPI ONLINE</span><br><span class='pyro-sub'>{api_health['url']}{auth_tag}{ro_tag}</span></div>", unsafe_allow_html=True)
+    else:
+        st.markdown(f"<div style='margin-top:6px;'><span class='pyro-badge-no'>FastAPI {api_health['status']}</span><br><span class='pyro-sub'>{api_health['detail']}</span></div>", unsafe_allow_html=True)
 
     st.caption(f"Frozen Checkpoints: **{status['checkpoints_ready']} / {status['checkpoints_total']}**")
     st.caption(f"Phase 2 S2 (6-date): **{'READY' if status['phase2_s2_ready'] else 'LOCAL ONLY'}**")
@@ -299,15 +311,35 @@ elif page == "Upload & Live DL Inference":
         "Run the actual frozen MTU-Net, Siamese U-Net (A1), or WST-MTUNet (A5) checkpoints on uploaded GeoTIFF/NPZ imagery or the verified CaBuAr validation sample.",
     )
 
-    if not status["inference_python"]:
+    if not status["inference_python"] and not api_health["online"]:
         st.error(
-            "PyTorch inference runtime is unavailable in this environment. "
-            "Upload inspection still works, but live DL execution requires a Python environment with PyTorch and mounted checkpoints."
+            "Neither a local PyTorch inference runtime nor a reachable FastAPI backend is available. "
+            "Upload inspection still works, but live DL execution requires PyTorch or a healthy FastAPI backend."
         )
 
     col_cfg, col_in = st.columns([0.42, 0.58])
     with col_cfg:
-        st.subheader("1. Model & Source Configuration")
+        st.subheader("1. Execution Mode & Model Config")
+        exec_options = [
+            "Direct Local PyTorch (inference_worker.py)",
+            "FastAPI Backend API (remote/local server)",
+        ]
+        default_exec_idx = 1 if (not status["inference_python"] and api_health["online"]) else 0
+        exec_mode = st.radio(
+            "Inference execution backend",
+            exec_options,
+            index=default_exec_idx,
+            horizontal=False,
+        )
+        use_api_mode = exec_mode.startswith("FastAPI")
+        if use_api_mode:
+            if api_health["online"]:
+                st.success(f"Connected to FastAPI at `{api_health['url']}`")
+            else:
+                st.error(f"FastAPI backend unavailable ({api_health['detail']}). Inference will not run until connected.")
+        elif not status["inference_python"]:
+            st.error("Local PyTorch runtime unavailable. Switch to FastAPI Backend API mode or configure `PYROTERRA_RESEARCH_PYTHON`.")
+
         satellite_src = st.selectbox(
             "Satellite source",
             ["Sentinel-2 L2A (compatible with DL models)", "Landsat 8/9 C2 L2 (spectral indices only)", "MODIS MOD09GA (coarse spectral indices only)"],
@@ -352,24 +384,38 @@ elif page == "Upload & Live DL Inference":
         )
 
         pre_desc = post_desc = ref_desc = None
+        pre_path_obj = post_path_obj = ref_path_obj = None
         ter_path = hyb_path = wvm_path = None
+        provenance_label = "UNVALIDATED / ZERO-SHOT USER UPLOAD"
         ready_to_run = False
+        backend_ok = api_health["online"] if use_api_mode else bool(status["inference_python"])
 
         if input_mode.startswith("Use verified"):
             if not status["cabuar_val_sample_ready"]:
                 st.warning("Local CaBuAr Harmonized V1 validation sample is not mounted on this host.")
-            elif model_id == "wst_mtunet":
-                st.info("WST-MTUNet (A5) additionally requires aligned 5-band terrain and HydroBASINS L12 GeoTIFFs; select **MTU-Net** or **Siamese U-Net (A1)** for this one-click spectral test.")
+            elif model_id == "wst_mtunet" and not status.get("cabuar_val_a5_ready"):
+                st.warning("WST-MTUNet (A5) requires aligned 5-band terrain + HydroBASINS L12 GeoTIFFs, which are missing for this sample.")
             else:
+                provenance_label = "LOCALLY VALIDATED COHORT SAMPLE (CaBuAr Val Split — NOT Locked Test)"
                 st.success(f"Sample ID: `{CABUAR_VAL_SAMPLE_ID}` (**validation split only** — locked test split is never accessed).")
-                pre_p = CABUAR_ROOT / "pre_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
-                post_p = CABUAR_ROOT / "post_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
-                msk_p = CABUAR_ROOT / "masks" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
-                pre_desc = inspect_uploaded_raster_or_npz(pre_p, "pre_fire")
-                post_desc = inspect_uploaded_raster_or_npz(post_p, "post_fire")
-                ref_desc = inspect_uploaded_raster_or_npz(msk_p, "reference_mask")
-                st.json({"pre_fire": {k: pre_desc.get(k) for k in ("detected_format", "band_count", "height", "width", "dtype")}, "post_fire": {k: post_desc.get(k) for k in ("detected_format", "band_count", "height", "width", "dtype")}, "reference_mask": ref_desc.get("detected_format")})
-                ready_to_run = satellite_src.startswith("Sentinel-2") and bool(status["inference_python"])
+                pre_path_obj = CABUAR_ROOT / "pre_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
+                post_path_obj = CABUAR_ROOT / "post_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
+                ref_path_obj = CABUAR_ROOT / "masks" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
+                pre_desc = inspect_uploaded_raster_or_npz(pre_path_obj, "pre_fire")
+                post_desc = inspect_uploaded_raster_or_npz(post_path_obj, "post_fire")
+                ref_desc = inspect_uploaded_raster_or_npz(ref_path_obj, "reference_mask")
+                preview_meta = {
+                    "pre_fire": {k: pre_desc.get(k) for k in ("detected_format", "band_count", "height", "width", "dtype")},
+                    "post_fire": {k: post_desc.get(k) for k in ("detected_format", "band_count", "height", "width", "dtype")},
+                    "reference_mask": ref_desc.get("detected_format"),
+                }
+                if model_id == "wst_mtunet":
+                    ter_path = str(CABUAR_VAL_TERRAIN_DIR / "terrain_features.tif")
+                    hyb_path = str(CABUAR_VAL_TERRAIN_DIR / "watershed_hybas_l12.tif")
+                    wvm_path = str(CABUAR_VAL_TERRAIN_DIR / "watershed_valid_mask.tif")
+                    preview_meta["wst_a5_ancillary"] = ["terrain_features.tif (5-band)", "watershed_hybas_l12.tif", "watershed_valid_mask.tif"]
+                st.json(preview_meta)
+                ready_to_run = satellite_src.startswith("Sentinel-2") and backend_ok
         else:
             u_pre = st.file_uploader("Pre-fire Sentinel-2 (.tif/.tiff/.npz)", type=["tif", "tiff", "npz"], key="up_pre")
             u_post = st.file_uploader("Post-fire Sentinel-2 (.tif/.tiff/.npz — optional for paired NPZ)", type=["tif", "tiff", "npz"], key="up_post")
@@ -382,17 +428,19 @@ elif page == "Upload & Live DL Inference":
                 u_ter = u_hyb = u_wvm = None
 
             if u_pre is not None:
-                pre_p = save_uploaded_temp(u_pre)
-                pre_desc = inspect_uploaded_raster_or_npz(pre_p, "pre_fire")
+                pre_path_obj = save_uploaded_temp(u_pre)
+                pre_desc = inspect_uploaded_raster_or_npz(pre_path_obj, "pre_fire")
                 with st.expander("Detected Pre-fire Metadata", expanded=False):
                     st.json(pre_desc)
                 if u_post is not None:
-                    post_p = save_uploaded_temp(u_post)
-                    post_desc = inspect_uploaded_raster_or_npz(post_p, "post_fire")
+                    post_path_obj = save_uploaded_temp(u_post)
+                    post_desc = inspect_uploaded_raster_or_npz(post_path_obj, "post_fire")
                 elif pre_desc.get("detected_format") in ("floga_s2_paired_patch", "similipal_s2_paired_patch"):
+                    post_path_obj = pre_path_obj
                     post_desc = pre_desc
                 if u_ref is not None:
-                    ref_desc = inspect_uploaded_raster_or_npz(save_uploaded_temp(u_ref), "reference_mask")
+                    ref_path_obj = save_uploaded_temp(u_ref)
+                    ref_desc = inspect_uploaded_raster_or_npz(ref_path_obj, "reference_mask")
                 if u_ter is not None:
                     ter_path = str(save_uploaded_temp(u_ter))
                 if u_hyb is not None:
@@ -402,7 +450,7 @@ elif page == "Upload & Live DL Inference":
 
                 ready_to_run = (
                     satellite_src.startswith("Sentinel-2")
-                    and bool(status["inference_python"])
+                    and backend_ok
                     and pre_desc is not None
                     and post_desc is not None
                     and (model_id != "wst_mtunet" or (ter_path is not None and hyb_path is not None))
@@ -412,28 +460,50 @@ elif page == "Upload & Live DL Inference":
     run_btn = st.button("▶ Run Frozen Model Inference", type="primary", disabled=not ready_to_run)
     if run_btn:
         try:
-            with st.spinner(f"Running real {MODEL_REGISTRY[model_id]['name']} (seed {seed}) inference via PyTorch worker..."):
-                res = run_real_dl_inference(
-                    model_id=model_id,
-                    seed=seed,
-                    pre_desc=pre_desc,
-                    post_desc=post_desc,
-                    reflectance_mode=reflectance_mode,
-                    allow_band_order_fallback=allow_fallback,
-                    threshold_override=threshold_override,
-                    terrain_path=ter_path,
-                    hybas_path=hyb_path,
-                    watershed_valid_path=wvm_path,
-                    ref_desc=ref_desc,
-                )
+            with st.spinner(f"Running real {MODEL_REGISTRY[model_id]['name']} (seed {seed}) inference via {'FastAPI API' if use_api_mode else 'local PyTorch worker'}..."):
+                if use_api_mode:
+                    res = run_api_dl_inference(
+                        api_url=get_backend_api_url(),
+                        token=get_backend_api_token(),
+                        model_id=model_id,
+                        seed=seed,
+                        pre_path=pre_path_obj,
+                        post_path=post_path_obj,
+                        reflectance_mode=reflectance_mode,
+                        allow_band_order_fallback=allow_fallback,
+                        threshold_override=threshold_override,
+                        terrain_path=ter_path,
+                        hybas_path=hyb_path,
+                        watershed_valid_path=wvm_path,
+                        ref_path=ref_path_obj,
+                    )
+                else:
+                    res = run_real_dl_inference(
+                        model_id=model_id,
+                        seed=seed,
+                        pre_desc=pre_desc,
+                        post_desc=post_desc,
+                        reflectance_mode=reflectance_mode,
+                        allow_band_order_fallback=allow_fallback,
+                        threshold_override=threshold_override,
+                        terrain_path=ter_path,
+                        hybas_path=hyb_path,
+                        watershed_valid_path=wvm_path,
+                        ref_desc=ref_desc,
+                    )
+                res["provenance_label"] = provenance_label
             st.session_state["last_dl_result"] = res
             st.success(f"Completed **{res['model_name']}** (seed {res['seed']}) on **`{res['device']}`** in **`{res['duration_sec']} s`**.")
         except Exception as exc:
+            st.session_state.pop("last_dl_result", None)
             st.error(f"Inference failed: {exc}")
 
     res = st.session_state.get("last_dl_result")
     if res:
         st.subheader("3. Real Inference Output & Evaluation")
+        prov = res.get("provenance_label", "UNVALIDATED / ZERO-SHOT")
+        badge_cls = "pyro-badge-ok" if "VALIDATED COHORT" in prov else "pyro-badge-warn"
+        st.markdown(f"<span class='{badge_cls}'>{prov}</span> &nbsp; <span class='pyro-sub'>Execution: <code>{res.get('execution_mode', 'local_subprocess')}</code></span>", unsafe_allow_html=True)
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             kpi_card("Predicted Burned Pixels", f"{res['burned_pixels']:,}", f"{res['burned_pct_of_valid']}% of {res['valid_pixels']:,} valid")

@@ -38,6 +38,7 @@ export default function App() {
   const refreshGlobal = useCallback(async () => {
     setError(null);
     try {
+      await api.health();
       const [ov, pr, md] = await Promise.all([api.overview(), api.listProjects(), api.models()]);
       setBackendOnline(true);
       setOverview(ov);

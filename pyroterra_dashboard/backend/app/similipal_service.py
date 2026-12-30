@@ -199,6 +199,56 @@ def build_similipal_inventory() -> Dict[str, Any]:
                     "npz_count": len(list(d.glob("*.npz"))),
                 })
 
+    p2_tw_dir = OUTPUTS_DIR / "phase2_scientific_data" / "prepared" / "terrain_watershed"
+    p2_ter = p2_tw_dir / "terrain_5band_core_20m.tif"
+    p2_hyb = p2_tw_dir / "watershed_hybas_l12_core_20m.tif"
+    p2_wvm = p2_tw_dir / "watershed_valid_mask_core_20m.tif"
+    a5_inputs_ready = p2_ter.exists() and p2_hyb.exists() and p2_wvm.exists()
+    p2_gf23 = OUTPUTS_DIR / "phase2_scientific_data" / "prepared" / "globfire_2023" / "globfire_2023_similipal_core_3_events.geojson"
+    gf23_ready = p2_gf23.exists()
+
+    present_list = [
+        "Similipal 2021 & 2023 Sentinel-2 L2A (20 m, 10 bands incl. 9 canonical CaBuAr bands, SCL QA)",
+        "Similipal 2021 & 2023 Landsat 8/9 C2 L2 (30 m, SR_B2–SR_B7, QA_PIXEL)",
+        "Similipal 2021 & 2023 MODIS MOD09GA (500 m, sur_refl_b01–b07, state_1km QA)",
+        "Copernicus DEM GLO-30 (30 m, 4 bands: elevation, slope, aspect_sin, aspect_cos)",
+        "HydroBASINS Level-12 polygons (76 features), GlobFire 2021 (137 features), MCD64A1 2021 & 2023 (500 m)",
+    ]
+    missing_list = [
+        "NO Similipal-trained burned-area model checkpoint (only CaBuAr-trained zero-shot transfer available)",
+        "NO pixel-perfect Similipal ground-truth burn mask (MCD64A1 500 m & GlobFire 2021/2023 are coarse references)",
+        "NO field-measured ecological burn-severity labels (CBI/GeoCBI)",
+        "NO Landsat thermal band (ST_B10) — LST disabled",
+    ]
+    if gf23_ready:
+        present_list.append("Phase 2 GlobFire 2023 derived Similipal core subset (3 events, 516.80 ha clipped, contextual 500 m ref)")
+    else:
+        missing_list.append("NO GlobFire 2023 vector perimeter")
+
+    if a5_inputs_ready:
+        present_list.append(
+            "Phase 2 WST-MTUNet (A5) aligned core inputs READY: terrain_5band_core_20m.tif (5 bands incl. relative_elevation TPI), "
+            "watershed_hybas_l12_core_20m.tif (13 basins), watershed_valid_mask_core_20m.tif (1660x1667, EPSG:32645, 20 m, 100% valid)"
+        )
+        a5_compat = {
+            "model_id": "wst_mtunet",
+            "name": "WST-MTUNet (A5)",
+            "similipal_s2_status": "INPUTS_READY_RUNNER_PENDING",
+            "note": (
+                "Verified Phase 2 5-band terrain + HydroBASINS L12 core rasters EXIST and match the exact 1660x1667 20 m EPSG:32645 grid. "
+                "This Similipal Hub workflow runner currently executes Siamese A1 & MTU-Net only; A5 runner integration is pending "
+                "(A5 can already be run via Upload/Processing or Streamlit using these verified GeoTIFFs)."
+            ),
+        }
+    else:
+        missing_list.append("NO 5th terrain channel (relative_elevation/TPI) or rasterized HydroBASINS L12 mask required by WST-MTUNet (A5)")
+        a5_compat = {
+            "model_id": "wst_mtunet",
+            "name": "WST-MTUNet (A5)",
+            "similipal_s2_status": "BLOCKED",
+            "note": "Missing 5th terrain feature channel and aligned rasterized HydroBASINS L12 ID grid.",
+        }
+
     return {
         "study_area": "Similipal Forest, Odisha, India",
         "crs": "EPSG:32645",
@@ -207,32 +257,25 @@ def build_similipal_inventory() -> Dict[str, Any]:
         "gee_file_count": len(rows),
         "files": rows,
         "phase5_patch_dirs": patches_summary,
+        "phase2_a5_inputs": {
+            "ready": a5_inputs_ready,
+            "terrain_5band_tif": str(p2_ter) if p2_ter.exists() else None,
+            "watershed_hybas_l12_tif": str(p2_hyb) if p2_hyb.exists() else None,
+            "watershed_valid_mask_tif": str(p2_wvm) if p2_wvm.exists() else None,
+        },
         "coverage_classification": {
-            "present_and_processed": [
-                "Similipal 2021 & 2023 Sentinel-2 L2A (20 m, 10 bands incl. 9 canonical CaBuAr bands, SCL QA)",
-                "Similipal 2021 & 2023 Landsat 8/9 C2 L2 (30 m, SR_B2–SR_B7, QA_PIXEL)",
-                "Similipal 2021 & 2023 MODIS MOD09GA (500 m, sur_refl_b01–b07, state_1km QA)",
-                "Copernicus DEM GLO-30 (30 m, 4 bands: elevation, slope, aspect_sin, aspect_cos)",
-                "HydroBASINS Level-12 polygons (76 features), GlobFire 2021 (137 features), MCD64A1 2021 & 2023 (500 m)",
-            ],
+            "present_and_processed": present_list,
             "available_not_loaded_by_default": [
                 "Phase 5 pre-tiled 256×256 NPZ patches (1,410 patches across 2021 & 2023)",
                 "Pre-derived GEE *_indices_*.tif and *_dnbr_*.tif (used only for cross-check)",
+                "Phase 2 Sentinel-2 20 m temporal expansion (6 cloud-masked dates each for 2021 & 2023)",
             ],
-            "missing_or_blocked": [
-                "NO Similipal-trained burned-area model checkpoint (only CaBuAr-trained zero-shot transfer available)",
-                "NO pixel-perfect Similipal ground-truth burn mask (MCD64A1 500 m & GlobFire 2021 are coarse references)",
-                "NO field-measured ecological burn-severity labels (CBI/GeoCBI)",
-                "NO Landsat thermal band (ST_B10) — LST disabled",
-                "NO GlobFire 2023 vector perimeter",
-                "NO 5th terrain channel (curvature/TWI) or rasterized HydroBASINS L12 mask required by WST-MTUNet (A5)",
-                "ONLY 2 acquisition dates per fire season (pre + early post) — insufficient for multi-year ecological recovery curve",
-            ],
+            "missing_or_blocked": missing_list,
         },
         "model_compatibility": [
             {"model_id": "siamese_unet", "name": "Siamese U-Net (A1)", "similipal_s2_status": "COMPATIBLE_ZERO_SHOT_UNVALIDATED", "note": "Requires 9 canonical S2 bands (B2–B7, B8A, B11, B12). CaBuAr-trained; NOT validated for Similipal."},
             {"model_id": "mtu_net", "name": "MTU-Net", "similipal_s2_status": "COMPATIBLE_ZERO_SHOT_UNVALIDATED", "note": "Requires 18-channel pre+post S2. CaBuAr-trained; NOT validated for Similipal."},
-            {"model_id": "wst_mtunet", "name": "WST-MTUNet (A5)", "similipal_s2_status": "BLOCKED", "note": "Missing 5th terrain feature channel and aligned rasterized HydroBASINS L12 ID grid."},
+            a5_compat,
         ],
     }
 

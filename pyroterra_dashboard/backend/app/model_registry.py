@@ -4,9 +4,9 @@ import hashlib
 from pathlib import Path
 from typing import Any, Dict, List
 
-from .config import CANONICAL_S2_9, V2_ROOT
+from .config import CANONICAL_S2_9, CHECKPOINTS_ROOT
 
-BASE_TR = V2_ROOT / "results" / "v29_model_training"
+BASE_TR = CHECKPOINTS_ROOT
 
 MODEL_REGISTRY: Dict[str, Dict[str, Any]] = {
     "mtu_net": {
