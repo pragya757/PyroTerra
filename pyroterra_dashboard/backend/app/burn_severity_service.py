@@ -716,11 +716,15 @@ def _generate_severity_pdf(summary: Dict[str, Any], out_dir: Path, pdf_path: Pat
     draw = ImageDraw.Draw(img)
     font = ImageFont.load_default()
 
+    from .brand_assets import paste_pyroterra_logo
+
     draw.rectangle([40, 36, W - 40, 146], fill=(22, 34, 28), outline=(255, 106, 26), width=2)
-    draw.text((64, 54), "PYROTERRA — MODULE 3: BURN SEVERITY ASSESSMENT REPORT", fill=(255, 180, 120), font=font)
-    draw.text((64, 78), f"Analysis: {summary['name']}  |  ID: {summary['id']}  |  Event: {summary['event_id']}", fill=(240, 244, 241), font=font)
-    draw.text((64, 100), f"Sensor: {summary['sensor_name']}  |  {summary['pre_date']} -> {summary['post_date']} ({summary['temporal_gap_days']} d)  |  CRS: {summary['grid']['crs']}", fill=(170, 190, 178), font=font)
-    draw.text((64, 122), f"Version: {PROCESSING_VERSION}  |  Threshold scheme: {summary['threshold_scheme']}  |  NO ground-truth severity validation", fill=(252, 211, 77), font=font)
+    logo_w = paste_pyroterra_logo(img, (58, 51), size_px=80)
+    tx = 58 + logo_w + 18 if logo_w else 64
+    draw.text((tx, 54), "PYROTERRA — MODULE 3: BURN SEVERITY ASSESSMENT REPORT", fill=(255, 180, 120), font=font)
+    draw.text((tx, 78), f"Analysis: {summary['name']}  |  ID: {summary['id']}  |  Event: {summary['event_id']}", fill=(240, 244, 241), font=font)
+    draw.text((tx, 100), f"Sensor: {summary['sensor_name']}  |  {summary['pre_date']} -> {summary['post_date']} ({summary['temporal_gap_days']} d)  |  CRS: {summary['grid']['crs']}", fill=(170, 190, 178), font=font)
+    draw.text((tx, 122), f"Version: {PROCESSING_VERSION}  |  Threshold scheme: {summary['threshold_scheme']}  |  NO ground-truth severity validation", fill=(252, 211, 77), font=font)
 
     y = 170
     lines = [

@@ -1,0 +1,243 @@
+{
+  "project_id": "sonic-platform-458519-a6",
+  "drive_folder": "PyroTerra_Similipal_Phase2_S2_Core20m",
+  "crs": "EPSG:32645",
+  "crs_transform": [
+    20.0,
+    0.0,
+    417260.0,
+    0.0,
+    -20.0,
+    2435260.0
+  ],
+  "utm_bounds": [
+    417260.0,
+    2401920.0,
+    450460.0,
+    2435260.0
+  ],
+  "expected_shape_wh": [
+    1660,
+    1667
+  ],
+  "submitted_utc": "2026-12-29T07:48:52.600489+00:00",
+  "total_tasks": 24,
+  "tasks": [
+    {
+      "task_id": "4TBLCSSNVRLI46JI7FOLFNRD",
+      "description": "similipal_2021_20210117_early_pre_s2_sr_20m",
+      "season": "similipal_2021",
+      "date": "2021-01-17",
+      "stage": "early_pre",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "E7ZSTJKFFTNV4SKQY6ZKMB6Z",
+      "description": "similipal_2021_20210117_early_pre_s2_scl_20m",
+      "season": "similipal_2021",
+      "date": "2021-01-17",
+      "stage": "early_pre",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "WB3CGJU4EF4PGAF3YZAEOYJI",
+      "description": "similipal_2021_20210201_pre_s2_sr_20m",
+      "season": "similipal_2021",
+      "date": "2021-02-01",
+      "stage": "pre",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "6O44NP4IBHAIIJR5FNABFTUR",
+      "description": "similipal_2021_20210201_pre_s2_scl_20m",
+      "season": "similipal_2021",
+      "date": "2021-02-01",
+      "stage": "pre",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "5ZSLN5GNB6BLSPQ7PA7LC6CQ",
+      "description": "similipal_2021_20210221_early_fire_s2_sr_20m",
+      "season": "similipal_2021",
+      "date": "2021-02-21",
+      "stage": "early_fire",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "YW742MUDUYMVYFAD45KN72MI",
+      "description": "similipal_2021_20210221_early_fire_s2_scl_20m",
+      "season": "similipal_2021",
+      "date": "2021-02-21",
+      "stage": "early_fire",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "QYY2CPZAWO2AWKUMTNLA5EG3",
+      "description": "similipal_2021_20210303_peak_fire_s2_sr_20m",
+      "season": "similipal_2021",
+      "date": "2021-03-03",
+      "stage": "peak_fire",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "GPFWBEH4RRERFDO7VTCKG24M",
+      "description": "similipal_2021_20210303_peak_fire_s2_scl_20m",
+      "season": "similipal_2021",
+      "date": "2021-03-03",
+      "stage": "peak_fire",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "26CUO7ODVJVGMSUVYJASTI4W",
+      "description": "similipal_2021_20210417_mid_post_s2_sr_20m",
+      "season": "similipal_2021",
+      "date": "2021-04-17",
+      "stage": "mid_post",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "ZT6TYMVNDSAHLWPYE5TCF36Z",
+      "description": "similipal_2021_20210417_mid_post_s2_scl_20m",
+      "season": "similipal_2021",
+      "date": "2021-04-17",
+      "stage": "mid_post",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "EFOKN4FQ5SR6FGXF5RBE7XCM",
+      "description": "similipal_2021_20210512_late_post_s2_sr_20m",
+      "season": "similipal_2021",
+      "date": "2021-05-12",
+      "stage": "late_post",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "ZROAVYFP6WOHMWNILQDHYNPX",
+      "description": "similipal_2021_20210512_late_post_s2_scl_20m",
+      "season": "similipal_2021",
+      "date": "2021-05-12",
+      "stage": "late_post",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "O6I6PI5MZG4NGUDTNZ342DN5",
+      "description": "similipal_2023_20230112_early_pre_s2_sr_20m",
+      "season": "similipal_2023",
+      "date": "2023-01-12",
+      "stage": "early_pre",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "XWKZGE66U47BAEOX366MGNPB",
+      "description": "similipal_2023_20230112_early_pre_s2_scl_20m",
+      "season": "similipal_2023",
+      "date": "2023-01-12",
+      "stage": "early_pre",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "R7H4ACBY2BFB4MT6DBGULJJO",
+      "description": "similipal_2023_20230211_late_pre_s2_sr_20m",
+      "season": "similipal_2023",
+      "date": "2023-02-11",
+      "stage": "late_pre",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "2Z75UZRBQCXTO7LHXJW5DFCZ",
+      "description": "similipal_2023_20230211_late_pre_s2_scl_20m",
+      "season": "similipal_2023",
+      "date": "2023-02-11",
+      "stage": "late_pre",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "WUZFLW3YY4GQQCCQ3LSFCBUH",
+      "description": "similipal_2023_20230221_early_fire_s2_sr_20m",
+      "season": "similipal_2023",
+      "date": "2023-02-21",
+      "stage": "early_fire",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "JMR3JAW5WUJ3E5YG75D6UAI4",
+      "description": "similipal_2023_20230221_early_fire_s2_scl_20m",
+      "season": "similipal_2023",
+      "date": "2023-02-21",
+      "stage": "early_fire",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "5TW22BCPDLW3EYE33KA7UEUQ",
+      "description": "similipal_2023_20230303_peak_fire_s2_sr_20m",
+      "season": "similipal_2023",
+      "date": "2023-03-03",
+      "stage": "peak_fire",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "CSWIIX5Q2ZEA3G55MSP3PF7W",
+      "description": "similipal_2023_20230303_peak_fire_s2_scl_20m",
+      "season": "similipal_2023",
+      "date": "2023-03-03",
+      "stage": "peak_fire",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "FVVSLDKRPPF3ADZBZERUNHUZ",
+      "description": "similipal_2023_20230412_mid_post_s2_sr_20m",
+      "season": "similipal_2023",
+      "date": "2023-04-12",
+      "stage": "mid_post",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "FZIB2KK5VNWSPURP2ED7V4MA",
+      "description": "similipal_2023_20230412_mid_post_s2_scl_20m",
+      "season": "similipal_2023",
+      "date": "2023-04-12",
+      "stage": "mid_post",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    },
+    {
+      "task_id": "C3AMJP7QTVMZR5V5OV7JKFUW",
+      "description": "similipal_2023_20230507_late_post_s2_sr_20m",
+      "season": "similipal_2023",
+      "date": "2023-05-07",
+      "stage": "late_post",
+      "kind": "SR_10band_uint16",
+      "state": "READY"
+    },
+    {
+      "task_id": "6LYFTY4Y2SXDG7UI2U7GQ7YE",
+      "description": "similipal_2023_20230507_late_post_s2_scl_20m",
+      "season": "similipal_2023",
+      "date": "2023-05-07",
+      "stage": "late_post",
+      "kind": "SCL_1band_uint8",
+      "state": "READY"
+    }
+  ]
+}

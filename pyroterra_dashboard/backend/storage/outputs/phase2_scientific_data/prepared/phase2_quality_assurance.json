@@ -1,0 +1,200 @@
+{
+  "phase": "Phase 2 Implementation \u2014 Scientific Data Preparation QA",
+  "date": "2026-12-29",
+  "s2_2021_2023_core_grids_identical": true,
+  "target_core_grid": {
+    "crs": "EPSG:32645",
+    "shape_hw": [
+      1667,
+      1660
+    ],
+    "res_m": [
+      20.0,
+      20.0
+    ],
+    "transform": [
+      20.0,
+      0.0,
+      417260.0,
+      0.0,
+      -20.0,
+      2435260.0
+    ]
+  },
+  "prepared_rasters_qa": {
+    "terrain_5band_core_20m.tif": {
+      "crs": "EPSG:32645",
+      "shape": [
+        1667,
+        1660
+      ],
+      "bands": 5,
+      "band_descriptions": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "relative_elevation"
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "nodata_pct": 0.0,
+      "exact_crs_match": true,
+      "exact_transform_match": true,
+      "exact_shape_match": true,
+      "exact_res_match": true,
+      "all_aligned_to_s2_20m": true,
+      "sha256": "4a1d0fa2e019cbbd2bef2480cb2ec95c18803a48a28ea8bc91f41ae467b54195",
+      "size_mb": 41.804
+    },
+    "watershed_hybas_l12_core_20m.tif": {
+      "crs": "EPSG:32645",
+      "shape": [
+        1667,
+        1660
+      ],
+      "bands": 1,
+      "band_descriptions": [
+        "HYBAS_ID"
+      ],
+      "dtype": "uint32",
+      "nodata": 0.0,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "nodata_pct": 0.0,
+      "exact_crs_match": true,
+      "exact_transform_match": true,
+      "exact_shape_match": true,
+      "exact_res_match": true,
+      "all_aligned_to_s2_20m": true,
+      "sha256": "1e5ba94d228c097f100e7c6c6d58ddf881d982f2ee22f358124e96c197e0dc53",
+      "size_mb": 0.053
+    },
+    "watershed_valid_mask_core_20m.tif": {
+      "crs": "EPSG:32645",
+      "shape": [
+        1667,
+        1660
+      ],
+      "bands": 1,
+      "band_descriptions": [
+        "watershed_valid_mask"
+      ],
+      "dtype": "uint8",
+      "nodata": null,
+      "res_m": [
+        20.0,
+        20.0
+      ],
+      "nodata_pct": 0.0,
+      "exact_crs_match": true,
+      "exact_transform_match": true,
+      "exact_shape_match": true,
+      "exact_res_match": true,
+      "all_aligned_to_s2_20m": true,
+      "sha256": "2192a15c10081daa091a8327649b255db137000388604bd8aaff1a05dbe4db11",
+      "size_mb": 0.015
+    }
+  },
+  "terrain_parity_vs_gee_dem": {
+    "slope_corr": 0.992946,
+    "aspect_sin_corr": 0.982887,
+    "aspect_cos_corr": 0.984275
+  },
+  "terrain_band_stats": {
+    "elevation": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": 114.5193,
+      "max": 1155.5157,
+      "mean": 746.4758,
+      "std": 191.7418
+    },
+    "slope": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": 0.14,
+      "max": 63.6232,
+      "mean": 12.7502,
+      "std": 7.2279
+    },
+    "aspect_sin": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.0104,
+      "std": 0.6816
+    },
+    "aspect_cos": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.0534,
+      "std": 0.681
+    },
+    "relative_elevation": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": -271.2126,
+      "max": 279.2268,
+      "mean": 0.8536,
+      "std": 47.8947
+    }
+  },
+  "aspect_norm_post_bilinear": {
+    "mean": 0.96055,
+    "p5": 0.80513,
+    "min": 0.00028
+  },
+  "hydrobasins_qa": {
+    "unique_basins_in_core": 13,
+    "source_polygons": 76,
+    "valid_pct": 100.0,
+    "overlap_px": 0,
+    "hybas_id_min": 4121004310,
+    "hybas_id_max": 4121542420
+  },
+  "s2_temporal_expansion_status": {
+    "total_planned_dates": 16,
+    "local_verified_dates": 4,
+    "pending_gee_auth_dates": 12,
+    "gee_credentials_present": false,
+    "est_core_storage_mb": 492,
+    "est_full_tile_storage_mb": 3060
+  },
+  "external_reference_status": {
+    "nasa_firms_viirs_375m": "PENDING_CREDENTIAL (FIRMS_MAP_KEY not set)",
+    "globfire_2023": "PENDING_DOWNLOAD_APPROVAL (~165 MB global GeoPackage from GWIS, CC BY 4.0; sandbox blocks outbound HTTPS)",
+    "gabam_30m_2021_2023": "PENDING_DOWNLOAD_APPROVAL (available on Zenodo 2014-2024 annual 30m packs; multi-GB global archives)"
+  },
+  "blinded_reference_frames_qa": {
+    "similipal_2021": {
+      "rows": 450,
+      "filled_labels": 0,
+      "has_model_pred_column": false,
+      "cal_rows": 225,
+      "eval_rows": 225,
+      "dual_review_20pct": 90,
+      "sha256": "2606133c9a55bdcc4ccac90f07834785e931fb19c4679f512f627f2b26a7e9d9"
+    },
+    "similipal_2023": {
+      "rows": 450,
+      "filled_labels": 0,
+      "has_model_pred_column": false,
+      "cal_rows": 225,
+      "eval_rows": 225,
+      "dual_review_20pct": 90,
+      "sha256": "97459ea63f75de567818eeadb14d1d72574d44fd44b7d745bc30efca1045eec4"
+    }
+  },
+  "original_similipal_hashes_unchanged": "22/22",
+  "overall_local_prep_passed": true
+}

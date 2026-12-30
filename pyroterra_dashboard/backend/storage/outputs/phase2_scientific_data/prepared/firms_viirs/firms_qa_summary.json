@@ -1,0 +1,92 @@
+{
+  "retrieved_utc": "2026-12-29T08:21:58.508710+00:00",
+  "products": [
+    "VIIRS_SNPP_SP",
+    "VIIRS_NOAA20_SP"
+  ],
+  "availability": {
+    "VIIRS_SNPP_SP": {
+      "data_id": "VIIRS_SNPP_SP",
+      "min_date": "2012-01-20",
+      "max_date": "2026-09-30"
+    },
+    "VIIRS_NOAA20_SP": {
+      "data_id": "VIIRS_NOAA20_SP",
+      "min_date": "2018-04-01",
+      "max_date": "2026-09-30"
+    }
+  },
+  "total_api_calls_executed": 97,
+  "outside_window_warnings": [],
+  "seasons": {
+    "similipal_2021": {
+      "raw_rows_total": 9424,
+      "exact_duplicates_removed": 0,
+      "deduped_rows_total": 9424,
+      "in_core_bbox_rows": 2417,
+      "outside_core_in_full_tile_rows": 7007,
+      "by_product": {
+        "VIIRS_SNPP_SP": 4922,
+        "VIIRS_NOAA20_SP": 4502
+      },
+      "by_confidence": {
+        "n": 7899,
+        "l": 1448,
+        "h": 77
+      },
+      "by_daynight": {
+        "D": 4405,
+        "N": 5019
+      },
+      "missing_key_fields": {},
+      "unique_acq_dates": 97,
+      "first_acq_date": "2021-01-18",
+      "last_acq_date": "2021-05-09",
+      "merged_csv": {
+        "name": "firms_viirs_sp_2021_merged.csv",
+        "size_bytes": 1502440,
+        "sha256": "ad710c0163e1c833d5701ea5ec8840c04c192559adca94f0109e45d717720c24"
+      },
+      "merged_geojson": {
+        "name": "firms_viirs_sp_2021_merged.geojson",
+        "size_bytes": 4763009,
+        "sha256": "52fec87088dbc6fb7230cd919f73bdfd6bd3637225e60fd12e3546af67a59ebe"
+      }
+    },
+    "similipal_2023": {
+      "raw_rows_total": 4643,
+      "exact_duplicates_removed": 0,
+      "deduped_rows_total": 4643,
+      "in_core_bbox_rows": 707,
+      "outside_core_in_full_tile_rows": 3936,
+      "by_product": {
+        "VIIRS_NOAA20_SP": 2488,
+        "VIIRS_SNPP_SP": 2155
+      },
+      "by_confidence": {
+        "n": 4002,
+        "l": 614,
+        "h": 27
+      },
+      "by_daynight": {
+        "D": 2234,
+        "N": 2409
+      },
+      "missing_key_fields": {},
+      "unique_acq_dates": 91,
+      "first_acq_date": "2023-01-12",
+      "last_acq_date": "2023-05-03",
+      "merged_csv": {
+        "name": "firms_viirs_sp_2023_merged.csv",
+        "size_bytes": 741813,
+        "sha256": "47a90e0811941d11348f8d8496ddb0c9eed99b4226dd71a674ad34337f2fa67c"
+      },
+      "merged_geojson": {
+        "name": "firms_viirs_sp_2023_merged.geojson",
+        "size_bytes": 2348154,
+        "sha256": "3feeda98a58ec402a33c68e25a33c868445e0de043168406796f313bc126ddd6"
+      }
+    }
+  },
+  "scientific_caveat": "FIRMS VIIRS 375 m detections are active-fire thermal-anomaly points ONLY \u2014 NOT 20 m burned-area masks or ground truth."
+}

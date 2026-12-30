@@ -113,6 +113,9 @@ export function SimilipalPage() {
     if (vectorLayer === "globfire" && !w?.urls?.globfire_geojson) {
       setVectorLayer("refined");
     }
+    if (!w?.urls?.[activeLayer]) {
+      setActiveLayer("severity_png");
+    }
   };
 
   const handleDelete = async (id: string) => {
@@ -340,36 +343,45 @@ export function SimilipalPage() {
             </div>
           ) : (
             <>
-              {/* KPI Strip */}
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-                <div className="pyro-card p-3">
-                  <div className="text-[10px] uppercase text-[#8fa197]">Zero-Shot Burned (S2)</div>
+              {/* Five-Category Scientific Distinction Strip */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="pyro-card border-[#ff561a]/35 p-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-[#ff9b70]">1. Zero-Shot Predicted</div>
                   <div className="mt-1 font-mono text-lg font-bold text-[#ff8e47]">{s.detection.burned_area_ha.toLocaleString()} ha</div>
-                  <div className="text-[10px] text-amber-300">{s.detection.model_id} s{s.detection.seed} · Unvalidated</div>
+                  <div className="font-mono text-[10px] text-[#c7d4cc]">{s.detection.burned_pixels.toLocaleString()} px · {s.detection.burned_pct_of_valid}% valid</div>
+                  <div className="mt-0.5 text-[10px] text-amber-300">{s.detection.model_id} s{s.detection.seed} · Unvalidated transfer</div>
                 </div>
-                <div className="pyro-card p-3">
-                  <div className="text-[10px] uppercase text-[#8fa197]">Refined Area (M1)</div>
+                <div className="pyro-card border-amber-400/30 p-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-amber-200">2. Refined Burned Area</div>
                   <div className="mt-1 font-mono text-lg font-bold text-white">{s.refinement.refined_burned_ha.toLocaleString()} ha</div>
-                  <div className="text-[10px] text-[#9eb0a5]">+{s.refinement.added_pixels} / −{s.refinement.removed_pixels} px</div>
+                  <div className="font-mono text-[10px] text-[#c7d4cc]">{s.refinement.refined_burned_pixels.toLocaleString()} px (net {(s.refinement.added_pixels - s.refinement.removed_pixels) >= 0 ? "+" : ""}{s.refinement.added_pixels - s.refinement.removed_pixels})</div>
+                  <div className="mt-0.5 text-[10px] text-[#9eb0a5]">+{s.refinement.added_pixels.toLocaleString()} / −{s.refinement.removed_pixels.toLocaleString()} px · M1 stats-only</div>
                 </div>
-                <div className="pyro-card p-3">
-                  <div className="text-[10px] uppercase text-[#8fa197]">Mean dNBR (S2)</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-orange-300">{s.severity_s2.mean_dnbr?.toFixed(4)}</div>
-                  <div className="text-[10px] text-[#9eb0a5]">High: {s.severity_s2.high_ha.toLocaleString()} ha (ref)</div>
-                </div>
-                <div className="pyro-card p-3">
-                  <div className="text-[10px] uppercase text-[#8fa197]">Mean dNDVI / dNDMI</div>
-                  <div className="mt-1 font-mono text-sm font-bold text-emerald-300">
-                    {s.vegetation_s2.mean_dndvi?.toFixed(3)} / {s.vegetation_s2.mean_dndmi?.toFixed(3)}
-                  </div>
-                  <div className="text-[10px] text-[#9eb0a5]">{s.dates.sentinel2[0]} → {s.dates.sentinel2[1]}</div>
-                </div>
-                <div className="pyro-card p-3">
-                  <div className="text-[10px] uppercase text-[#8fa197]">MCD64A1 Context</div>
+                <div className="pyro-card border-sky-400/30 p-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-sky-300">3. MCD64A1 Coarse Ref</div>
                   <div className="mt-1 font-mono text-lg font-bold text-sky-300">
                     IoU {s.detection.coarse_mcd64a1_comparison?.iou ?? "—"}
                   </div>
-                  <div className="text-[10px] text-[#9eb0a5]">500 m context ONLY</div>
+                  <div className="font-mono text-[10px] text-[#c7d4cc]">
+                    {s.detection.coarse_mcd64a1_comparison?.mcd64a1_burned_px_in_core != null
+                      ? `${(s.detection.coarse_mcd64a1_comparison.mcd64a1_burned_px_in_core * 0.04).toLocaleString(undefined, { maximumFractionDigits: 1 })} ha (${s.detection.coarse_mcd64a1_comparison.mcd64a1_burned_px_in_core.toLocaleString()} px)`
+                      : "500 m grid"}
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-sky-200/80">500 m context ONLY · NOT truth</div>
+                </div>
+                <div className="pyro-card border-orange-400/30 p-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-orange-200">4. Spectral Severity</div>
+                  <div className="mt-1 font-mono text-lg font-bold text-orange-300">dNBR {s.severity_s2.mean_dnbr?.toFixed(4)}</div>
+                  <div className="font-mono text-[10px] text-[#c7d4cc]">
+                    High: {s.severity_s2.high_ha.toLocaleString()} ha · Mod: {s.severity_s2.mod_ha.toLocaleString()} ha
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-amber-200/85">USGS dNBR ref ONLY · NOT CBI</div>
+                </div>
+                <div className="pyro-card border-rose-500/40 bg-rose-950/20 p-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wide text-rose-300">5. Independently Validated</div>
+                  <div className="mt-1 font-mono text-lg font-bold text-rose-300">UNAVAILABLE</div>
+                  <div className="text-[10px] text-rose-100/85">No field CBI or ≤20 m burn mask</div>
+                  <div className="mt-0.5 text-[10px] text-[#9eb0a5]">Veg: dNDVI {s.vegetation_s2.mean_dndvi?.toFixed(3)} · dNDMI {s.vegetation_s2.mean_dndmi?.toFixed(3)}</div>
                 </div>
               </div>
 
@@ -471,8 +483,8 @@ export function SimilipalPage() {
                 </div>
               )}
 
-              {/* Charts */}
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {/* Charts (keyed by active.id so no prior-season state persists) */}
+              <div key={active.id} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="pyro-card space-y-2 p-4">
                   <h3 className="text-xs font-semibold text-white">S2 Severity-Class Area (ha, USGS Ref Thresholds)</h3>
                   <div className="h-[230px]">
@@ -540,25 +552,35 @@ export function SimilipalPage() {
               </div>
 
               {/* Downloads */}
-              <div className="flex flex-wrap gap-2">
-                {([
-                  ["report_pdf", "Final Assessment PDF", FileText],
-                  ["assessment_csv", "Summary CSV", FileSpreadsheet],
-                  ["assessment_json", "Manifest JSON", FileJson],
-                  ["pred_mask_tif", "Zero-Shot Pred GeoTIFF", Download],
-                  ["refined_mask_tif", "Refined Mask GeoTIFF", Download],
-                  ["refined_polygons_geojson", "Refined GeoJSON", Download],
-                  ["dnbr_tif", "dNBR GeoTIFF", Download],
-                  ["dndvi_tif", "dNDVI GeoTIFF", Download],
-                  ["dndmi_tif", "dNDMI GeoTIFF", Download],
-                  ["severity_classes_tif", "Severity Classes GeoTIFF", Download],
-                ] as const).map(([k, lbl, Icon]) =>
-                  active.urls?.[k] ? (
-                    <a key={k} href={api.assetUrl(active.urls[k])} download className="inline-flex items-center gap-1.5 rounded-lg border border-[#94ad9e]/30 bg-[#0b110e] px-3 py-1.5 text-xs text-[#d5dfd9] hover:border-[#ff6a1a]/60 hover:text-white">
-                      <Icon className="h-3.5 w-3.5 text-[#ff8e47]" /> {lbl}
-                    </a>
-                  ) : null
-                )}
+              <div className="space-y-2 rounded-xl border border-[#94ad9e]/20 bg-[#0b110e] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="font-semibold text-white">
+                    Exports for Active Workflow: <code className="text-[#ff8e47]">{active.id}</code> ({s.season_id})
+                  </span>
+                  <span className="text-[10px] text-[#9eb0a5]">
+                    S2 {s.dates.sentinel2[0]} → {s.dates.sentinel2[1]} · Unvalidated zero-shot &amp; spectral ref outputs
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {([
+                    ["report_pdf", "Final Assessment PDF", FileText],
+                    ["assessment_csv", "Summary CSV", FileSpreadsheet],
+                    ["assessment_json", "Manifest JSON", FileJson],
+                    ["pred_mask_tif", "Zero-Shot Pred GeoTIFF", Download],
+                    ["refined_mask_tif", "Refined Mask GeoTIFF", Download],
+                    ["refined_polygons_geojson", "Refined GeoJSON", Download],
+                    ["dnbr_tif", "dNBR GeoTIFF", Download],
+                    ["dndvi_tif", "dNDVI GeoTIFF", Download],
+                    ["dndmi_tif", "dNDMI GeoTIFF", Download],
+                    ["severity_classes_tif", "Severity Classes GeoTIFF", Download],
+                  ] as const).map(([k, lbl, Icon]) =>
+                    active.urls?.[k] ? (
+                      <a key={`${active.id}-${k}`} href={api.assetUrl(active.urls[k])} download className="inline-flex items-center gap-1.5 rounded-lg border border-[#94ad9e]/30 bg-[#090d0b] px-3 py-1.5 text-xs text-[#d5dfd9] hover:border-[#ff6a1a]/60 hover:text-white">
+                        <Icon className="h-3.5 w-3.5 text-[#ff8e47]" /> {lbl}
+                      </a>
+                    ) : null
+                  )}
+                </div>
               </div>
             </>
           )}

@@ -1,0 +1,230 @@
+{
+  "chunks_total": 96,
+  "http_200": 96,
+  "sha_intact": 96,
+  "empty_windows_count": 11,
+  "empty_windows": [
+    [
+      "similipal_2021",
+      "VIIRS_SNPP_SP",
+      "2021-05-02",
+      "2021-05-06",
+      5
+    ],
+    [
+      "similipal_2021",
+      "VIIRS_SNPP_SP",
+      "2021-05-12",
+      "2021-05-12",
+      1
+    ],
+    [
+      "similipal_2021",
+      "VIIRS_NOAA20_SP",
+      "2021-05-02",
+      "2021-05-06",
+      5
+    ],
+    [
+      "similipal_2021",
+      "VIIRS_NOAA20_SP",
+      "2021-05-07",
+      "2021-05-11",
+      5
+    ],
+    [
+      "similipal_2021",
+      "VIIRS_NOAA20_SP",
+      "2021-05-12",
+      "2021-05-12",
+      1
+    ],
+    [
+      "similipal_2023",
+      "VIIRS_SNPP_SP",
+      "2023-04-22",
+      "2023-04-26",
+      5
+    ],
+    [
+      "similipal_2023",
+      "VIIRS_SNPP_SP",
+      "2023-04-27",
+      "2023-05-01",
+      5
+    ],
+    [
+      "similipal_2023",
+      "VIIRS_SNPP_SP",
+      "2023-05-07",
+      "2023-05-07",
+      1
+    ],
+    [
+      "similipal_2023",
+      "VIIRS_NOAA20_SP",
+      "2023-03-18",
+      "2023-03-22",
+      5
+    ],
+    [
+      "similipal_2023",
+      "VIIRS_NOAA20_SP",
+      "2023-04-22",
+      "2023-04-26",
+      5
+    ],
+    [
+      "similipal_2023",
+      "VIIRS_NOAA20_SP",
+      "2023-05-07",
+      "2023-05-07",
+      1
+    ]
+  ],
+  "seasons": {
+    "similipal_2021": {
+      "raw_rows": 9424,
+      "exact_dups_removed": 0,
+      "deduped_rows": 9424,
+      "geojson_features": 9424,
+      "in_core": 2417,
+      "outside_core": 7007,
+      "bad_core_tag": 0,
+      "bad_coords": 0,
+      "by_product": {
+        "VIIRS_SNPP_SP": 4922,
+        "VIIRS_NOAA20_SP": 4502
+      },
+      "by_satellite": {
+        "N": 4922,
+        "N20": 4502
+      },
+      "by_confidence": {
+        "n": 7899,
+        "l": 1448,
+        "h": 77
+      },
+      "by_daynight": {
+        "D": 4405,
+        "N": 5019
+      },
+      "by_type": {
+        "0": 9424
+      },
+      "by_version": {
+        "2": 9424
+      },
+      "by_month": {
+        "2021-01": 47,
+        "2021-02": 1018,
+        "2021-03": 7938,
+        "2021-04": 420,
+        "2021-05": 1
+      },
+      "missing_fields": {},
+      "within_product_dups": 0,
+      "cross_sat_co_detections_500m": 2133,
+      "cross_sat_exact_coord": 0,
+      "top_5_days": [
+        [
+          "2021-03-06",
+          1758
+        ],
+        [
+          "2021-03-07",
+          1440
+        ],
+        [
+          "2021-03-05",
+          752
+        ],
+        [
+          "2021-03-08",
+          713
+        ],
+        [
+          "2021-03-09",
+          421
+        ]
+      ],
+      "unique_acq_dates": 97,
+      "snpp_unique_dates": 88,
+      "noaa20_unique_dates": 83,
+      "merged_csv_sha256": "ad710c0163e1c833d5701ea5ec8840c04c192559adca94f0109e45d717720c24",
+      "merged_geojson_sha256": "52fec87088dbc6fb7230cd919f73bdfd6bd3637225e60fd12e3546af67a59ebe"
+    },
+    "similipal_2023": {
+      "raw_rows": 4643,
+      "exact_dups_removed": 0,
+      "deduped_rows": 4643,
+      "geojson_features": 4643,
+      "in_core": 707,
+      "outside_core": 3936,
+      "bad_core_tag": 0,
+      "bad_coords": 0,
+      "by_product": {
+        "VIIRS_NOAA20_SP": 2488,
+        "VIIRS_SNPP_SP": 2155
+      },
+      "by_satellite": {
+        "N20": 2488,
+        "N": 2155
+      },
+      "by_confidence": {
+        "n": 4002,
+        "l": 614,
+        "h": 27
+      },
+      "by_daynight": {
+        "D": 2234,
+        "N": 2409
+      },
+      "by_type": {
+        "0": 4641,
+        "3": 2
+      },
+      "by_version": {
+        "2": 4643
+      },
+      "by_month": {
+        "2023-01": 64,
+        "2023-02": 687,
+        "2023-03": 3563,
+        "2023-04": 327,
+        "2023-05": 2
+      },
+      "missing_fields": {},
+      "within_product_dups": 0,
+      "cross_sat_co_detections_500m": 811,
+      "cross_sat_exact_coord": 0,
+      "top_5_days": [
+        [
+          "2023-03-05",
+          673
+        ],
+        [
+          "2023-03-04",
+          609
+        ],
+        [
+          "2023-03-06",
+          451
+        ],
+        [
+          "2023-03-03",
+          318
+        ],
+        [
+          "2023-03-08",
+          234
+        ]
+      ],
+      "unique_acq_dates": 91,
+      "snpp_unique_dates": 75,
+      "noaa20_unique_dates": 80,
+      "merged_csv_sha256": "47a90e0811941d11348f8d8496ddb0c9eed99b4226dd71a674ad34337f2fa67c",
+      "merged_geojson_sha256": "3feeda98a58ec402a33c68e25a33c868445e0de043168406796f313bc126ddd6"
+    }
+  }
+}

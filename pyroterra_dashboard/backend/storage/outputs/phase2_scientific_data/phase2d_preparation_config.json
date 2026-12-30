@@ -1,0 +1,90 @@
+{
+  "config_version": "phase2d_v1.0",
+  "status": "PLAN_ONLY_NOT_EXECUTED",
+  "created_date": "2026-12-29",
+  "target_grid": {
+    "crs": "EPSG:32645",
+    "full_tile_bounds_utm": [390000.0, 2371500.0, 475500.0, 2461500.0],
+    "core_bbox_wgs84": [86.20, 21.72, 86.52, 22.02],
+    "s2_resolution_m": 20.0,
+    "landsat_resolution_m": 30.0,
+    "modis_resolution_m": 500.0,
+    "dem_native_resolution_m": 30.0
+  },
+  "output_root_when_approved": "datasets/similipal_harmonized_v1",
+  "protected_read_only_paths": [
+    "datasets/similipal_gee",
+    "datasets/phase5_patches",
+    "wildfire_v2/configs/cabuar_harmonized_v1_norm_stats.json",
+    "wildfire_v2/configs/cabuar_terrain_norm_stats.json",
+    "wildfire_v2/results/v29_model_training"
+  ],
+  "radiometric_rules": {
+    "sentinel2_l2a_existing_gee": {
+      "scale": "DN / 10000.0",
+      "pb0400_0500_offset_present": false,
+      "canonical_9_bands": ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"],
+      "header_aliases": {"B2": "B02", "B3": "B03", "B4": "B04", "B5": "B05", "B6": "B06", "B7": "B07"},
+      "scl_exclude_classes": [0, 1, 3, 8, 9, 10, 11],
+      "nodata_uint16": 65535
+    },
+    "landsat_8_9_existing_gee": {
+      "bands": ["SR_B2", "SR_B3", "SR_B4", "SR_B5", "SR_B6", "SR_B7"],
+      "scale_existing_export": "DN / 10000.0",
+      "qa_pixel_exclude_bits": [0, 1, 2, 3, 4, 5],
+      "thermal_st_b10_available": false
+    },
+    "modis_mod09ga_existing_gee": {
+      "bands": ["sur_refl_b01", "sur_refl_b02", "sur_refl_b03", "sur_refl_b04", "sur_refl_b05", "sur_refl_b06", "sur_refl_b07"],
+      "scale_existing_export": "DN / 10000.0",
+      "state_1km_cloud_bits": [0, 1],
+      "state_1km_shadow_bit": 2,
+      "state_1km_internal_cloud_bit": 10
+    }
+  },
+  "terrain_and_watershed_prep": {
+    "dem_source": "datasets/similipal_gee/ancillary/copernicus_dem_glo30_2024_similipal_30m.tif",
+    "terrain_bands_out": ["elevation", "slope", "aspect_sin", "aspect_cos", "relative_elevation"],
+    "slope_aspect_method": "Horn_1981_downslope_atan2_neg_dzdx_pos_dzdy",
+    "tpi_formula_ref": "wildfire_v2/preprocessing/v23_terrain_pipeline.py::_compute_local_terrain_bands",
+    "tpi_radius_px_at_30m": 33,
+    "tpi_radius_m": 990.0,
+    "compute_tpi_on_full_tile_before_clip": true,
+    "resample_to_s2_20m_method": "bilinear",
+    "normalization_stats_ref": "wildfire_v2/configs/cabuar_terrain_norm_stats.json",
+    "aspect_trig_zscored": false,
+    "hydrobasins_source": "datasets/similipal_gee/ancillary/hydrobasins_l12_similipal.geojson",
+    "hybas_id_field": "HYBAS_ID",
+    "hybas_raster_dtype": "uint32",
+    "hybas_id_normalized": false,
+    "watershed_valid_rule": "hybas_id > 0"
+  },
+  "recommended_s2_timeseries_8dates": {
+    "similipal_2021": [
+      {"date": "2021-01-17", "stage": "early_pre", "status": "to_export"},
+      {"date": "2021-02-01", "stage": "pre", "status": "to_export"},
+      {"date": "2021-02-06", "stage": "fire_onset", "status": "local"},
+      {"date": "2021-02-21", "stage": "early_fire", "status": "to_export"},
+      {"date": "2021-03-03", "stage": "peak_fire", "status": "to_export"},
+      {"date": "2021-03-28", "stage": "early_post", "status": "local"},
+      {"date": "2021-04-17", "stage": "mid_post", "status": "to_export"},
+      {"date": "2021-05-12", "stage": "late_post", "status": "to_export"}
+    ],
+    "similipal_2023": [
+      {"date": "2023-01-12", "stage": "early_pre", "status": "to_export"},
+      {"date": "2023-01-27", "stage": "pre", "status": "local"},
+      {"date": "2023-02-11", "stage": "late_pre", "status": "to_export"},
+      {"date": "2023-02-21", "stage": "early_fire", "status": "to_export"},
+      {"date": "2023-03-03", "stage": "peak_fire", "status": "to_export"},
+      {"date": "2023-03-13", "stage": "early_post", "status": "local"},
+      {"date": "2023-04-12", "stage": "mid_post", "status": "to_export"},
+      {"date": "2023-05-07", "stage": "late_post", "status": "to_export"}
+    ]
+  },
+  "estimated_storage_mb": {
+    "local_5band_terrain_and_hybas_core_20m": 55,
+    "firms_viirs_modis_2021_2023_csv": 5,
+    "new_12_s2_dates_core_clipped_20m": 500,
+    "new_12_s2_dates_full_tile_20m": 3000
+  }
+}

@@ -621,11 +621,15 @@ def _generate_pdf_report(summary: Dict[str, Any], out_dir: Path, pdf_path: Path)
     draw = ImageDraw.Draw(img)
     font = ImageFont.load_default()
 
+    from .brand_assets import paste_pyroterra_logo
+
     y = 50
     draw.rectangle([40, 36, W - 40, 128], fill=(22, 34, 28), outline=(255, 106, 26), width=2)
-    draw.text((64, 54), "PYROTERRA — MULTI-TEMPORAL VEGETATION CHANGE REPORT", fill=(255, 180, 120), font=font)
-    draw.text((64, 78), f"Analysis: {summary['name']}  |  ID: {summary['id']}  |  Sensor: {summary['sensor_name']}", fill=(240, 244, 241), font=font)
-    draw.text((64, 100), f"Mode: {summary['assessment_type']}  |  CRS: {summary['grid']['crs']}  |  Dates: {len(summary['timeline'])}", fill=(170, 190, 178), font=font)
+    logo_w = paste_pyroterra_logo(img, (58, 49), size_px=66)
+    tx = 58 + logo_w + 18 if logo_w else 64
+    draw.text((tx, 54), "PYROTERRA — MULTI-TEMPORAL VEGETATION CHANGE REPORT", fill=(255, 180, 120), font=font)
+    draw.text((tx, 78), f"Analysis: {summary['name']}  |  ID: {summary['id']}  |  Sensor: {summary['sensor_name']}", fill=(240, 244, 241), font=font)
+    draw.text((tx, 100), f"Mode: {summary['assessment_type']}  |  CRS: {summary['grid']['crs']}  |  Dates: {len(summary['timeline'])}", fill=(170, 190, 178), font=font)
     y = 152
 
     lines = [

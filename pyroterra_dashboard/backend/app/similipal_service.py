@@ -318,11 +318,15 @@ def _generate_assessment_pdf(summary: Dict[str, Any], out_dir: Path, pdf_path: P
     draw = ImageDraw.Draw(img)
     font = ImageFont.load_default()
 
+    from .brand_assets import paste_pyroterra_logo
+
     draw.rectangle([40, 34, W - 40, 148], fill=(22, 34, 28), outline=(255, 106, 26), width=2)
-    draw.text((64, 52), "PYROTERRA — SIMILIPAL FOREST WILDFIRE IMPACT ASSESSMENT", fill=(255, 180, 120), font=font)
-    draw.text((64, 76), f"Workflow: {summary['name']}  |  ID: {summary['id']}  |  Season: {summary['season_id']}", fill=(240, 244, 241), font=font)
-    draw.text((64, 98), f"Study Area: Similipal, Odisha (EPSG:32645)  |  Core bbox: {summary['bbox_wgs84']}", fill=(170, 190, 178), font=font)
-    draw.text((64, 120), "CAVEAT: Zero-shot CaBuAr->Similipal detection & threshold severity are UNVALIDATED against field ground truth.", fill=(252, 211, 77), font=font)
+    logo_w = paste_pyroterra_logo(img, (58, 51), size_px=80)
+    tx = 58 + logo_w + 18 if logo_w else 64
+    draw.text((tx, 52), "PYROTERRA — SIMILIPAL FOREST WILDFIRE IMPACT ASSESSMENT", fill=(255, 180, 120), font=font)
+    draw.text((tx, 76), f"Workflow: {summary['name']}  |  ID: {summary['id']}  |  Season: {summary['season_id']}", fill=(240, 244, 241), font=font)
+    draw.text((tx, 98), f"Study Area: Similipal, Odisha (EPSG:32645)  |  Core bbox: {summary['bbox_wgs84']}", fill=(170, 190, 178), font=font)
+    draw.text((tx, 120), "CAVEAT: Zero-shot CaBuAr->Similipal detection & threshold severity are UNVALIDATED against field ground truth.", fill=(252, 211, 77), font=font)
 
     y = 172
     det = summary.get("detection") or {}

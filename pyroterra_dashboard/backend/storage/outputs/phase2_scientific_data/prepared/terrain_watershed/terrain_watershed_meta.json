@@ -1,0 +1,104 @@
+{
+  "duration_sec": 4.13,
+  "target_grid": {
+    "width": 1660,
+    "height": 1667,
+    "crs": "EPSG:32645",
+    "transform": [
+      20.0,
+      0.0,
+      417260.0,
+      0.0,
+      -20.0,
+      2435260.0
+    ],
+    "bounds_utm": [
+      417260.0,
+      2401920.0,
+      450460.0,
+      2435260.0
+    ]
+  },
+  "parity_vs_gee_dem": {
+    "slope_corr": 0.992946,
+    "aspect_sin_corr": 0.982887,
+    "aspect_cos_corr": 0.984275
+  },
+  "aspect_norm_post_bilinear": {
+    "mean": 0.96055,
+    "p5": 0.80513,
+    "min": 0.00028
+  },
+  "terrain_band_stats": {
+    "elevation": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": 114.5193,
+      "max": 1155.5157,
+      "mean": 746.4758,
+      "std": 191.7418
+    },
+    "slope": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": 0.14,
+      "max": 63.6232,
+      "mean": 12.7502,
+      "std": 7.2279
+    },
+    "aspect_sin": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.0104,
+      "std": 0.6816
+    },
+    "aspect_cos": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": -1.0,
+      "max": 1.0,
+      "mean": 0.0534,
+      "std": 0.681
+    },
+    "relative_elevation": {
+      "valid_px": 2767220,
+      "nodata_pct": 0.0,
+      "min": -271.2126,
+      "max": 279.2268,
+      "mean": 0.8536,
+      "std": 47.8947
+    }
+  },
+  "hydrobasins": {
+    "unique_basins_in_core": 13,
+    "source_polygons": 76,
+    "valid_pct": 100.0,
+    "overlap_px": 0,
+    "hybas_id_min": 4121004310,
+    "hybas_id_max": 4121542420
+  },
+  "files": {
+    "terrain_5band_core_20m.tif": {
+      "path": "pyroterra_dashboard/backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/terrain_5band_core_20m.tif",
+      "size_mb": 41.804,
+      "sha256": "4a1d0fa2e019cbbd2bef2480cb2ec95c18803a48a28ea8bc91f41ae467b54195"
+    },
+    "watershed_hybas_l12_core_20m.tif": {
+      "path": "pyroterra_dashboard/backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/watershed_hybas_l12_core_20m.tif",
+      "size_mb": 0.053,
+      "sha256": "1e5ba94d228c097f100e7c6c6d58ddf881d982f2ee22f358124e96c197e0dc53"
+    },
+    "watershed_valid_mask_core_20m.tif": {
+      "path": "pyroterra_dashboard/backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/watershed_valid_mask_core_20m.tif",
+      "size_mb": 0.015,
+      "sha256": "2192a15c10081daa091a8327649b255db137000388604bd8aaff1a05dbe4db11"
+    },
+    "qa_terrain_and_watershed_20m.png": {
+      "path": "pyroterra_dashboard/backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/qa_terrain_and_watershed_20m.png",
+      "size_mb": 2.533,
+      "sha256": "4be1991e85e7e100a1b5f03678a6ea784b412a228a6f28420a0577f94a4cb3dd"
+    }
+  }
+}

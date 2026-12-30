@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from "react";
 import {
   ChevronDown,
-  Flame,
   FolderKanban,
   Layers,
   Menu,
   ShieldCheck,
   X,
 } from "lucide-react";
+import { PyroTerraLogo } from "./PyroTerraLogo";
 import type { NavItem, PageId, ProjectSummary } from "../types/pyroterra";
 
 export const WORKSPACE_NAV_ITEMS: NavItem[] = [
@@ -66,19 +66,9 @@ export function AppShell({
           <button
             type="button"
             onClick={() => go("overview")}
-            className="flex shrink-0 items-center gap-2.5 rounded-lg py-1 pr-2 text-left"
+            className="flex shrink-0 items-center rounded-lg py-1 pr-2 text-left"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ff6a1a]/45 bg-[#ff6a1a]/15 text-[#ff8e47]">
-              <Flame className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-[15px] font-bold tracking-tight text-white">
-                Pyro<span className="text-[#ff7a2f]">Terra</span>
-              </span>
-              <span className="text-[10px] font-medium tracking-wider text-[#8fa197] uppercase">
-                Full-Stack Geospatial
-              </span>
-            </span>
+            <PyroTerraLogo variant="full" size="md" subtitle="Full-Stack Geospatial" />
           </button>
 
           {/* Desktop nav */}
@@ -214,7 +204,10 @@ export function AppShell({
 
       <footer className="mt-8 border-t border-[#94ad9e]/15 bg-[#080c0a]/85">
         <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-2 px-4 py-3 text-[11px] text-[#7e8d85] sm:flex-row sm:items-center lg:px-6">
-          <span>PyroTerra Milestone 2 — Local Full-Stack Geospatial Platform (No API Key Required)</span>
+          <span className="inline-flex items-center gap-2">
+            <PyroTerraLogo variant="icon" size="xs" decorative />
+            <span>PyroTerra Milestone 2 — Local Full-Stack Geospatial Platform (No API Key Required)</span>
+          </span>
           <span>Frozen research code &amp; Stage 1 checkpoints remain read-only &amp; untouched</span>
         </div>
       </footer>

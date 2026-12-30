@@ -1,0 +1,280 @@
+{
+  "products": [
+    "VIIRS_SNPP_SP",
+    "VIIRS_NOAA20_SP"
+  ],
+  "full_bbox_wsen": [
+    85.93244,
+    21.44255,
+    86.76355,
+    22.25887
+  ],
+  "core_bbox_wsen": [
+    86.19832,
+    21.71883,
+    86.521,
+    22.02128
+  ],
+  "max_day_range": 5,
+  "date_window_semantics": "DATE is inclusive UTC start date; DAY_RANGE (1..5) spans [DATE, DATE + DAY_RANGE - 1]",
+  "seasons": {
+    "similipal_2021": {
+      "start_date": "2021-01-17",
+      "end_date": "2021-05-12",
+      "days_inclusive": 116,
+      "window_count": 24,
+      "windows": [
+        {
+          "start_date": "2021-01-17",
+          "end_date": "2021-01-21",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-01-22",
+          "end_date": "2021-01-26",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-01-27",
+          "end_date": "2021-01-31",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-02-01",
+          "end_date": "2021-02-05",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-02-06",
+          "end_date": "2021-02-10",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-02-11",
+          "end_date": "2021-02-15",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-02-16",
+          "end_date": "2021-02-20",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-02-21",
+          "end_date": "2021-02-25",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-02-26",
+          "end_date": "2021-03-02",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-03-03",
+          "end_date": "2021-03-07",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-03-08",
+          "end_date": "2021-03-12",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-03-13",
+          "end_date": "2021-03-17",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-03-18",
+          "end_date": "2021-03-22",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-03-23",
+          "end_date": "2021-03-27",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-03-28",
+          "end_date": "2021-04-01",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-04-02",
+          "end_date": "2021-04-06",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-04-07",
+          "end_date": "2021-04-11",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-04-12",
+          "end_date": "2021-04-16",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-04-17",
+          "end_date": "2021-04-21",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-04-22",
+          "end_date": "2021-04-26",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-04-27",
+          "end_date": "2021-05-01",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-05-02",
+          "end_date": "2021-05-06",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-05-07",
+          "end_date": "2021-05-11",
+          "day_range": 5
+        },
+        {
+          "start_date": "2021-05-12",
+          "end_date": "2021-05-12",
+          "day_range": 1
+        }
+      ]
+    },
+    "similipal_2023": {
+      "start_date": "2023-01-12",
+      "end_date": "2023-05-07",
+      "days_inclusive": 116,
+      "window_count": 24,
+      "windows": [
+        {
+          "start_date": "2023-01-12",
+          "end_date": "2023-01-16",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-01-17",
+          "end_date": "2023-01-21",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-01-22",
+          "end_date": "2023-01-26",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-01-27",
+          "end_date": "2023-01-31",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-02-01",
+          "end_date": "2023-02-05",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-02-06",
+          "end_date": "2023-02-10",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-02-11",
+          "end_date": "2023-02-15",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-02-16",
+          "end_date": "2023-02-20",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-02-21",
+          "end_date": "2023-02-25",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-02-26",
+          "end_date": "2023-03-02",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-03-03",
+          "end_date": "2023-03-07",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-03-08",
+          "end_date": "2023-03-12",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-03-13",
+          "end_date": "2023-03-17",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-03-18",
+          "end_date": "2023-03-22",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-03-23",
+          "end_date": "2023-03-27",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-03-28",
+          "end_date": "2023-04-01",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-04-02",
+          "end_date": "2023-04-06",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-04-07",
+          "end_date": "2023-04-11",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-04-12",
+          "end_date": "2023-04-16",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-04-17",
+          "end_date": "2023-04-21",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-04-22",
+          "end_date": "2023-04-26",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-04-27",
+          "end_date": "2023-05-01",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-05-02",
+          "end_date": "2023-05-06",
+          "day_range": 5
+        },
+        {
+          "start_date": "2023-05-07",
+          "end_date": "2023-05-07",
+          "day_range": 1
+        }
+      ]
+    }
+  },
+  "total_area_calls": 96,
+  "total_calls_with_availability_check": 97
+}

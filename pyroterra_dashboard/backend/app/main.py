@@ -1043,7 +1043,7 @@ def api_similipal_asset(wf_id: str, asset_key: str):
         else ("application/geo+json" if ext == ".geojson"
         else "application/json"))))
     )
-    return FileResponse(p, media_type=mt, filename=p.name)
+    return FileResponse(p, media_type=mt, filename=f"{wf_id}_{p.name}")
 
 
 @app.delete("/api/v1/similipal/workflows/{wf_id}")

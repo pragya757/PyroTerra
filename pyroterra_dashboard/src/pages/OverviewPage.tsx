@@ -1,4 +1,5 @@
 import { Activity, Cpu, Database, FolderKanban, MapPin, ShieldCheck, UploadCloud } from "lucide-react";
+import { PyroTerraLogo } from "../components/PyroTerraLogo";
 import type { OverviewResponse, PageId } from "../types/pyroterra";
 
 interface OverviewPageProps {
@@ -23,9 +24,12 @@ export function OverviewPage({ overview, backendOnline, error, onRetry, onNaviga
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               No API Key Required · Local Full-Stack Backend
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Pyro<span className="text-[#ff7a2f]">Terra</span> Geospatial Wildfire Platform
-            </h1>
+            <div className="flex items-center gap-3">
+              <PyroTerraLogo variant="icon" size="lg" decorative />
+              <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Pyro<span className="text-[#ff7a2f]">Terra</span> Geospatial Wildfire Platform
+              </h1>
+            </div>
             <p className="mt-1 max-w-3xl text-sm text-[#a6b4ac]">
               Select a geographical study area, upload georeferenced Sentinel-2 imagery, preprocess &amp; align rasters, run frozen PyTorch checkpoints (<strong className="text-[#e4ece7]">MTU-Net</strong>, <strong className="text-[#e4ece7]">Siamese U-Net</strong>, <strong className="text-[#e4ece7]">WST-MTUNet</strong>), inspect real map outputs, and export GeoTIFF/GeoJSON/CSV reports.
             </p>

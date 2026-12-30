@@ -12,6 +12,43 @@ backend/storage/uploads/
 backend/storage/processed/
 backend/storage/previews/
 backend/storage/outputs/
+# Allowlist ONLY lightweight Phase 2 scripts, docs, manifests & QA (no rasters, zips, raw chunks, or GeoJSONs)
+!backend/storage/outputs/
+backend/storage/outputs/*
+!backend/storage/outputs/phase2_scientific_data/
+backend/storage/outputs/phase2_scientific_data/*
+!backend/storage/outputs/phase2_scientific_data/*.md
+!backend/storage/outputs/phase2_scientific_data/*.json
+!backend/storage/outputs/phase2_scientific_data/*.csv
+!backend/storage/outputs/phase2_scientific_data/prepared/
+backend/storage/outputs/phase2_scientific_data/prepared/*
+!backend/storage/outputs/phase2_scientific_data/prepared/*.md
+!backend/storage/outputs/phase2_scientific_data/prepared/*.json
+!backend/storage/outputs/phase2_scientific_data/prepared/*.csv
+!backend/storage/outputs/phase2_scientific_data/prepared/s2_temporal_expansion/
+backend/storage/outputs/phase2_scientific_data/prepared/s2_temporal_expansion/*
+!backend/storage/outputs/phase2_scientific_data/prepared/s2_temporal_expansion/*.py
+!backend/storage/outputs/phase2_scientific_data/prepared/s2_temporal_expansion/*.md
+!backend/storage/outputs/phase2_scientific_data/prepared/s2_temporal_expansion/*.json
+!backend/storage/outputs/phase2_scientific_data/prepared/s2_temporal_expansion/*.csv
+!backend/storage/outputs/phase2_scientific_data/prepared/firms_viirs/
+backend/storage/outputs/phase2_scientific_data/prepared/firms_viirs/*
+!backend/storage/outputs/phase2_scientific_data/prepared/firms_viirs/*.py
+!backend/storage/outputs/phase2_scientific_data/prepared/firms_viirs/*.md
+!backend/storage/outputs/phase2_scientific_data/prepared/firms_viirs/*.json
+!backend/storage/outputs/phase2_scientific_data/prepared/firms_viirs/raw_data_availability.csv
+!backend/storage/outputs/phase2_scientific_data/prepared/globfire_2023/
+backend/storage/outputs/phase2_scientific_data/prepared/globfire_2023/*
+!backend/storage/outputs/phase2_scientific_data/prepared/globfire_2023/*.py
+!backend/storage/outputs/phase2_scientific_data/prepared/globfire_2023/*.md
+!backend/storage/outputs/phase2_scientific_data/prepared/globfire_2023/*.json
+!backend/storage/outputs/phase2_scientific_data/prepared/reference_annotation/
+backend/storage/outputs/phase2_scientific_data/prepared/reference_annotation/*
+!backend/storage/outputs/phase2_scientific_data/prepared/reference_annotation/*.csv
+!backend/storage/outputs/phase2_scientific_data/prepared/reference_annotation/*.json
+!backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/
+backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/*
+!backend/storage/outputs/phase2_scientific_data/prepared/terrain_watershed/*.json
 backend/storage/reports/
 
 # Cached binary prediction arrays inside benchmark folder (keep CSV/JSON/MD/PNG reports)

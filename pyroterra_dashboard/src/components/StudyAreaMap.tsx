@@ -267,26 +267,35 @@ export function StudyAreaMap({
     src.setData({ type: "FeatureCollection", features });
   }, [vertices, ready]);
 
-  // Sync burned GeoJSON polygons URL
+  // Sync burned GeoJSON polygons URL (abort stale fetches and clear immediately on switch)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
     const src = map.getSource("pred-polygons") as maplibregl.GeoJSONSource | undefined;
     if (!src) return;
+    src.setData({ type: "FeatureCollection", features: [] });
     if (!burnedPolygonsGeoJsonUrl) {
-      src.setData({ type: "FeatureCollection", features: [] });
       return;
     }
-    fetch(burnedPolygonsGeoJsonUrl)
+    const controller = new AbortController();
+    let cancelled = false;
+    fetch(burnedPolygonsGeoJsonUrl, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((gj) => {
-        if (gj && map.getSource("pred-polygons")) {
-          (map.getSource("pred-polygons") as maplibregl.GeoJSONSource).setData(gj);
-        }
+        if (cancelled) return;
+        const target = map.getSource("pred-polygons") as maplibregl.GeoJSONSource | undefined;
+        if (!target) return;
+        target.setData(gj ?? { type: "FeatureCollection", features: [] });
       })
       .catch(() => {
-        // leave empty on failure
+        if (cancelled) return;
+        const target = map.getSource("pred-polygons") as maplibregl.GeoJSONSource | undefined;
+        if (target) target.setData({ type: "FeatureCollection", features: [] });
       });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, [burnedPolygonsGeoJsonUrl, ready]);
 
   // Reset manual layer checkboxes when switching workflows/seasons so stale state never leaks
