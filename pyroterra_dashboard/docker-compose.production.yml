@@ -1,0 +1,85 @@
+# PyroTerra Production Architecture (Reference Template — Docker Compose)
+# Separates lightweight Streamlit UI from 4-8 GB RAM FastAPI PyTorch CPU inference server.
+# Checkpoints (367.8 MB) & datasets are mounted read-only — NEVER baked into images.
+
+services:
+  inference-api:
+    build:
+      context: ..
+      dockerfile: pyroterra_dashboard/Dockerfile.inference
+    container_name: pyroterra-inference-api
+    env_file:
+      - .env
+    environment:
+      - PYROTERRA_STORAGE_DIR=/data/storage
+      - PYROTERRA_DATASETS_DIR=/data/datasets_ro
+      - PYROTERRA_CHECKPOINTS_DIR=/data/checkpoints_ro
+      - PYROTERRA_RESEARCH_PYTHON=/usr/local/bin/python
+      - PYROTERRA_MAX_CONCURRENT_INFERENCE=1
+    volumes:
+      - pyroterra_storage:/data/storage
+      - ${HOST_CHECKPOINTS_PATH:-/srv/pyroterra/checkpoints}:/data/checkpoints_ro:ro
+      - ${HOST_DATASETS_PATH:-/srv/pyroterra/datasets}:/data/datasets_ro:ro
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+          cpus: "4.0"
+        reservations:
+          memory: 4g
+    networks:
+      - pyroterra_internal
+    restart: unless-stopped
+
+  streamlit-ui:
+    build:
+      context: ..
+      dockerfile: pyroterra_dashboard/Dockerfile.streamlit
+    container_name: pyroterra-streamlit-ui
+    depends_on:
+      inference-api:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - PYROTERRA_STORAGE_DIR=/data/storage
+      - PYROTERRA_DATASETS_DIR=/data/datasets_ro
+      - PYROTERRA_CHECKPOINTS_DIR=/data/checkpoints_ro
+      - PYROTERRA_INFERENCE_API_URL=http://inference-api:8000
+    volumes:
+      - pyroterra_storage:/data/storage:ro
+      - ${HOST_DATASETS_PATH:-/srv/pyroterra/datasets}:/data/datasets_ro:ro
+    deploy:
+      resources:
+        limits:
+          memory: 1536m
+          cpus: "1.0"
+    networks:
+      - pyroterra_internal
+    restart: unless-stopped
+
+  reverse-proxy:
+    image: caddy:2-alpine
+    container_name: pyroterra-caddy
+    depends_on:
+      - streamlit-ui
+      - inference-api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - pyroterra_internal
+    restart: unless-stopped
+
+volumes:
+  pyroterra_storage:
+  caddy_data:
+  caddy_config:
+
+networks:
+  pyroterra_internal:
+    driver: bridge

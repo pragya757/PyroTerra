@@ -35,3 +35,16 @@ backend/.venv/bin/python backend/test_npz_e2e.py
 ## Storage & Git Policy
 - `backend/storage/pyroterra.db*`, `{uploads,processed,previews,outputs,reports}/`, `node_modules/`, `dist/`, `.venv/`, and binary `pred_cache/` are excluded by `.gitignore`.
 - Compact reproducibility reports (CSV/JSON/Markdown/PNG charts) under `backend/storage/benchmarks/` are versioned.
+
+## Streamlit Dashboard & Production Deployment
+
+An additive **Streamlit** interface (`streamlit_app.py`) reuses the existing Python backend modules and frozen PyTorch checkpoints (`MTU-Net`, `Siamese U-Net A1`, `WST-MTUNet A5`) without modifying React/Vite or FastAPI code:
+
+```bash
+cd wildfire_project/pyroterra_dashboard
+backend/.venv/bin/streamlit run streamlit_app.py --server.port 8501 --server.headless true
+```
+
+- **Streamlit Community Cloud:** Set **Main file path** to `pyroterra_dashboard/streamlit_app.py`, Python `3.11`/`3.12` (uses `requirements.txt`, `packages.txt`, and `.streamlit/config.toml`).
+- **Full live CPU inference (`2.3–2.6 GB` measured peak RSS):** Requires a `4–8 GB` RAM host (e.g., Docker VM or Hugging Face Spaces). See [`STREAMLIT_DEPLOYMENT.md`](STREAMLIT_DEPLOYMENT.md), `docker-compose.production.yml`, `Dockerfile.inference`, `Dockerfile.streamlit`, `Caddyfile`, and `env.deployment.example`.
+- **Portable DB migration (non-destructive copy):** `python migrate_db_paths.py --dry-run` / `--output <copy.db>`.

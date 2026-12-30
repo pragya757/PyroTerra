@@ -1,0 +1,36 @@
+# PyroTerra Streamlit Frontend Container (Production Template)
+# Lightweight UI container (~1 GB RAM). Connects to separate inference-api service (4-8 GB RAM).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gdal-bin libgdal-dev libproj-dev proj-bin libgeos-dev curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app/wildfire_project
+
+# Install Streamlit UI + geospatial preview deps (CPU torch omitted when calling remote inference API)
+RUN pip install --upgrade pip \
+ && pip install \
+      "streamlit>=1.41.0" "folium>=0.18.0" "streamlit-folium>=0.23.0" \
+      "plotly>=5.24.0" "pandas>=2.2.0" "numpy>=2.0.0" "pillow>=11.0.0" \
+      "rasterio>=1.4.0" "pyproj>=3.7.0" "shapely>=2.0.0" "httpx>=0.27.0" "pydantic>=2.9.0"
+
+COPY pyroterra_dashboard/streamlit_app.py pyroterra_dashboard/streamlit_utils.py pyroterra_dashboard/portable_paths.py ./pyroterra_dashboard/
+COPY pyroterra_dashboard/.streamlit ./pyroterra_dashboard/.streamlit
+COPY pyroterra_dashboard/public/brand ./pyroterra_dashboard/public/brand
+COPY pyroterra_dashboard/backend/app ./pyroterra_dashboard/backend/app
+
+RUN useradd --create-home --uid 10002 streamlit \
+ && mkdir -p /data/storage /data/datasets_ro \
+ && chown -R streamlit:streamlit /app /data/storage
+USER streamlit
+
+EXPOSE 8501
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8501/_stcore/health || exit 1
+
+CMD ["streamlit", "run", "pyroterra_dashboard/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]

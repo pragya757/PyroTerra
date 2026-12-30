@@ -1,0 +1,19 @@
+# PyroTerra Streamlit Dashboard — Deployment Dependencies
+# NOTE: backend/requirements.txt is preserved untouched for the FastAPI server.
+# For Streamlit Community Cloud (CPU-only, ~1 GB RAM), PyTorch CPU wheel is used.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.41.0
+folium>=0.18.0
+streamlit-folium>=0.23.0
+plotly>=5.24.0
+pandas>=2.2.0
+numpy>=2.0.0
+pillow>=11.0.0
+rasterio>=1.4.0
+pyproj>=3.7.0
+shapely>=2.0.0
+matplotlib>=3.9.0
+httpx>=0.27.0
+pydantic>=2.9.0
+torch>=2.5.0

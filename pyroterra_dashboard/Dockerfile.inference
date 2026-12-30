@@ -1,0 +1,50 @@
+# PyroTerra FastAPI + PyTorch CPU Inference Backend (Production Template)
+# Requires 4-8 GB RAM host (measured single 512x512 CPU inference peak RSS: 2.31-2.59 GB).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+# Native geospatial libs required by rasterio, pyproj, shapely
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gdal-bin libgdal-dev libproj-dev proj-bin libgeos-dev curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app/wildfire_project
+
+# Install Python deps + CPU-only PyTorch into a single unified interpreter
+COPY pyroterra_dashboard/backend/requirements.txt /tmp/backend_req.txt
+RUN pip install --upgrade pip \
+ && pip install --extra-index-url https://download.pytorch.org/whl/cpu torch>=2.5.0 \
+ && pip install -r /tmp/backend_req.txt \
+ && rm /tmp/backend_req.txt
+
+# Copy only code & small configs (NEVER bake 15 GB datasets or 368 MB checkpoints into image!)
+COPY pyroterra_dashboard/backend/app ./pyroterra_dashboard/backend/app
+COPY pyroterra_dashboard/portable_paths.py ./pyroterra_dashboard/portable_paths.py
+COPY pyroterra_dashboard/public/brand ./pyroterra_dashboard/public/brand
+COPY wildfire_v2/models ./wildfire_v2/models
+COPY wildfire_v2/evaluation ./wildfire_v2/evaluation
+COPY wildfire_v2/preprocessing ./wildfire_v2/preprocessing
+COPY wildfire_v2/training ./wildfire_v2/training
+COPY wildfire_v2/configs ./wildfire_v2/configs
+
+# Non-root runtime user
+RUN useradd --create-home --uid 10001 pyroterra \
+ && mkdir -p /data/storage /data/checkpoints_ro /data/datasets_ro \
+ && chown -R pyroterra:pyroterra /app /data/storage
+USER pyroterra
+
+ENV PYROTERRA_PROJECT_ROOT=/app/wildfire_project \
+    PYROTERRA_STORAGE_DIR=/data/storage \
+    PYROTERRA_DATASETS_DIR=/data/datasets_ro \
+    PYROTERRA_CHECKPOINTS_DIR=/data/checkpoints_ro \
+    PYROTERRA_RESEARCH_PYTHON=/usr/local/bin/python
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8000/api/v1/health || exit 1
+
+# Single worker avoids SQLite WAL write contention and bounds PyTorch RAM to 1 concurrent model
+CMD ["uvicorn", "app.main:app", "--app-dir", "pyroterra_dashboard/backend", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
