@@ -1,5 +1,3 @@
-gdal-bin
-libgdal-dev
-libproj-dev
-proj-bin
-libgeos-dev
+# No system GDAL/PROJ/GEOS packages are required for the Torch-free, GDAL-free
+# Streamlit Community Cloud public research demo mode (PYROTERRA_DEMO_MODE=true).
+# Live GeoTIFF/rasterio & PyTorch inference apt deps live in Dockerfile.inference / Dockerfile.streamlit.

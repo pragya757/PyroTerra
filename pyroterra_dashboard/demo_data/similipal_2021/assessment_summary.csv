@@ -1,0 +1,16 @@
+section,metric,value
+detection,model,siamese_unet_s42_zero_shot
+detection,burned_pixels,166673
+detection,burned_area_ha,6666.92
+detection,mcd64a1_coarse_iou,0.066
+refinement,original_px,166673
+refinement,refined_px,167483
+refinement,retained_px,166148
+refinement,removed_px,525
+refinement,added_px,1335
+severity_s2,mean_dnbr,0.136
+severity_s2,low_ha,44029.8
+severity_s2,mod_ha,15577.48
+severity_s2,high_ha,56.68
+vegetation_s2,mean_dndvi,-0.12349
+vegetation_s2,mean_dndmi,-0.08219

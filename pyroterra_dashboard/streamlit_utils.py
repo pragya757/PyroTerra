@@ -23,58 +23,33 @@ import httpx
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-import rasterio
 from PIL import Image
-from rasterio.warp import transform_bounds
 
 DASHBOARD_DIR = Path(__file__).resolve().parent
 BACKEND_DIR = DASHBOARD_DIR / "backend"
 PROJECT_ROOT = DASHBOARD_DIR.parent
+DEMO_DATA_DIR = DASHBOARD_DIR / "demo_data"
+DEMO_METADATA_PATH = DEMO_DATA_DIR / "demo_metadata.json"
 
 for _p in (str(BACKEND_DIR), str(PROJECT_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from app.config import (  # noqa: E402
-    BENCHMARKS_DIR,
-    CANONICAL_S2_9,
-    OUTPUTS_DIR,
-    RESEARCH_PYTHON,
-    SPEC_NORM_PATH,
-    TER_NORM_PATH,
-    V2_ROOT,
-    WORKER_SCRIPT,
-)
-from portable_paths import (  # noqa: E402
-    resolve_checkpoint_path,
-    rewrite_paths_recursive,
-)
-from app.db import (  # noqa: E402
-    get_conn,
-    list_severity_analyses,
-    list_similipal_workflows,
-    list_veg_analyses,
-)
-from app.geo_utils import polygonize_mask_to_wgs84_geojson  # noqa: E402
-from app.model_registry import MODEL_REGISTRY, list_models_public  # noqa: E402
-from app.vegetation_change_service import (  # noqa: E402
-    CHANGE_CLASSES,
-    SENSOR_ADAPTERS,
-    build_local_catalog,
-    decode_qa_mask,
-    normalized_diff,
-)
-from app.burn_severity_service import (  # noqa: E402
-    REFERENCE_LABEL_AUDIT,
-    SCIENTIFIC_DISCLAIMER,
-    SEVERITY_CLASSES,
-    THRESHOLD_PRESETS,
-    build_severity_catalog,
-    compute_bai,
-    compute_rdnbr,
+BRAND_LOGO_PATH = DASHBOARD_DIR / "public" / "brand" / "pyroterra-logo-mark.png"
+_DEFAULT_STORAGE_DIR = Path(os.environ.get("PYROTERRA_STORAGE_DIR", str(BACKEND_DIR / "storage")))
+BENCHMARKS_DIR = _DEFAULT_STORAGE_DIR / "benchmarks"
+OUTPUTS_DIR = _DEFAULT_STORAGE_DIR / "outputs"
+V2_ROOT = Path(os.environ.get("PYROTERRA_V2_ROOT", str(PROJECT_ROOT / "wildfire_v2")))
+_DEFAULT_CHECKPOINTS_DIR = Path(
+    os.environ.get("PYROTERRA_CHECKPOINTS_DIR", str(V2_ROOT / "results" / "v29_model_training"))
 )
 
-BRAND_LOGO_PATH = DASHBOARD_DIR / "public" / "brand" / "pyroterra-logo-mark.png"
+CANONICAL_S2_9: List[str] = ["B02", "B03", "B04", "B05", "B06", "B07", "B8A", "B11", "B12"]
+RESEARCH_PYTHON = Path(os.environ.get("PYROTERRA_RESEARCH_PYTHON", ""))
+SPEC_NORM_PATH = V2_ROOT / "data" / "processed" / "cabuar_harmonized_v1" / "normalization_stats.json"
+TER_NORM_PATH = V2_ROOT / "data" / "processed" / "cabuar_harmonized_v1" / "terrain_normalization_stats.json"
+WORKER_SCRIPT = BACKEND_DIR / "app" / "inference_worker.py"
+
 PHASE2_DIR = OUTPUTS_DIR / "phase2_scientific_data" / "prepared"
 S2_PHASE2_DIR = (
     PHASE2_DIR / "s2_temporal_expansion" / "downloads" / "PyroTerra_Similipal_Phase2_S2_Core20m"
@@ -90,8 +65,189 @@ CABUAR_ROOT = V2_ROOT / "data" / "processed" / "cabuar_harmonized_v1"
 CABUAR_VAL_TERRAIN_DIR = CABUAR_ROOT / "terrain" / CABUAR_VAL_SAMPLE_ID
 
 
+def is_demo_mode() -> bool:
+    """Return True when running in read-only Public Research Demo mode (no torch, rasterio, or SQLite).
+
+    - ``PYROTERRA_DEMO_MODE=true/1/yes/on`` forces demo mode.
+    - ``PYROTERRA_DEMO_MODE=false/0/no/off`` forces normal local/Docker live mode.
+    - When unset, auto-enables ONLY when no explicit ``PYROTERRA_INFERENCE_API_URL`` is set,
+      no local frozen ``*.pt`` checkpoints are present, and ``demo_data/demo_metadata.json`` exists.
+    """
+    raw = os.environ.get("PYROTERRA_DEMO_MODE", "").strip().lower()
+    if raw in ("1", "true", "yes", "on"):
+        return True
+    if raw in ("0", "false", "no", "off"):
+        return False
+    if os.environ.get("PYROTERRA_INFERENCE_API_URL", "").strip():
+        return False
+    if _DEFAULT_CHECKPOINTS_DIR.exists() and any(_DEFAULT_CHECKPOINTS_DIR.glob("*_harmonized_v1/checkpoints/*.pt")):
+        return False
+    return DEMO_METADATA_PATH.exists()
+
+
+def _load_demo_metadata() -> Dict[str, Any]:
+    if not DEMO_METADATA_PATH.exists():
+        return {}
+    return json.loads(DEMO_METADATA_PATH.read_text(encoding="utf-8"))
+
+
+def _build_demo_model_registry(meta: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    raw_models = meta.get("models") or {}
+    out: Dict[str, Dict[str, Any]] = {}
+    for mid, spec in raw_models.items():
+        cks: Dict[int, Dict[str, Any]] = {}
+        for seed_str, cinfo in (spec.get("checkpoints") or {}).items():
+            cks[int(seed_str)] = {
+                "path": Path(cinfo["filename"]),
+                "locked_threshold": cinfo["locked_threshold"],
+                "reference_size_mb": cinfo.get("reference_size_mb"),
+            }
+        out[mid] = {
+            "id": spec["id"],
+            "name": spec["name"],
+            "architecture": spec["architecture"],
+            "description": spec.get("description", ""),
+            "input_channels": spec["input_channels"],
+            "requires_terrain": bool(spec.get("requires_terrain")),
+            "requires_watershed": bool(spec.get("requires_watershed")),
+            "required_bands": list(spec.get("required_bands") or CANONICAL_S2_9),
+            "checkpoints": cks,
+        }
+    return out
+
+
+# Lazily load heavy backend modules (app.db, rasterio, pyproj, shapely) ONLY outside demo mode.
+DEMO_MODE = is_demo_mode()
+_DEMO_META = _load_demo_metadata() if DEMO_MODE else {}
+
+MODEL_REGISTRY: Dict[str, Dict[str, Any]]
+REFERENCE_LABEL_AUDIT: Dict[str, Any]
+SCIENTIFIC_DISCLAIMER: str
+SEVERITY_CLASSES: List[Dict[str, Any]]
+THRESHOLD_PRESETS: Dict[str, Dict[str, Any]]
+SENSOR_ADAPTERS: Dict[str, Dict[str, Any]] = {}
+CHANGE_CLASSES: List[Dict[str, Any]] = []
+
+if DEMO_MODE:
+    CANONICAL_S2_9 = list(_DEMO_META.get("canonical_s2_9") or CANONICAL_S2_9)
+    MODEL_REGISTRY = _build_demo_model_registry(_DEMO_META)
+    SCIENTIFIC_DISCLAIMER = str(
+        _DEMO_META.get(
+            "scientific_disclaimer",
+            "Spectral dNBR severity classes are unvalidated initial reference indicators — NOT field-measured CBI.",
+        )
+    )
+    REFERENCE_LABEL_AUDIT = dict(_DEMO_META.get("reference_label_audit") or {"datasets": []})
+    SEVERITY_CLASSES = list(_DEMO_META.get("severity_classes") or [])
+    THRESHOLD_PRESETS = dict(_DEMO_META.get("threshold_presets") or {})
+
+    def _rewrite_paths(obj: Any) -> Any:
+        return obj
+
+    def list_models_public() -> List[Dict[str, Any]]:
+        out = []
+        for mid, spec in MODEL_REGISTRY.items():
+            ck_list = [
+                {
+                    "seed": seed,
+                    "filename": ck["path"].name,
+                    "exists": False,
+                    "size_mb": ck.get("reference_size_mb"),
+                    "locked_threshold": ck["locked_threshold"],
+                }
+                for seed, ck in spec["checkpoints"].items()
+            ]
+            out.append(
+                {
+                    "id": mid,
+                    "name": spec["name"],
+                    "architecture": spec["architecture"],
+                    "description": spec["description"],
+                    "input_channels": spec["input_channels"],
+                    "requires_terrain": spec["requires_terrain"],
+                    "requires_watershed": spec["requires_watershed"],
+                    "checkpoints": ck_list,
+                }
+            )
+        return out
+
+    def build_local_catalog() -> List[Dict[str, Any]]:
+        return []
+
+    def build_severity_catalog() -> List[Dict[str, Any]]:
+        return []
+
+    def polygonize_mask_to_wgs84_geojson(*_args: Any, **_kwargs: Any) -> Dict[str, Any]:
+        raise RuntimeError("polygonize_mask_to_wgs84_geojson is unavailable in PYROTERRA_DEMO_MODE.")
+
+    def decode_qa_mask(*_args: Any, **_kwargs: Any) -> Tuple[np.ndarray, Dict[str, Any]]:
+        raise RuntimeError("decode_qa_mask is unavailable in PYROTERRA_DEMO_MODE.")
+
+    def normalized_diff(*_args: Any, **_kwargs: Any) -> Tuple[np.ndarray, np.ndarray]:
+        raise RuntimeError("normalized_diff is unavailable in PYROTERRA_DEMO_MODE.")
+else:
+    from app.config import (  # noqa: E402
+        BENCHMARKS_DIR as _CFG_BENCHMARKS_DIR,
+        CANONICAL_S2_9 as _CFG_CANONICAL_S2_9,
+        OUTPUTS_DIR as _CFG_OUTPUTS_DIR,
+        RESEARCH_PYTHON as _CFG_RESEARCH_PYTHON,
+        SPEC_NORM_PATH as _CFG_SPEC_NORM_PATH,
+        TER_NORM_PATH as _CFG_TER_NORM_PATH,
+        V2_ROOT as _CFG_V2_ROOT,
+        WORKER_SCRIPT as _CFG_WORKER_SCRIPT,
+    )
+    from portable_paths import (  # noqa: E402
+        resolve_checkpoint_path,
+        rewrite_paths_recursive as _rewrite_paths,
+    )
+    from app.db import (  # noqa: E402
+        list_severity_analyses,
+        list_similipal_workflows,
+        list_veg_analyses,
+    )
+    from app.geo_utils import polygonize_mask_to_wgs84_geojson  # noqa: E402
+    from app.model_registry import MODEL_REGISTRY as _CFG_MODEL_REGISTRY, list_models_public  # noqa: E402
+    from app.vegetation_change_service import (  # noqa: E402
+        CHANGE_CLASSES,
+        SENSOR_ADAPTERS,
+        build_local_catalog,
+        decode_qa_mask,
+        normalized_diff,
+    )
+    from app.burn_severity_service import (  # noqa: E402
+        REFERENCE_LABEL_AUDIT,
+        SCIENTIFIC_DISCLAIMER,
+        SEVERITY_CLASSES,
+        THRESHOLD_PRESETS,
+        build_severity_catalog,
+    )
+
+    BENCHMARKS_DIR = _CFG_BENCHMARKS_DIR
+    OUTPUTS_DIR = _CFG_OUTPUTS_DIR
+    V2_ROOT = _CFG_V2_ROOT
+    CANONICAL_S2_9 = list(_CFG_CANONICAL_S2_9)
+    RESEARCH_PYTHON = _CFG_RESEARCH_PYTHON
+    SPEC_NORM_PATH = _CFG_SPEC_NORM_PATH
+    TER_NORM_PATH = _CFG_TER_NORM_PATH
+    WORKER_SCRIPT = _CFG_WORKER_SCRIPT
+    MODEL_REGISTRY = _CFG_MODEL_REGISTRY
+
+    PHASE2_DIR = OUTPUTS_DIR / "phase2_scientific_data" / "prepared"
+    S2_PHASE2_DIR = (
+        PHASE2_DIR / "s2_temporal_expansion" / "downloads" / "PyroTerra_Similipal_Phase2_S2_Core20m"
+    )
+    FIRMS_DIR = PHASE2_DIR / "firms_viirs"
+    GLOBFIRE_2023_DIR = PHASE2_DIR / "globfire_2023"
+    TERRAIN_5BAND_PATH = PHASE2_DIR / "terrain_watershed" / "terrain_5band_core_20m.tif"
+    WATERSHED_PATH = PHASE2_DIR / "terrain_watershed" / "watershed_hybas_l12_core_20m.tif"
+    CABUAR_ROOT = V2_ROOT / "data" / "processed" / "cabuar_harmonized_v1"
+    CABUAR_VAL_TERRAIN_DIR = CABUAR_ROOT / "terrain" / CABUAR_VAL_SAMPLE_ID
+
+
 def get_backend_api_url() -> str:
-    """Return configured FastAPI backend URL (env PYROTERRA_INFERENCE_API_URL, empty if unset)."""
+    """Return configured FastAPI backend URL (empty in demo mode unless explicitly set)."""
+    if DEMO_MODE:
+        return os.environ.get("PYROTERRA_INFERENCE_API_URL", "").rstrip("/")
     return os.environ.get("PYROTERRA_INFERENCE_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
@@ -105,7 +261,14 @@ def _auth_headers(token: Optional[str] = None) -> Dict[str, str]:
 
 
 def check_backend_api_health(api_url: Optional[str] = None, token: Optional[str] = None) -> Dict[str, Any]:
-    """Perform a real HTTP GET /api/v1/health check. Never fakes online status."""
+    """Perform a real HTTP GET /api/v1/health check. Never fakes online status; skips in demo mode."""
+    if DEMO_MODE and api_url is None:
+        return {
+            "online": False,
+            "url": "",
+            "status": "DEMO_MODE",
+            "detail": "Disabled in Public Research Demo mode (no live API probe).",
+        }
     base = (api_url or get_backend_api_url()).rstrip("/")
     if not base:
         return {"online": False, "url": base, "status": "UNCONFIGURED", "detail": "PYROTERRA_INFERENCE_API_URL is empty."}
@@ -341,10 +504,34 @@ def resolve_inference_python() -> Tuple[Optional[Path], str]:
 
 def get_runtime_status() -> Dict[str, Any]:
     """Inspect real local/hosted capabilities without fabricating anything."""
-    py_path, py_desc = resolve_inference_python()
     models = list_models_public()
-    ck_ready = sum(sum(1 for c in m["checkpoints"] if c["exists"]) for m in models)
     ck_total = sum(len(m["checkpoints"]) for m in models)
+    demo_wf_ready = (
+        (DEMO_DATA_DIR / "similipal_2021" / "assessment_manifest.json").exists()
+        and (DEMO_DATA_DIR / "similipal_2023" / "assessment_manifest.json").exists()
+    )
+    if DEMO_MODE:
+        return {
+            "demo_mode": True,
+            "demo_workflows_ready": demo_wf_ready,
+            "inference_python": None,
+            "inference_python_desc": "Disabled (Public Demo Mode)",
+            "models": models,
+            "checkpoints_ready": 0,
+            "checkpoints_total": ck_total,
+            "spec_norm_ready": False,
+            "ter_norm_ready": False,
+            "cabuar_val_sample_ready": False,
+            "cabuar_val_a5_ready": False,
+            "phase2_s2_ready": False,
+            "phase2_terrain_ready": False,
+            "firms_2021_ready": False,
+            "firms_2023_ready": False,
+            "globfire_2023_ready": False,
+            "bench_summary_ready": (BENCHMARKS_DIR / "cabuar_val_a1_a3_a5_a7" / "benchmark_summary.json").exists(),
+        }
+    py_path, py_desc = resolve_inference_python()
+    ck_ready = sum(sum(1 for c in m["checkpoints"] if c["exists"]) for m in models)
     val_pre = CABUAR_ROOT / "pre_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
     val_post = CABUAR_ROOT / "post_fire" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
     val_mask = CABUAR_ROOT / "masks" / f"{CABUAR_VAL_SAMPLE_ID}.npz"
@@ -354,6 +541,8 @@ def get_runtime_status() -> Dict[str, Any]:
         and (CABUAR_VAL_TERRAIN_DIR / "watershed_valid_mask.tif").exists()
     )
     return {
+        "demo_mode": False,
+        "demo_workflows_ready": demo_wf_ready,
         "inference_python": str(py_path) if py_path else None,
         "inference_python_desc": py_desc,
         "models": models,
@@ -423,6 +612,9 @@ def inspect_uploaded_raster_or_npz(path: Path, role: str) -> Dict[str, Any]:
             "transform": None,
             "georef_recovered": False,
         }
+
+    import rasterio  # lazy import so public demo mode requires zero GDAL/rasterio
+    from rasterio.warp import transform_bounds
 
     with rasterio.open(path) as src:
         dnames = [str(d).upper().strip() if d else "" for d in src.descriptions]
@@ -548,6 +740,9 @@ def run_real_dl_inference(
 
 def load_phase2_s2_scene(season: str, scene_key: str, max_dim: int = 480) -> Dict[str, Any]:
     """Load a real Phase 2 Sentinel-2 20 m COG + SCL mask and compute RGB, NDVI, NBR, NDMI."""
+    import rasterio  # lazy import so public demo mode requires zero GDAL/rasterio
+    from rasterio.warp import transform_bounds
+
     sr_path = S2_PHASE2_DIR / f"similipal_{season}_{scene_key}_s2_sr_20m.tif"
     scl_path = S2_PHASE2_DIR / f"similipal_{season}_{scene_key}_s2_scl_20m.tif"
     if not sr_path.exists():
@@ -760,22 +955,105 @@ def dark_plotly_layout(title: str, height: int = 320, yaxis_title: str = "") -> 
     )
 
 
+def load_demo_workflows() -> List[Dict[str, Any]]:
+    """Load genuine precomputed Similipal 2021 & 2023 snapshot workflows from ``demo_data/``."""
+    out: List[Dict[str, Any]] = []
+    for yr in ("2021", "2023"):
+        d = DEMO_DATA_DIR / f"similipal_{yr}"
+        mp = d / "assessment_manifest.json"
+        if not mp.exists():
+            continue
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        arts: Dict[str, str] = {}
+        for key, fname in [
+            ("pre_rgb", "pre_rgb.webp"),
+            ("post_rgb", "post_rgb.webp"),
+            ("dnbr_png", "dnbr_overlay.webp"),
+            ("dndvi_png", "dndvi_overlay.webp"),
+            ("dndmi_png", "dndmi_overlay.webp"),
+            ("severity_png", "severity_overlay.png"),
+            ("pred_mask_png", "pred_mask_overlay.png"),
+            ("refined_mask_png", "refined_mask_overlay.png"),
+            ("refinement_diff_png", "refinement_diff_overlay.png"),
+            ("globfire_geojson", "globfire_2021.geojson"),
+            ("assessment_json", "assessment_manifest.json"),
+            ("assessment_csv", "assessment_summary.csv"),
+            ("refinement_accounting_csv", f"refinement_accounting_{yr}.csv"),
+        ]:
+            fp = d / fname
+            if fp.exists():
+                arts[key] = str(fp)
+        out.append(
+            {
+                "id": m["id"],
+                "name": m["name"],
+                "season_id": m["season_id"],
+                "season_label": m.get("season_label", yr),
+                "year": yr,
+                "bounds_wgs84": m.get("bbox_wgs84"),
+                "summary": m,
+                "artifacts": arts,
+                "is_demo_snapshot": True,
+            }
+        )
+    return out
+
+
+def load_demo_phase2_qa() -> Dict[str, Any]:
+    """Load already-committed Phase 2 QA summaries (zero rasters required)."""
+    res: Dict[str, Any] = {}
+    s2_qa = PHASE2_DIR / "s2_temporal_expansion" / "s2_post_export_qa_table.csv"
+    firms_qa = FIRMS_DIR / "firms_qa_summary.json"
+    gf_qa = GLOBFIRE_2023_DIR / "globfire_2023_tile_matches.json"
+    if s2_qa.exists():
+        res["s2_qa_df"] = pd.read_csv(s2_qa)
+    if firms_qa.exists():
+        res["firms_qa"] = json.loads(firms_qa.read_text(encoding="utf-8"))
+    if gf_qa.exists():
+        res["globfire_2023_matches"] = json.loads(gf_qa.read_text(encoding="utf-8"))
+    return res
+
+
+def load_demo_audit_summaries() -> Dict[str, Any]:
+    """Load already-committed Module 2 & Module 3 independent scientific verification audits."""
+    out: Dict[str, Any] = {}
+    sev_md = BENCHMARKS_DIR / "burn_severity_audit" / "severity_audit_summary.md"
+    veg_md = BENCHMARKS_DIR / "vegetation_change_audit" / "audit_summary.md"
+    sev_csv = BENCHMARKS_DIR / "burn_severity_audit" / "severity_formula_verification.csv"
+    veg_csv = BENCHMARKS_DIR / "vegetation_change_audit" / "index_formula_verification.csv"
+    if sev_md.exists():
+        out["severity_audit_md"] = sev_md.read_text(encoding="utf-8")
+    if veg_md.exists():
+        out["veg_audit_md"] = veg_md.read_text(encoding="utf-8")
+    if sev_csv.exists():
+        out["severity_formula_df"] = pd.read_csv(sev_csv)
+    if veg_csv.exists():
+        out["veg_formula_df"] = pd.read_csv(veg_csv)
+    return out
+
+
 def safe_list_workflows() -> List[Dict[str, Any]]:
+    if DEMO_MODE:
+        return []
     try:
-        return [rewrite_paths_recursive(w) for w in list_similipal_workflows()]
+        return [_rewrite_paths(w) for w in list_similipal_workflows()]
     except Exception:
         return []
 
 
 def safe_list_veg() -> List[Dict[str, Any]]:
+    if DEMO_MODE:
+        return []
     try:
-        return [rewrite_paths_recursive(v) for v in list_veg_analyses()]
+        return [_rewrite_paths(v) for v in list_veg_analyses()]
     except Exception:
         return []
 
 
 def safe_list_severity() -> List[Dict[str, Any]]:
+    if DEMO_MODE:
+        return []
     try:
-        return [rewrite_paths_recursive(s) for s in list_severity_analyses()]
+        return [_rewrite_paths(s) for s in list_severity_analyses()]
     except Exception:
         return []

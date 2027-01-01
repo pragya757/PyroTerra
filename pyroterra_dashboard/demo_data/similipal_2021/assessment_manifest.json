@@ -1,0 +1,1218 @@
+{
+  "id": "sim_9dfa10d473",
+  "name": "Similipal 2021 \u2014 Full Impact Assessment",
+  "season_id": "similipal_2021",
+  "season_label": "Similipal 2021 Fire Season (Feb\u2013Mar 2021)",
+  "bbox_wgs84": [
+    86.2,
+    21.72,
+    86.52,
+    22.02
+  ],
+  "dates": {
+    "sentinel2": [
+      "2021-02-06",
+      "2021-03-28"
+    ],
+    "landsat": [
+      "2021-02-02",
+      "2021-03-22"
+    ],
+    "modis": [
+      "2021-01-28",
+      "2021-03-14"
+    ]
+  },
+  "linked_analyses": {
+    "veg_s2": "veg_ee2190e548",
+    "sev_s2": "sev_b89085897b",
+    "sev_landsat": "sev_186d91ce4c",
+    "sev_modis": "sev_ae6b9df47b"
+  },
+  "detection": {
+    "model_id": "siamese_unet",
+    "seed": 42,
+    "checkpoint": "siamese_unet_seed_42_best_inference.pt",
+    "validation_status": "ZERO_SHOT_UNVALIDATED_ON_SIMILIPAL (trained on CaBuAr, California)",
+    "device": "cpu",
+    "tile_stride": 384,
+    "threshold_used": 0.75,
+    "valid_pixels": 2689942,
+    "burned_pixels": 166673,
+    "burned_pct_of_valid": 6.196,
+    "burned_area_ha": 6666.92,
+    "scl_masked_px": 77278,
+    "coarse_mcd64a1_comparison": {
+      "note": "Coarse 500 m MCD64A1 comparison ONLY \u2014 NOT pixel-perfect ground-truth accuracy.",
+      "intersection_px": 16248,
+      "iou": 0.066,
+      "dice": 0.1238,
+      "mcd64a1_burned_px_in_core": 95886
+    }
+  },
+  "refinement": {
+    "params": {
+      "min_component_pixels": 16,
+      "component_connectivity": 8,
+      "opening_radius": 0,
+      "closing_radius": 1,
+      "fill_holes": true,
+      "max_hole_pixels": 250,
+      "smooth_radius": 1,
+      "smooth_iterations": 1,
+      "boundary_tolerance_px": 2
+    },
+    "original_burned_pixels": 166673,
+    "refined_burned_pixels": 167483,
+    "original_burned_ha": 6666.92,
+    "refined_burned_ha": 6699.32,
+    "retained_pixels": 166148,
+    "removed_pixels": 525,
+    "added_pixels": 1335,
+    "original_components": 305,
+    "refined_components": 244,
+    "components_removed": 60,
+    "holes_filled": 20,
+    "refined_polygon_count": 244,
+    "reference_used_during_refinement": false,
+    "evaluation_status": "STATS_ONLY (no pixel-perfect Similipal reference mask)"
+  },
+  "vegetation_s2": {
+    "mean_dndvi": -0.12349,
+    "mean_dndmi": -0.08219,
+    "mean_dnbr": 0.136,
+    "timeline": [
+      {
+        "date": "2021-02-06",
+        "stage": "pre_fire",
+        "label": "Pre-fire S2 2021-02-06",
+        "filename": "s2_pre_sr_20m.tif",
+        "sha256_prefix": "b6065c2dff1ca2ff",
+        "band_used": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "scale_note": "DN \u00d7 0.0001 (offset 0.0)",
+        "qa_applied": true,
+        "qa_note": "S2 SCL clear mask (excluded classes: 0,1,3,8,9,10,11)",
+        "cloud_masked_px": 0,
+        "operations": [
+          "clipped_to_bbox(1660x1667)",
+          "cloud_mask(s2_scl, masked=0)"
+        ],
+        "valid_px": 2689942,
+        "ndvi": {
+          "mean": 0.66416,
+          "median": 0.70037,
+          "std": 0.11927,
+          "min": -0.32094,
+          "max": 0.86721,
+          "valid_px": 2689942
+        },
+        "ndmi": {
+          "mean": 0.16785,
+          "median": 0.2,
+          "std": 0.11876,
+          "min": -0.393,
+          "max": 0.45005,
+          "valid_px": 2689942
+        },
+        "nbr": {
+          "mean": 0.46323,
+          "median": 0.51233,
+          "std": 0.15526,
+          "min": -0.50249,
+          "max": 0.77558,
+          "valid_px": 2689942
+        }
+      },
+      {
+        "date": "2021-03-28",
+        "stage": "early_post_fire",
+        "label": "Post-fire S2 2021-03-28",
+        "filename": "s2_post_sr_20m.tif",
+        "sha256_prefix": "49ea48bd14a18e0f",
+        "band_used": {
+          "blue": "B2",
+          "green": "B3",
+          "red": "B4",
+          "nir": "B8",
+          "swir1": "B11",
+          "swir2": "B12"
+        },
+        "scale_note": "DN \u00d7 0.0001 (offset 0.0)",
+        "qa_applied": true,
+        "qa_note": "S2 SCL clear mask (excluded classes: 0,1,3,8,9,10,11)",
+        "cloud_masked_px": 77278,
+        "operations": [
+          "clipped_to_bbox(1660x1667)",
+          "cloud_mask(s2_scl, masked=77278)"
+        ],
+        "valid_px": 2689942,
+        "ndvi": {
+          "mean": 0.54067,
+          "median": 0.55682,
+          "std": 0.14763,
+          "min": -0.2922,
+          "max": 1.0,
+          "valid_px": 2689942
+        },
+        "ndmi": {
+          "mean": 0.08566,
+          "median": 0.10952,
+          "std": 0.14767,
+          "min": -0.76632,
+          "max": 0.59813,
+          "valid_px": 2689942
+        },
+        "nbr": {
+          "mean": 0.32723,
+          "median": 0.37023,
+          "std": 0.19411,
+          "min": -0.83733,
+          "max": 0.93333,
+          "valid_px": 2689942
+        }
+      }
+    ],
+    "change_classes": [
+      {
+        "code": 1,
+        "key": "strong_decline",
+        "label": "Strong vegetation decline",
+        "rgba": [
+          185,
+          28,
+          28,
+          225
+        ],
+        "pixels": 309221,
+        "pct_of_valid": 11.495
+      },
+      {
+        "code": 2,
+        "key": "moderate_decline",
+        "label": "Moderate vegetation decline",
+        "rgba": [
+          249,
+          115,
+          22,
+          210
+        ],
+        "pixels": 1217293,
+        "pct_of_valid": 45.254
+      },
+      {
+        "code": 3,
+        "key": "no_change",
+        "label": "Little or no detectable change",
+        "rgba": [
+          148,
+          163,
+          184,
+          115
+        ],
+        "pixels": 1136470,
+        "pct_of_valid": 42.249
+      },
+      {
+        "code": 4,
+        "key": "moderate_increase",
+        "label": "Moderate greenness increase",
+        "rgba": [
+          132,
+          204,
+          22,
+          210
+        ],
+        "pixels": 20308,
+        "pct_of_valid": 0.755
+      },
+      {
+        "code": 5,
+        "key": "strong_increase",
+        "label": "Strong greenness increase",
+        "rgba": [
+          21,
+          128,
+          61,
+          225
+        ],
+        "pixels": 6650,
+        "pct_of_valid": 0.247
+      }
+    ]
+  },
+  "severity_s2": {
+    "mean_dnbr": 0.136,
+    "median_dnbr": 0.11582,
+    "assessed_ha": 107597.68,
+    "low_ha": 44029.8,
+    "mod_ha": 15577.48,
+    "high_ha": 56.68,
+    "classes": [
+      {
+        "code": 1,
+        "key": "enhanced_regrowth",
+        "label": "Enhanced regrowth / post-fire greening",
+        "short": "Regrowth",
+        "is_burned_severity": false,
+        "rgba": [
+          22,
+          163,
+          74,
+          220
+        ],
+        "range_label": "< -0.25",
+        "pixels": 1606,
+        "area_ha": 64.24,
+        "pct_of_valid": 0.06
+      },
+      {
+        "code": 2,
+        "key": "unburned_low_change",
+        "label": "Unburned to low change",
+        "short": "Low change",
+        "is_burned_severity": false,
+        "rgba": [
+          101,
+          163,
+          13,
+          175
+        ],
+        "range_label": "-0.25 to -0.10",
+        "pixels": 23909,
+        "area_ha": 956.36,
+        "pct_of_valid": 0.889
+      },
+      {
+        "code": 3,
+        "key": "unburned",
+        "label": "Unburned",
+        "short": "Unburned",
+        "is_burned_severity": false,
+        "rgba": [
+          148,
+          163,
+          184,
+          110
+        ],
+        "range_label": "-0.10 to +0.10",
+        "pixels": 1172828,
+        "area_ha": 46913.12,
+        "pct_of_valid": 43.6
+      },
+      {
+        "code": 4,
+        "key": "low_severity",
+        "label": "Low severity",
+        "short": "Low",
+        "is_burned_severity": true,
+        "rgba": [
+          250,
+          204,
+          21,
+          215
+        ],
+        "range_label": "+0.10 to +0.27",
+        "pixels": 1100745,
+        "area_ha": 44029.8,
+        "pct_of_valid": 40.921
+      },
+      {
+        "code": 5,
+        "key": "moderate_low",
+        "label": "Moderate-low severity",
+        "short": "Mod-Low",
+        "is_burned_severity": true,
+        "rgba": [
+          251,
+          146,
+          60,
+          225
+        ],
+        "range_label": "+0.27 to +0.44",
+        "pixels": 324200,
+        "area_ha": 12968.0,
+        "pct_of_valid": 12.052
+      },
+      {
+        "code": 6,
+        "key": "moderate_high",
+        "label": "Moderate-high severity",
+        "short": "Mod-High",
+        "is_burned_severity": true,
+        "rgba": [
+          234,
+          88,
+          12,
+          235
+        ],
+        "range_label": "+0.44 to +0.66",
+        "pixels": 65237,
+        "area_ha": 2609.48,
+        "pct_of_valid": 2.425
+      },
+      {
+        "code": 7,
+        "key": "high_severity",
+        "label": "High severity",
+        "short": "High",
+        "is_burned_severity": true,
+        "rgba": [
+          153,
+          27,
+          27,
+          245
+        ],
+        "range_label": "\u2265 +0.66",
+        "pixels": 1417,
+        "area_ha": 56.68,
+        "pct_of_valid": 0.053
+      }
+    ],
+    "dnbr_histogram": [
+      {
+        "bin_start": -0.4,
+        "bin_end": -0.342,
+        "label": "-0.40",
+        "count": 306,
+        "pct": 0.01
+      },
+      {
+        "bin_start": -0.342,
+        "bin_end": -0.283,
+        "label": "-0.34",
+        "count": 463,
+        "pct": 0.02
+      },
+      {
+        "bin_start": -0.283,
+        "bin_end": -0.225,
+        "label": "-0.28",
+        "count": 932,
+        "pct": 0.03
+      },
+      {
+        "bin_start": -0.225,
+        "bin_end": -0.167,
+        "label": "-0.22",
+        "count": 2955,
+        "pct": 0.11
+      },
+      {
+        "bin_start": -0.167,
+        "bin_end": -0.108,
+        "label": "-0.17",
+        "count": 15451,
+        "pct": 0.57
+      },
+      {
+        "bin_start": -0.108,
+        "bin_end": -0.05,
+        "label": "-0.11",
+        "count": 72617,
+        "pct": 2.7
+      },
+      {
+        "bin_start": -0.05,
+        "bin_end": 0.008,
+        "label": "-0.05",
+        "count": 260373,
+        "pct": 9.68
+      },
+      {
+        "bin_start": 0.008,
+        "bin_end": 0.067,
+        "label": "+0.01",
+        "count": 522847,
+        "pct": 19.44
+      },
+      {
+        "bin_start": 0.067,
+        "bin_end": 0.125,
+        "label": "+0.07",
+        "count": 550311,
+        "pct": 20.46
+      },
+      {
+        "bin_start": 0.125,
+        "bin_end": 0.183,
+        "label": "+0.12",
+        "count": 447803,
+        "pct": 16.65
+      },
+      {
+        "bin_start": 0.183,
+        "bin_end": 0.242,
+        "label": "+0.18",
+        "count": 313734,
+        "pct": 11.66
+      },
+      {
+        "bin_start": 0.242,
+        "bin_end": 0.3,
+        "label": "+0.24",
+        "count": 205024,
+        "pct": 7.62
+      },
+      {
+        "bin_start": 0.3,
+        "bin_end": 0.358,
+        "label": "+0.30",
+        "count": 128327,
+        "pct": 4.77
+      },
+      {
+        "bin_start": 0.358,
+        "bin_end": 0.417,
+        "label": "+0.36",
+        "count": 80073,
+        "pct": 2.98
+      },
+      {
+        "bin_start": 0.417,
+        "bin_end": 0.475,
+        "label": "+0.42",
+        "count": 45601,
+        "pct": 1.7
+      },
+      {
+        "bin_start": 0.475,
+        "bin_end": 0.533,
+        "label": "+0.47",
+        "count": 24790,
+        "pct": 0.92
+      },
+      {
+        "bin_start": 0.533,
+        "bin_end": 0.592,
+        "label": "+0.53",
+        "count": 12078,
+        "pct": 0.45
+      },
+      {
+        "bin_start": 0.592,
+        "bin_end": 0.65,
+        "label": "+0.59",
+        "count": 4187,
+        "pct": 0.16
+      },
+      {
+        "bin_start": 0.65,
+        "bin_end": 0.708,
+        "label": "+0.65",
+        "count": 929,
+        "pct": 0.03
+      },
+      {
+        "bin_start": 0.708,
+        "bin_end": 0.767,
+        "label": "+0.71",
+        "count": 264,
+        "pct": 0.01
+      },
+      {
+        "bin_start": 0.767,
+        "bin_end": 0.825,
+        "label": "+0.77",
+        "count": 159,
+        "pct": 0.01
+      },
+      {
+        "bin_start": 0.825,
+        "bin_end": 0.883,
+        "label": "+0.82",
+        "count": 108,
+        "pct": 0.0
+      },
+      {
+        "bin_start": 0.883,
+        "bin_end": 0.942,
+        "label": "+0.88",
+        "count": 63,
+        "pct": 0.0
+      },
+      {
+        "bin_start": 0.942,
+        "bin_end": 1.0,
+        "label": "+0.94",
+        "count": 49,
+        "pct": 0.0
+      }
+    ],
+    "valid_coverage_pct": 97.21,
+    "pixel_area_ha": 0.04
+  },
+  "cross_sensor_compare": {
+    "event_id": "similipal_2021",
+    "common_grid": {
+      "crs": "EPSG:32645",
+      "height": 180,
+      "width": 171,
+      "resolution_m": [
+        500.0,
+        500.0
+      ],
+      "common_valid_pixels": 2696,
+      "thresholds_applied_for_agreement": {
+        "t_regrowth": -0.25,
+        "t_low_change": -0.1,
+        "t_unburned_upper": 0.1,
+        "t_low_upper": 0.27,
+        "t_mod_low_upper": 0.44,
+        "t_mod_high_upper": 0.66
+      }
+    },
+    "native_and_common_summaries": [
+      {
+        "id": "sev_b89085897b",
+        "name": "Similipal 2021 \u2014 Full Impact Assessment \u2014 Severity S2 (20 m)",
+        "sensor": "sentinel2_l2a",
+        "sensor_name": "Sentinel-2 L2A",
+        "pre_date": "2021-02-06",
+        "post_date": "2021-03-28",
+        "temporal_gap_days": 50,
+        "native_res_m": 20.0,
+        "crs": "EPSG:32645",
+        "valid_coverage_pct": 97.21,
+        "dnbr_mean_native": 0.136,
+        "dnbr_median_native": 0.11582,
+        "dnbr_mean_common_grid": 0.1414,
+        "dnbr_median_common_grid": 0.12729,
+        "area_summary": {
+          "total_assessed_ha": 107597.68,
+          "enhanced_regrowth_ha": 64.24,
+          "unburned_total_ha": 47869.48,
+          "low_severity_ha": 44029.8,
+          "moderate_severity_ha": 15577.48,
+          "moderate_low_ha": 12968.0,
+          "moderate_high_ha": 2609.48,
+          "high_severity_ha": 56.68,
+          "burned_severity_combined_ha": 59663.96
+        },
+        "classes": [
+          {
+            "code": 1,
+            "key": "enhanced_regrowth",
+            "label": "Enhanced regrowth / post-fire greening",
+            "short": "Regrowth",
+            "is_burned_severity": false,
+            "rgba": [
+              22,
+              163,
+              74,
+              220
+            ],
+            "range_label": "< -0.25",
+            "pixels": 1606,
+            "area_ha": 64.24,
+            "pct_of_valid": 0.06
+          },
+          {
+            "code": 2,
+            "key": "unburned_low_change",
+            "label": "Unburned to low change",
+            "short": "Low change",
+            "is_burned_severity": false,
+            "rgba": [
+              101,
+              163,
+              13,
+              175
+            ],
+            "range_label": "-0.25 to -0.10",
+            "pixels": 23909,
+            "area_ha": 956.36,
+            "pct_of_valid": 0.889
+          },
+          {
+            "code": 3,
+            "key": "unburned",
+            "label": "Unburned",
+            "short": "Unburned",
+            "is_burned_severity": false,
+            "rgba": [
+              148,
+              163,
+              184,
+              110
+            ],
+            "range_label": "-0.10 to +0.10",
+            "pixels": 1172828,
+            "area_ha": 46913.12,
+            "pct_of_valid": 43.6
+          },
+          {
+            "code": 4,
+            "key": "low_severity",
+            "label": "Low severity",
+            "short": "Low",
+            "is_burned_severity": true,
+            "rgba": [
+              250,
+              204,
+              21,
+              215
+            ],
+            "range_label": "+0.10 to +0.27",
+            "pixels": 1100745,
+            "area_ha": 44029.8,
+            "pct_of_valid": 40.921
+          },
+          {
+            "code": 5,
+            "key": "moderate_low",
+            "label": "Moderate-low severity",
+            "short": "Mod-Low",
+            "is_burned_severity": true,
+            "rgba": [
+              251,
+              146,
+              60,
+              225
+            ],
+            "range_label": "+0.27 to +0.44",
+            "pixels": 324200,
+            "area_ha": 12968.0,
+            "pct_of_valid": 12.052
+          },
+          {
+            "code": 6,
+            "key": "moderate_high",
+            "label": "Moderate-high severity",
+            "short": "Mod-High",
+            "is_burned_severity": true,
+            "rgba": [
+              234,
+              88,
+              12,
+              235
+            ],
+            "range_label": "+0.44 to +0.66",
+            "pixels": 65237,
+            "area_ha": 2609.48,
+            "pct_of_valid": 2.425
+          },
+          {
+            "code": 7,
+            "key": "high_severity",
+            "label": "High severity",
+            "short": "High",
+            "is_burned_severity": true,
+            "rgba": [
+              153,
+              27,
+              27,
+              245
+            ],
+            "range_label": "\u2265 +0.66",
+            "pixels": 1417,
+            "area_ha": 56.68,
+            "pct_of_valid": 0.053
+          }
+        ]
+      },
+      {
+        "id": "sev_186d91ce4c",
+        "name": "Similipal 2021 \u2014 Full Impact Assessment \u2014 Severity L8/9 (30 m)",
+        "sensor": "landsat_8_9_l2",
+        "sensor_name": "Landsat 8/9 C2 L2",
+        "pre_date": "2021-02-02",
+        "post_date": "2021-03-22",
+        "temporal_gap_days": 48,
+        "native_res_m": 30.0,
+        "crs": "EPSG:32645",
+        "valid_coverage_pct": 59.85,
+        "dnbr_mean_native": 0.21553,
+        "dnbr_median_native": 0.20828,
+        "dnbr_mean_common_grid": 0.21586,
+        "dnbr_median_common_grid": 0.21161,
+        "area_summary": {
+          "total_assessed_ha": 66242.34,
+          "enhanced_regrowth_ha": 28.98,
+          "unburned_total_ha": 8000.19,
+          "low_severity_ha": 40393.98,
+          "moderate_severity_ha": 17811.09,
+          "moderate_low_ha": 15774.39,
+          "moderate_high_ha": 2036.7,
+          "high_severity_ha": 8.1,
+          "burned_severity_combined_ha": 58213.17
+        },
+        "classes": [
+          {
+            "code": 1,
+            "key": "enhanced_regrowth",
+            "label": "Enhanced regrowth / post-fire greening",
+            "short": "Regrowth",
+            "is_burned_severity": false,
+            "rgba": [
+              22,
+              163,
+              74,
+              220
+            ],
+            "range_label": "< -0.25",
+            "pixels": 322,
+            "area_ha": 28.98,
+            "pct_of_valid": 0.044
+          },
+          {
+            "code": 2,
+            "key": "unburned_low_change",
+            "label": "Unburned to low change",
+            "short": "Low change",
+            "is_burned_severity": false,
+            "rgba": [
+              101,
+              163,
+              13,
+              175
+            ],
+            "range_label": "-0.25 to -0.10",
+            "pixels": 779,
+            "area_ha": 70.11,
+            "pct_of_valid": 0.106
+          },
+          {
+            "code": 3,
+            "key": "unburned",
+            "label": "Unburned",
+            "short": "Unburned",
+            "is_burned_severity": false,
+            "rgba": [
+              148,
+              163,
+              184,
+              110
+            ],
+            "range_label": "-0.10 to +0.10",
+            "pixels": 88112,
+            "area_ha": 7930.08,
+            "pct_of_valid": 11.971
+          },
+          {
+            "code": 4,
+            "key": "low_severity",
+            "label": "Low severity",
+            "short": "Low",
+            "is_burned_severity": true,
+            "rgba": [
+              250,
+              204,
+              21,
+              215
+            ],
+            "range_label": "+0.10 to +0.27",
+            "pixels": 448822,
+            "area_ha": 40393.98,
+            "pct_of_valid": 60.979
+          },
+          {
+            "code": 5,
+            "key": "moderate_low",
+            "label": "Moderate-low severity",
+            "short": "Mod-Low",
+            "is_burned_severity": true,
+            "rgba": [
+              251,
+              146,
+              60,
+              225
+            ],
+            "range_label": "+0.27 to +0.44",
+            "pixels": 175271,
+            "area_ha": 15774.39,
+            "pct_of_valid": 23.813
+          },
+          {
+            "code": 6,
+            "key": "moderate_high",
+            "label": "Moderate-high severity",
+            "short": "Mod-High",
+            "is_burned_severity": true,
+            "rgba": [
+              234,
+              88,
+              12,
+              235
+            ],
+            "range_label": "+0.44 to +0.66",
+            "pixels": 22630,
+            "area_ha": 2036.7,
+            "pct_of_valid": 3.075
+          },
+          {
+            "code": 7,
+            "key": "high_severity",
+            "label": "High severity",
+            "short": "High",
+            "is_burned_severity": true,
+            "rgba": [
+              153,
+              27,
+              27,
+              245
+            ],
+            "range_label": "\u2265 +0.66",
+            "pixels": 90,
+            "area_ha": 8.1,
+            "pct_of_valid": 0.012
+          }
+        ]
+      },
+      {
+        "id": "sev_ae6b9df47b",
+        "name": "Similipal 2021 \u2014 Full Impact Assessment \u2014 Severity MODIS (500 m)",
+        "sensor": "modis_mod09ga",
+        "sensor_name": "MODIS MOD09GA (500 m)",
+        "pre_date": "2021-01-28",
+        "post_date": "2021-03-14",
+        "temporal_gap_days": 45,
+        "native_res_m": 500.0,
+        "crs": "EPSG:32645",
+        "valid_coverage_pct": 70.64,
+        "dnbr_mean_native": 0.15695,
+        "dnbr_median_native": 0.14399,
+        "dnbr_mean_common_grid": 0.20439,
+        "dnbr_median_common_grid": 0.20526,
+        "area_summary": {
+          "total_assessed_ha": 543550.0,
+          "enhanced_regrowth_ha": 0.0,
+          "unburned_total_ha": 190625.0,
+          "low_severity_ha": 270350.0,
+          "moderate_severity_ha": 82575.0,
+          "moderate_low_ha": 81850.0,
+          "moderate_high_ha": 725.0,
+          "high_severity_ha": 0.0,
+          "burned_severity_combined_ha": 352925.0
+        },
+        "classes": [
+          {
+            "code": 1,
+            "key": "enhanced_regrowth",
+            "label": "Enhanced regrowth / post-fire greening",
+            "short": "Regrowth",
+            "is_burned_severity": false,
+            "rgba": [
+              22,
+              163,
+              74,
+              220
+            ],
+            "range_label": "< -0.25",
+            "pixels": 0,
+            "area_ha": 0.0,
+            "pct_of_valid": 0.0
+          },
+          {
+            "code": 2,
+            "key": "unburned_low_change",
+            "label": "Unburned to low change",
+            "short": "Low change",
+            "is_burned_severity": false,
+            "rgba": [
+              101,
+              163,
+              13,
+              175
+            ],
+            "range_label": "-0.25 to -0.10",
+            "pixels": 9,
+            "area_ha": 225.0,
+            "pct_of_valid": 0.041
+          },
+          {
+            "code": 3,
+            "key": "unburned",
+            "label": "Unburned",
+            "short": "Unburned",
+            "is_burned_severity": false,
+            "rgba": [
+              148,
+              163,
+              184,
+              110
+            ],
+            "range_label": "-0.10 to +0.10",
+            "pixels": 7616,
+            "area_ha": 190400.0,
+            "pct_of_valid": 35.029
+          },
+          {
+            "code": 4,
+            "key": "low_severity",
+            "label": "Low severity",
+            "short": "Low",
+            "is_burned_severity": true,
+            "rgba": [
+              250,
+              204,
+              21,
+              215
+            ],
+            "range_label": "+0.10 to +0.27",
+            "pixels": 10814,
+            "area_ha": 270350.0,
+            "pct_of_valid": 49.738
+          },
+          {
+            "code": 5,
+            "key": "moderate_low",
+            "label": "Moderate-low severity",
+            "short": "Mod-Low",
+            "is_burned_severity": true,
+            "rgba": [
+              251,
+              146,
+              60,
+              225
+            ],
+            "range_label": "+0.27 to +0.44",
+            "pixels": 3274,
+            "area_ha": 81850.0,
+            "pct_of_valid": 15.058
+          },
+          {
+            "code": 6,
+            "key": "moderate_high",
+            "label": "Moderate-high severity",
+            "short": "Mod-High",
+            "is_burned_severity": true,
+            "rgba": [
+              234,
+              88,
+              12,
+              235
+            ],
+            "range_label": "+0.44 to +0.66",
+            "pixels": 29,
+            "area_ha": 725.0,
+            "pct_of_valid": 0.133
+          },
+          {
+            "code": 7,
+            "key": "high_severity",
+            "label": "High severity",
+            "short": "High",
+            "is_burned_severity": true,
+            "rgba": [
+              153,
+              27,
+              27,
+              245
+            ],
+            "range_label": "\u2265 +0.66",
+            "pixels": 0,
+            "area_ha": 0.0,
+            "pct_of_valid": 0.0
+          }
+        ]
+      }
+    ],
+    "pairwise_agreement": [
+      {
+        "analysis_a": "sev_b89085897b",
+        "sensor_a": "Sentinel-2 L2A",
+        "res_a_m": 20.0,
+        "analysis_b": "sev_186d91ce4c",
+        "sensor_b": "Landsat 8/9 C2 L2",
+        "res_b_m": 30.0,
+        "pre_date_diff_days": 4,
+        "post_date_diff_days": 6,
+        "common_pixels": 2696,
+        "pearson_r": 0.81352,
+        "spearman_rho": 0.78109,
+        "mae_dnbr": 0.07815,
+        "rmse_dnbr": 0.08974,
+        "bias_a_minus_b": -0.07446,
+        "class_agreement_pct": 58.27,
+        "inter_sensor_kappa": 0.22859,
+        "metric_disclaimer": "Inter-sensor agreement only \u2014 NOT ground-truth accuracy."
+      },
+      {
+        "analysis_a": "sev_b89085897b",
+        "sensor_a": "Sentinel-2 L2A",
+        "res_a_m": 20.0,
+        "analysis_b": "sev_ae6b9df47b",
+        "sensor_b": "MODIS MOD09GA (500 m)",
+        "res_b_m": 500.0,
+        "pre_date_diff_days": 9,
+        "post_date_diff_days": 14,
+        "common_pixels": 2696,
+        "pearson_r": 0.70026,
+        "spearman_rho": 0.66165,
+        "mae_dnbr": 0.07703,
+        "rmse_dnbr": 0.09027,
+        "bias_a_minus_b": -0.06299,
+        "class_agreement_pct": 59.01,
+        "inter_sensor_kappa": 0.22872,
+        "metric_disclaimer": "Inter-sensor agreement only \u2014 NOT ground-truth accuracy."
+      },
+      {
+        "analysis_a": "sev_186d91ce4c",
+        "sensor_a": "Landsat 8/9 C2 L2",
+        "res_a_m": 30.0,
+        "analysis_b": "sev_ae6b9df47b",
+        "sensor_b": "MODIS MOD09GA (500 m)",
+        "res_b_m": 500.0,
+        "pre_date_diff_days": 5,
+        "post_date_diff_days": 8,
+        "common_pixels": 2696,
+        "pearson_r": 0.72795,
+        "spearman_rho": 0.67388,
+        "mae_dnbr": 0.04513,
+        "rmse_dnbr": 0.06006,
+        "bias_a_minus_b": 0.01147,
+        "class_agreement_pct": 76.74,
+        "inter_sensor_kappa": 0.45322,
+        "metric_disclaimer": "Inter-sensor agreement only \u2014 NOT ground-truth accuracy."
+      }
+    ],
+    "resampling_notes": [
+      "Sentinel-2 L2A (sev_b89085897b): downsampled 20.0 m -> 500.0 m using Resampling.average (does NOT increase spatial detail).",
+      "Landsat 8/9 C2 L2 (sev_186d91ce4c): downsampled 30.0 m -> 500.0 m using Resampling.average (does NOT increase spatial detail).",
+      "MODIS MOD09GA (500 m) (sev_ae6b9df47b): native grid (no resampling)."
+    ],
+    "limitations": [
+      "Comparisons align finer rasters onto the coarsest sensor grid using area-average resampling; resampling never increases spatial detail.",
+      "Different sensors have different spectral bandpasses (e.g., S2 B8 vs L8/9 B5 vs MODIS B2), solar/view geometry, and slightly different acquisition dates.",
+      "Agreement statistics (r, rho, MAE, kappa) measure inter-sensor consistency ONLY \u2014 NOT validated burn-severity accuracy."
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "title": "Select Similipal study area",
+      "status": "completed",
+      "duration_sec": 0.0,
+      "detail": "EPSG:32645 core bbox=[86.2, 21.72, 86.52, 22.02]",
+      "warnings": []
+    },
+    {
+      "step": 2,
+      "title": "Resolve verified Similipal files",
+      "status": "completed",
+      "duration_sec": 0.0,
+      "detail": "Season=similipal_2021; S2/L8-9/MODIS + QA + DEM + MCD64A1 verified.",
+      "warnings": []
+    },
+    {
+      "step": 3,
+      "title": "Extract & validate raster metadata",
+      "status": "completed",
+      "duration_sec": 0.0,
+      "detail": "S2 4275\u00d74500, CRS=EPSG:32645, res=[20.0, 20.0] m",
+      "warnings": []
+    },
+    {
+      "step": 4,
+      "title": "Verify sensor band mappings",
+      "status": "completed",
+      "duration_sec": 0.0,
+      "detail": "S2 B2\u2013B12 (incl. B8A,B11,B12); L8/9 SR_B2\u2013SR_B7; MODIS sur_refl_b01\u2013b07.",
+      "warnings": []
+    },
+    {
+      "step": 5,
+      "title": "Confirm single-season temporal pairing",
+      "status": "completed",
+      "duration_sec": 0.0,
+      "detail": "S2: 2021-02-06 \u2192 2021-03-28 | L8/9: 2021-02-02 \u2192 2021-03-22 | MODIS: 2021-01-28 \u2192 2021-03-14",
+      "warnings": []
+    },
+    {
+      "step": 6,
+      "title": "Preprocess & clip core window",
+      "status": "completed",
+      "duration_sec": 2.04,
+      "detail": "Clipped S2 core 1660\u00d71667 px (EPSG:32645, 20 m); source files untouched.",
+      "warnings": []
+    },
+    {
+      "step": 7,
+      "title": "Generate map overlays & context",
+      "status": "completed",
+      "duration_sec": 0.27,
+      "detail": "False-color NIR + MCD64A1 (3,849.0 ha coarse ref) + vector overlays ready.",
+      "warnings": []
+    },
+    {
+      "step": 8,
+      "title": "Zero-shot burned-area inference (S2)",
+      "status": "completed",
+      "duration_sec": 20.33,
+      "detail": "siamese_unet s42 (cpu, stride=384, thr=0.75): 166,673 px (6,666.9 ha).",
+      "warnings": [
+        "Zero-shot cross-region transfer (CaBuAr-trained \u2192 Similipal). NOT validated with Similipal ground truth.",
+        "WST-MTUNet (A5) skipped/BLOCKED: Similipal lacks 5th terrain feature channel & rasterized HydroBASINS L12 mask."
+      ]
+    },
+    {
+      "step": 9,
+      "title": "Vegetation-change analysis (Module 2)",
+      "status": "completed",
+      "duration_sec": 2.93,
+      "detail": "veg_id=veg_ee2190e548 | mean dNDVI=-0.12349, dNDMI=-0.08219, dNBR=0.136",
+      "warnings": []
+    },
+    {
+      "step": 10,
+      "title": "Burn-severity assessment (Module 3)",
+      "status": "completed",
+      "duration_sec": 3.67,
+      "detail": "S2=sev_b89085897b (dNBR=0.136, high=56.7 ha), L8/9=sev_186d91ce4c, MODIS=sev_ae6b9df47b",
+      "warnings": [
+        "Threshold-based USGS reference classes \u2014 NOT field-validated CBI severity.",
+        "Thermal LST disabled (no ST_B10 band locally)."
+      ]
+    },
+    {
+      "step": 11,
+      "title": "Post-fire vegetation monitoring",
+      "status": "partial",
+      "duration_sec": 0.0,
+      "detail": "Single-season 2-date observations available (2021-02-06 \u2192 2021-03-28). 2021 and 2023 seasons are intentionally kept separate.",
+      "warnings": [
+        "Only 2 dates exist per fire season; insufficient for multi-year ecological recovery curve or extrapolation."
+      ]
+    },
+    {
+      "step": 12,
+      "title": "Refine burned-area mask (Module 1)",
+      "status": "completed",
+      "duration_sec": 1.89,
+      "detail": "166,673 \u2192 167,483 px (ret=166,148, rem=525, add=1,335, polys=244).",
+      "warnings": []
+    },
+    {
+      "step": 13,
+      "title": "Cross-sensor comparison (S2/L8/MODIS)",
+      "status": "completed",
+      "duration_sec": 0.05,
+      "detail": "Aligned to coarsest 500 m grid (2,696 common px); inter-sensor agreement only.",
+      "warnings": []
+    },
+    {
+      "step": 14,
+      "title": "Generate final assessment PDF & manifest",
+      "status": "completed",
+      "duration_sec": 0.0,
+      "detail": "Saved assessment_summary.csv, assessment_manifest.json & report.pdf with embedded maps.",
+      "warnings": []
+    }
+  ],
+  "total_duration_sec": 31.17,
+  "scientific_limitations": [
+    "Burned-area detection uses a CaBuAr-trained model zero-shot on Similipal S2 L2A \u2014 NOT validated on Similipal ground truth.",
+    "WST-MTUNet (A5) is BLOCKED on Similipal due to missing 5th terrain channel and rasterized HydroBASINS L12 ID grid.",
+    "MCD64A1 (500 m) and GlobFire 2021 are coarse regional contextual references \u2014 NOT pixel-perfect truth or severity ground truth.",
+    "Severity classes use uncalibrated USGS-style dNBR reference breakpoints \u2014 NOT field-measured CBI/GeoCBI plots.",
+    "Thermal LST is unavailable (no ST_B10 band in local Landsat exports).",
+    "Only 2 dates exist per fire season; 2021 and 2023 fire seasons are strictly separated."
+  ]
+}

@@ -25,6 +25,7 @@ from streamlit_utils import (
     CABUAR_ROOT,
     CABUAR_VAL_SAMPLE_ID,
     CABUAR_VAL_TERRAIN_DIR,
+    DEMO_MODE,
     FIRMS_DIR,
     GLOBFIRE_2023_DIR,
     MODEL_REGISTRY,
@@ -45,6 +46,9 @@ from streamlit_utils import (
     get_backend_api_url,
     get_runtime_status,
     inspect_uploaded_raster_or_npz,
+    load_demo_audit_summaries,
+    load_demo_phase2_qa,
+    load_demo_workflows,
     load_phase2_s2_scene,
     make_folium_map,
     run_api_dl_inference,
@@ -224,22 +228,45 @@ with st.sidebar:
     st.divider()
     api_health = check_backend_api_health()
     st.markdown("**Runtime Health**")
-    if status["inference_python"]:
-        st.markdown(f"<span class='pyro-badge-ok'>Local PyTorch READY</span><br><span class='pyro-sub'>{status['inference_python_desc']}</span>", unsafe_allow_html=True)
+    if DEMO_MODE:
+        st.markdown("<span class='pyro-badge-warn'>PUBLIC DEMO MODE</span><br><span class='pyro-sub'>Precomputed verified results · No live PyTorch</span>", unsafe_allow_html=True)
+        st.caption("Frozen Checkpoints: **0 / 9 mounted (live inference disabled)**")
+        st.caption(f"Demo Snapshots (2021/2023): **{'READY' if status.get('demo_workflows_ready') else 'MISSING'}**")
+        st.caption(f"Validation Benchmarks: **{'READY' if status['bench_summary_ready'] else 'MISSING'}**")
     else:
-        st.markdown("<span class='pyro-badge-no'>Local PyTorch UNAVAILABLE</span><br><span class='pyro-sub'>Use FastAPI API mode or mount torch</span>", unsafe_allow_html=True)
-    if api_health["online"]:
-        auth_tag = " · Bearer Auth" if api_health.get("auth_enabled") else ""
-        ro_tag = " · Read-Only" if api_health.get("read_only") else ""
-        st.markdown(f"<div style='margin-top:6px;'><span class='pyro-badge-ok'>FastAPI ONLINE</span><br><span class='pyro-sub'>{api_health['url']}{auth_tag}{ro_tag}</span></div>", unsafe_allow_html=True)
-    else:
-        st.markdown(f"<div style='margin-top:6px;'><span class='pyro-badge-no'>FastAPI {api_health['status']}</span><br><span class='pyro-sub'>{api_health['detail']}</span></div>", unsafe_allow_html=True)
-
-    st.caption(f"Frozen Checkpoints: **{status['checkpoints_ready']} / {status['checkpoints_total']}**")
-    st.caption(f"Phase 2 S2 (6-date): **{'READY' if status['phase2_s2_ready'] else 'LOCAL ONLY'}**")
-    st.caption(f"FIRMS VIIRS 2021/2023: **{'READY' if status['firms_2023_ready'] else 'LOCAL ONLY'}**")
-    st.caption(f"GlobFire 2023 subsets: **{'READY' if status['globfire_2023_ready'] else 'LOCAL ONLY'}**")
+        if status["inference_python"]:
+            st.markdown(f"<span class='pyro-badge-ok'>Local PyTorch READY</span><br><span class='pyro-sub'>{status['inference_python_desc']}</span>", unsafe_allow_html=True)
+        else:
+            st.markdown("<span class='pyro-badge-no'>Local PyTorch UNAVAILABLE</span><br><span class='pyro-sub'>Use FastAPI API mode or mount torch</span>", unsafe_allow_html=True)
+        if api_health["online"]:
+            auth_tag = " · Bearer Auth" if api_health.get("auth_enabled") else ""
+            ro_tag = " · Read-Only" if api_health.get("read_only") else ""
+            st.markdown(f"<div style='margin-top:6px;'><span class='pyro-badge-ok'>FastAPI ONLINE</span><br><span class='pyro-sub'>{api_health['url']}{auth_tag}{ro_tag}</span></div>", unsafe_allow_html=True)
+        else:
+            st.markdown(f"<div style='margin-top:6px;'><span class='pyro-badge-no'>FastAPI {api_health['status']}</span><br><span class='pyro-sub'>{api_health['detail']}</span></div>", unsafe_allow_html=True)
+        st.caption(f"Frozen Checkpoints: **{status['checkpoints_ready']} / {status['checkpoints_total']}**")
+        st.caption(f"Phase 2 S2 (6-date): **{'READY' if status['phase2_s2_ready'] else 'LOCAL ONLY'}**")
+        st.caption(f"FIRMS VIIRS 2021/2023: **{'READY' if status['firms_2023_ready'] else 'LOCAL ONLY'}**")
+        st.caption(f"GlobFire 2023 subsets: **{'READY' if status['globfire_2023_ready'] else 'LOCAL ONLY'}**")
     st.caption("No external API key required · Esri Topo basemap")
+
+
+def render_demo_banner() -> None:
+    if DEMO_MODE:
+        st.markdown(
+            """
+            <div class="pyro-card" style="border-color:rgba(245,166,35,0.52);margin-bottom:14px;">
+              <span class="pyro-badge-warn">PUBLIC RESEARCH DEMO — PRECOMPUTED VERIFIED RESULTS</span>
+              <span class="pyro-sub" style="margin-left:8px;">
+                Live PyTorch deep-learning inference is disabled on free-tier hosting (~1 GB RAM, CPU-only, no checkpoints mounted).
+                All maps, metrics, tables, and charts shown here come directly from verified, already-computed PyroTerra runs
+                (<code>sim_9dfa10d473</code>, <code>sim_a814822679</code>, and CaBuAr validation benchmarks).
+                Zero predictions or metrics are fabricated.
+              </span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -250,12 +277,22 @@ if page == "Overview & Status":
         "Forest Fire Impact Assessment",
         "Research-grade Streamlit interface reusing frozen PyTorch models, verified spectral pipelines, and real Sentinel-2 / Landsat / MODIS imagery.",
     )
+    render_demo_banner()
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        kpi_card("Frozen Checkpoints", f"{status['checkpoints_ready']} / {status['checkpoints_total']}", "MTU-Net · Siamese A1 · WST A5")
+        kpi_card(
+            "Frozen Checkpoints",
+            f"{status['checkpoints_ready']} / {status['checkpoints_total']}",
+            "Metadata only in demo" if DEMO_MODE else "MTU-Net · Siamese A1 · WST A5",
+        )
     with c2:
-        kpi_card("DL Runtime", "READY" if status["inference_python"] else "OFFLINE", status["inference_python_desc"][:38], "#86efac" if status["inference_python"] else "#fca5a5")
+        kpi_card(
+            "DL Runtime",
+            "DEMO (PRECOMP)" if DEMO_MODE else ("READY" if status["inference_python"] else "OFFLINE"),
+            "Use local/Docker for live runs" if DEMO_MODE else status["inference_python_desc"][:38],
+            "#fcd34d" if DEMO_MODE else ("#86efac" if status["inference_python"] else "#fca5a5"),
+        )
     with c3:
         kpi_card("Thermal LST", "UNAVAILABLE", "No ST_B10 band in local exports", "#fcd34d")
     with c4:
@@ -310,6 +347,72 @@ elif page == "Upload & Live DL Inference":
         "Upload & Live Deep-Learning Inference",
         "Run the actual frozen MTU-Net, Siamese U-Net (A1), or WST-MTUNet (A5) checkpoints on uploaded GeoTIFF/NPZ imagery or the verified CaBuAr validation sample.",
     )
+    render_demo_banner()
+
+    if DEMO_MODE:
+        st.info(
+            "**Live inference is disabled in Public Research Demo Mode.** Free-tier hosting (~1 GB RAM, CPU-only) cannot run "
+            "PyTorch U-Net forward passes (measured peak RSS: **2.31–2.59 GB**). Run PyroTerra locally or via `docker-compose.production.yml` for live inference."
+        )
+        demo_wfs = load_demo_workflows()
+        if demo_wfs:
+            st.subheader("Verified Precomputed Inference Outputs (Read-Only)")
+            sel_dw = st.selectbox(
+                "Inspect verified precomputed Similipal run",
+                demo_wfs,
+                format_func=lambda w: f"{w['year']} · {w['name']} ({w['id']}) — PRECOMPUTED",
+            )
+            det = (sel_dw.get("summary") or {}).get("detection") or {}
+            ref = (sel_dw.get("summary") or {}).get("refinement") or {}
+            mcd = det.get("coarse_mcd64a1_comparison") or {}
+            st.markdown(
+                f"<span class='pyro-badge-warn'>PRECOMPUTED VERIFIED OUTPUT — NOT LIVE INFERENCE</span> "
+                f"&nbsp; <span class='pyro-sub'>Source workflow: <code>{sel_dw['id']}</code> · Validation status: <code>{det.get('validation_status','ZERO_SHOT_UNVALIDATED')}</code></span>",
+                unsafe_allow_html=True,
+            )
+            k1, k2, k3, k4 = st.columns(4)
+            with k1:
+                kpi_card("Model & Seed", f"{det.get('model_id','siamese_unet')}", f"Seed {det.get('seed',42)} · thr {det.get('threshold_used',0.75)}")
+            with k2:
+                kpi_card("Burned Pixels", f"{det.get('burned_pixels',0):,}", f"{det.get('burned_pct_of_valid','—')}% of valid")
+            with k3:
+                kpi_card("Burned Area", f"{det.get('burned_area_ha',0):,.2f} ha", f"Device: {det.get('device','cpu')} (original run)")
+            with k4:
+                kpi_card("MCD64A1 IoU", f"{mcd.get('iou','—')}", "500 m coarse context ONLY", "#38bdf8")
+
+            arts = sel_dw["artifacts"]
+            pc = st.columns(3)
+            for col, (akey, cap) in zip(pc, [
+                ("pred_mask_png", "Zero-Shot Predicted Mask (orange)"),
+                ("refined_mask_png", "Refined Mask — Module 1"),
+                ("refinement_diff_png", "Refinement Diff (Added / Removed)"),
+            ]):
+                if arts.get(akey):
+                    col.image(arts[akey], caption=cap, width="stretch")
+
+            st.caption(
+                f"Module 1 post-processing delta: retained `{ref.get('retained_pixels',0):,}` px · "
+                f"removed `{ref.get('removed_pixels',0):,}` px · added `{ref.get('added_pixels',0):,}` px."
+            )
+            d1, d2 = st.columns(2)
+            if arts.get("assessment_json"):
+                d1.download_button("Download Precomputed Manifest JSON", Path(arts["assessment_json"]).read_bytes(), file_name=f"{sel_dw['id']}_assessment_manifest.json", mime="application/json", width="stretch")
+            if arts.get("assessment_csv"):
+                d2.download_button("Download Precomputed Summary CSV", Path(arts["assessment_csv"]).read_bytes(), file_name=f"{sel_dw['id']}_assessment_summary.csv", mime="text/csv", width="stretch")
+        st.divider()
+        st.subheader("Registered Frozen Model Specs (Reference Metadata)")
+        mrows = [
+            {
+                "Model": spec["name"],
+                "Architecture": spec["architecture"],
+                "Input Channels": spec["input_channels"],
+                "Terrain / Watershed": "Yes (5-ch + HyBAS L12)" if spec["requires_terrain"] else "No (spectral only)",
+                "Locked Thresholds (42 / 123 / 2024)": " / ".join(str(ck["locked_threshold"]) for ck in spec["checkpoints"].values()),
+            }
+            for spec in MODEL_REGISTRY.values()
+        ]
+        st.dataframe(pd.DataFrame(mrows), width="stretch", hide_index=True)
+        st.stop()
 
     if not status["inference_python"] and not api_health["online"]:
         st.error(
@@ -570,9 +673,83 @@ elif page == "Pre / During / Post-Fire":
         "Pre-Fire, During-Fire & Post-Fire Comparison",
         "Real Phase 2 Sentinel-2 L2A 20 m temporal expansion (6 cloud-masked dates per season, EPSG:32645). 2021 and 2023 are never merged into one recovery curve.",
     )
+    render_demo_banner()
 
     if not status["phase2_s2_ready"]:
-        st.warning("Phase 2 Sentinel-2 20 m COGs are stored locally only (excluded from Git/Streamlit Cloud).")
+        demo_wfs = load_demo_workflows()
+        if not demo_wfs:
+            st.warning("Phase 2 Sentinel-2 20 m COGs are stored locally only (excluded from Git/Streamlit Cloud).")
+            st.stop()
+        st.info(
+            "**Public Demo Snapshot:** Full 6-date Phase 2 Sentinel-2 20 m COGs (892 MB) are local-only. "
+            "Showing verified **2-date pre/post-fire workflow snapshots** from `sim_9dfa10d473` (2021) and `sim_a814822679` (2023), plus committed Phase 2 QA tables."
+        )
+        sel_p3 = st.radio("Select Similipal Fire Season", demo_wfs, format_func=lambda w: f"{w['year']} ({w['id']})", horizontal=True, key="p3_demo_season")
+        sm = sel_p3["summary"]
+        arts = sel_p3["artifacts"]
+        s2_dates = (sm.get("dates") or {}).get("sentinel2") or ["pre", "post"]
+        st.caption(f"Verified Sentinel-2 L2A pair: Pre-fire **`{s2_dates[0]}`** → Post-fire **`{s2_dates[-1]}`** (SCL cloud/shadow masked). 2021 and 2023 are kept strictly separate.")
+
+        c1, c2, c3 = st.columns(3)
+        if arts.get("pre_rgb"):
+            c1.image(arts["pre_rgb"], caption=f"Pre-fire RGB ({s2_dates[0]})", width="stretch")
+        if arts.get("post_rgb"):
+            c2.image(arts["post_rgb"], caption=f"Post-fire RGB ({s2_dates[-1]})", width="stretch")
+        if arts.get("dnbr_png"):
+            c3.image(arts["dnbr_png"], caption="dNBR Change Overlay (Pre − Post)", width="stretch")
+
+        tl = (sm.get("vegetation_s2") or {}).get("timeline") or []
+        if tl:
+            t_rows = [
+                {
+                    "date": row.get("date"),
+                    "stage": row.get("stage"),
+                    "NDVI_mean": (row.get("ndvi") or {}).get("mean"),
+                    "NBR_mean": (row.get("nbr") or {}).get("mean"),
+                    "NDMI_mean": (row.get("ndmi") or {}).get("mean"),
+                    "valid_px": row.get("valid_px"),
+                }
+                for row in tl
+            ]
+            tdf = pd.DataFrame(t_rows)
+            fig = go.Figure()
+            for name, col_hex in [("NDVI_mean", "#3ea36b"), ("NBR_mean", "#ff6a1a"), ("NDMI_mean", "#36b5c9")]:
+                fig.add_trace(go.Scatter(x=tdf["date"], y=tdf[name], mode="lines+markers", name=name.replace("_mean", ""), line=dict(color=col_hex, width=2.5), marker=dict(size=9)))
+            fig.update_layout(**dark_plotly_layout(f"Similipal {sel_p3['year']} — Verified 2-Date Sentinel-2 Means (NOT 6-date recovery curve)", height=310, yaxis_title="Index Value"))
+            st.plotly_chart(fig, width="stretch")
+            st.dataframe(tdf, width="stretch", hide_index=True)
+
+        if arts.get("dnbr_png") and sel_p3.get("bounds_wgs84"):
+            gj_layers = []
+            if arts.get("globfire_geojson"):
+                gj_layers.append({"data": json.loads(Path(arts["globfire_geojson"]).read_text()), "name": "GlobFire 2021 (500 m ref)", "color": "#f5a623", "show": True})
+            st_folium(
+                make_folium_map(
+                    bounds_wgs84=sel_p3["bounds_wgs84"],
+                    overlays=[{"image": np.array(Image.open(arts["dnbr_png"])), "bounds_wgs84": sel_p3["bounds_wgs84"], "name": f"dNBR ({s2_dates[0]} → {s2_dates[-1]})", "opacity": 0.78}],
+                    geojson_layers=gj_layers,
+                ),
+                width=None,
+                height=430,
+                returned_objects=[],
+            )
+
+        p2qa = load_demo_phase2_qa()
+        if p2qa:
+            with st.expander("Committed Phase 2 Data QA Records (S2 6-date / FIRMS VIIRS / GlobFire 2023)", expanded=False):
+                if "s2_qa_df" in p2qa:
+                    st.markdown("**Sentinel-2 Temporal Expansion Post-Export QA (24 COGs):**")
+                    st.dataframe(p2qa["s2_qa_df"], width="stretch", hide_index=True)
+                if "firms_qa" in p2qa:
+                    st.markdown("**NASA FIRMS VIIRS 375 m Historical QA Summary:**")
+                    st.json(p2qa["firms_qa"])
+                if "globfire_2023_matches" in p2qa:
+                    gf23 = p2qa["globfire_2023_matches"]
+                    st.markdown(f"**GWIS GlobFire 2023 Tile Match Summary (`{len(gf23) if isinstance(gf23, list) else 'verified'}` records — contextual only):**")
+                    if isinstance(gf23, list):
+                        st.dataframe(pd.DataFrame(gf23), width="stretch", hide_index=True)
+                    else:
+                        st.json(gf23)
         st.stop()
 
     season = st.radio("Select Similipal Fire Season", ["2021", "2023"], horizontal=True)
@@ -663,6 +840,7 @@ elif page == "NDVI, LST, dNBR & Severity":
         "NDVI, LST, dNBR & Burn Severity Assessment",
         "Inspect verified multi-sensor Module 2 (Vegetation Change) & Module 3 (Burn Severity) outputs across Sentinel-2 L2A, Landsat 8/9 C2 L2, and MODIS MOD09GA.",
     )
+    render_demo_banner()
 
     st.markdown(
         """
@@ -683,30 +861,91 @@ elif page == "NDVI, LST, dNBR & Severity":
     tab_sev, tab_veg, tab_cat = st.tabs(["Burn Severity (dNBR / RdNBR / RBR)", "Vegetation Change (NDVI / NDMI)", "Sensor Catalog & Reference Audit"])
 
     with tab_sev:
-        if not sev_runs:
+        if not sev_runs and DEMO_MODE:
+            demo_wfs = load_demo_workflows()
+            if demo_wfs:
+                sel_d4 = st.selectbox("Select verified precomputed severity run", demo_wfs, format_func=lambda w: f"{w['year']} · {w['name']} ({w['id']}) — S2 dNBR", key="p4_sev_demo")
+                sm_d4 = sel_d4.get("summary") or {}
+                sev_d = sm_d4.get("severity_s2") or {}
+                linked_sev_id = (sm_d4.get("linked_analyses") or {}).get("sev_s2", sel_d4["id"])
+                s2_dates = (sm_d4.get("dates") or {}).get("sentinel2") or ["pre", "post"]
+                c1, c2, c3, c4 = st.columns(4)
+                with c1:
+                    kpi_card("Mean dNBR", f"{sev_d.get('mean_dnbr', 0):.5f}" if sev_d.get("mean_dnbr") is not None else "—", f"{s2_dates[0]} → {s2_dates[-1]}")
+                with c2:
+                    kpi_card("Assessed Area", f"{sev_d.get('assessed_ha', 0):,.1f} ha", f"Valid coverage: {sev_d.get('valid_coverage_pct','—')}%")
+                with c3:
+                    kpi_card("Thermal LST", "N/A", "ST_B10 omitted locally", "#fcd34d")
+                with c4:
+                    kpi_card("Ground-Truth CBI", "NONE", "USGS ref thresholds only", "#fca5a5")
+                st.caption(
+                    f"**Provenance:** Workflow `{sel_d4['id']}` · Linked Severity Run `{linked_sev_id}` · "
+                    f"Sensor `Sentinel-2 L2A (20 m, EPSG:32645, 1660×1667)` · Dates `{s2_dates[0]} → {s2_dates[-1]}` · "
+                    f"Formula `dNBR = NBR_pre − NBR_post` (SCL cloud/shadow masked)."
+                )
+
+                cls_stats = sev_d.get("classes") or []
+                if cls_stats:
+                    cdf = pd.DataFrame(cls_stats)[["code", "short", "range_label", "pixels", "area_ha", "pct_of_valid"]]
+                    fig = go.Figure(go.Bar(x=cdf["short"], y=cdf["area_ha"], marker_color="#ff6a1a"))
+                    fig.update_layout(**dark_plotly_layout(f"Similipal {sel_d4['year']} — dNBR Severity-Class Area (ha, USGS Ref Thresholds, Unvalidated)", height=320, yaxis_title="Area (ha)"))
+                    st.plotly_chart(fig, width="stretch")
+                    st.dataframe(cdf, width="stretch", hide_index=True)
+
+                arts = sel_d4["artifacts"]
+                if arts.get("severity_png") and sel_d4.get("bounds_wgs84"):
+                    st_folium(
+                        make_folium_map(
+                            bounds_wgs84=sel_d4["bounds_wgs84"],
+                            overlays=[{"image": np.array(Image.open(arts["severity_png"])), "bounds_wgs84": sel_d4["bounds_wgs84"], "name": "dNBR Severity Classes (USGS ref)", "opacity": 0.82}],
+                        ),
+                        width=None,
+                        height=430,
+                        returned_objects=[],
+                    )
+                aud = load_demo_audit_summaries()
+                if "severity_audit_md" in aud:
+                    with st.expander("Module 3 Independent Scientific Verification Audit", expanded=False):
+                        st.markdown(aud["severity_audit_md"])
+                        if "severity_formula_df" in aud:
+                            st.dataframe(aud["severity_formula_df"], width="stretch", hide_index=True)
+            else:
+                st.info("No demo severity snapshots found in `demo_data/`.")
+        elif not sev_runs:
             st.info("No saved Module 3 burn severity runs found in local `pyroterra.db`.")
         else:
             sel = st.selectbox("Select saved burn severity analysis", sev_runs, format_func=lambda r: f"{r['name']} — {r['sensor']} ({r['id']})")
             s = sel.get("summary") or {}
+            indices = s.get("indices") or {}
+            dnbr_stats = indices.get("dnbr") or indices.get("dNBR") or {}
+            dnbr_mean = dnbr_stats.get("mean")
+            grid = s.get("grid") or {}
+            res_m = grid.get("native_res_m") or grid.get("pixel_size_m") or "?"
             c1, c2, c3, c4 = st.columns(4)
-            dnbr_mean = (s.get("indices") or {}).get("dNBR", {}).get("mean")
             with c1:
-                kpi_card("Mean dNBR", f"{dnbr_mean:.4f}" if dnbr_mean is not None else "—", f"{s.get('pre_date','')} → {s.get('post_date','')}")
+                kpi_card("Mean dNBR", f"{dnbr_mean:.5f}" if dnbr_mean is not None else "—", f"{s.get('pre_date','')} → {s.get('post_date','')}")
             with c2:
-                kpi_card("Sensor / Grid", s.get("sensor_name", sel["sensor"]), f"{(s.get('grid') or {}).get('crs','')} · {(s.get('grid') or {}).get('pixel_size_m','?')} m")
+                kpi_card("Sensor / Grid", s.get("sensor_name", sel["sensor"]), f"{grid.get('crs','')} · {res_m} m")
             with c3:
                 kpi_card("Thermal LST", "N/A", "ST_B10 omitted locally", "#fcd34d")
             with c4:
                 kpi_card("Ground-Truth CBI", "NONE", "Spectral thresholds only", "#fca5a5")
+            st.caption(
+                f"**Provenance:** Severity Run `{sel['id']}` · Sensor `{s.get('sensor_name', sel['sensor'])} ({res_m} m, {grid.get('width','?')}×{grid.get('height','?')})` · "
+                f"Dates `{s.get('pre_date','')} → {s.get('post_date','')}` · Common valid px: `{grid.get('common_valid_pixels','?')}` · "
+                f"Formula `dNBR = NBR_pre − NBR_post` (matches Similipal Hub `linked_analyses.sev_s2` for the same S2 run)."
+            )
 
-            cls_stats = s.get("class_distribution") or s.get("severity_classes") or []
+            cls_stats = s.get("classes") or s.get("class_distribution") or s.get("severity_classes") or []
             if cls_stats:
                 cdf = pd.DataFrame(cls_stats)
-                if "area_ha" in cdf.columns and "label" in cdf.columns:
-                    fig = go.Figure(go.Bar(x=cdf["label"], y=cdf["area_ha"], marker_color="#ff6a1a"))
+                x_col = "short" if "short" in cdf.columns else "label"
+                if "area_ha" in cdf.columns and x_col in cdf.columns:
+                    fig = go.Figure(go.Bar(x=cdf[x_col], y=cdf["area_ha"], marker_color="#ff6a1a"))
                     fig.update_layout(**dark_plotly_layout("dNBR Severity-Class Area (ha — USGS Ref Thresholds, Unvalidated)", height=320, yaxis_title="Area (ha)"))
                     st.plotly_chart(fig, width="stretch")
-                st.dataframe(cdf, width="stretch", hide_index=True)
+                show_cols = [c for c in ("code", "short", "label", "range_label", "pixels", "area_ha", "pct_of_valid") if c in cdf.columns]
+                st.dataframe(cdf[show_cols] if show_cols else cdf, width="stretch", hide_index=True)
 
             arts = sel.get("artifacts") or {}
             b_wgs = sel.get("bounds_wgs84")
@@ -727,7 +966,36 @@ elif page == "NDVI, LST, dNBR & Severity":
                     col.download_button(lbl, Path(fp).read_bytes(), file_name=f"{sel['id']}_{Path(fp).name}", mime=mime, width="stretch")
 
     with tab_veg:
-        if not veg_runs:
+        if not veg_runs and DEMO_MODE:
+            demo_wfs = load_demo_workflows()
+            if demo_wfs:
+                sel_v4 = st.selectbox("Select verified precomputed vegetation run", demo_wfs, format_func=lambda w: f"{w['year']} · {w['name']} ({w['id']}) — S2 Change", key="p4_veg_demo")
+                veg_d = (sel_v4.get("summary") or {}).get("vegetation_s2") or {}
+                k1, k2, k3 = st.columns(3)
+                with k1:
+                    kpi_card("Mean dNDVI", f"{veg_d.get('mean_dndvi', '—')}", "Spectral greenness delta")
+                with k2:
+                    kpi_card("Mean dNDMI", f"{veg_d.get('mean_dndmi', '—')}", "Moisture index delta")
+                with k3:
+                    kpi_card("Mean dNBR", f"{veg_d.get('mean_dnbr', '—')}", "2-date assessment (NOT long-term recovery)")
+                cc = veg_d.get("change_classes") or []
+                if cc:
+                    st.dataframe(pd.DataFrame(cc)[["code", "label", "pixels", "pct_of_valid"]], width="stretch", hide_index=True)
+                arts = sel_v4["artifacts"]
+                vc = st.columns(2)
+                if arts.get("dndvi_png"):
+                    vc[0].image(arts["dndvi_png"], caption="dNDVI Change Map", width="stretch")
+                if arts.get("dndmi_png"):
+                    vc[1].image(arts["dndmi_png"], caption="dNDMI Change Map", width="stretch")
+                aud = load_demo_audit_summaries()
+                if "veg_audit_md" in aud:
+                    with st.expander("Module 2 Independent Scientific Verification Audit", expanded=False):
+                        st.markdown(aud["veg_audit_md"])
+                        if "veg_formula_df" in aud:
+                            st.dataframe(aud["veg_formula_df"], width="stretch", hide_index=True)
+            else:
+                st.info("No demo vegetation snapshots found in `demo_data/`.")
+        elif not veg_runs:
             st.info("No saved Module 2 vegetation change runs found in local `pyroterra.db`.")
         else:
             vsel = st.selectbox("Select saved vegetation change analysis", veg_runs, format_func=lambda r: f"{r['name']} — {r['sensor']} ({r['id']})")
@@ -744,7 +1012,11 @@ elif page == "NDVI, LST, dNBR & Severity":
 
     with tab_cat:
         st.markdown("**Available Multi-Sensor Datasets (Zero locked test data):**")
-        st.dataframe(pd.DataFrame([{"id": d["id"], "name": d["name"], "sensor": d["sensor"], "res_m": d["native_res_m"], "has_thermal_lst": d.get("has_thermal_lst", False)} for d in build_severity_catalog()]), width="stretch", hide_index=True)
+        cat_rows = [] if DEMO_MODE else [{"id": d["id"], "name": d["name"], "sensor": d["sensor"], "res_m": d["native_res_m"], "has_thermal_lst": d.get("has_thermal_lst", False)} for d in build_severity_catalog()]
+        if cat_rows:
+            st.dataframe(pd.DataFrame(cat_rows), width="stretch", hide_index=True)
+        else:
+            st.caption("Local raw multi-sensor GeoTIFF catalog is mounted only in local/Docker deployments. Reference-label audit metadata is shown below.")
         st.markdown("**Reference-Label Audit:**")
         st.dataframe(pd.DataFrame(REFERENCE_LABEL_AUDIT["datasets"]), width="stretch", hide_index=True)
 
@@ -757,10 +1029,11 @@ elif page == "Similipal Hub (2021 vs 2023)":
         "Similipal Unified Wildfire Hub",
         "Switch between verified Similipal 2021 & 2023 workflows with strict 5-category separation of predictions, refinement, coarse context, and spectral severity.",
     )
+    render_demo_banner()
 
-    wfs = safe_list_workflows()
+    wfs = load_demo_workflows() if DEMO_MODE else safe_list_workflows()
     if not wfs:
-        st.warning("No saved Similipal workflows found in local `pyroterra.db`.")
+        st.warning("No saved Similipal workflows found.")
         st.stop()
 
     active = st.selectbox("Active Workflow", wfs, format_func=lambda w: f"{w['season_id']} · {w['name']} ({w['id']})")
@@ -783,10 +1056,23 @@ elif page == "Similipal Hub (2021 vs 2023)":
     with k5:
         kpi_card("5. Validated Truth", "UNAVAILABLE", f"dNDVI {veg.get('mean_dndvi','—')} · dNDMI {veg.get('mean_dndmi','—')}", "#fca5a5")
 
+    _linked = s.get("linked_analyses") or {}
+    _s2_dates = (s.get("dates") or {}).get("sentinel2") or ["pre", "post"]
+    st.caption(
+        f"**Severity Provenance:** Workflow `{active['id']}` → Linked S2 Severity Run `{_linked.get('sev_s2','—')}` · "
+        f"`Sentinel-2 L2A (20 m, EPSG:32645, 1660×1667)` · `{_s2_dates[0]} → {_s2_dates[-1]}` · "
+        f"`dNBR = NBR_pre − NBR_post` · Companion Landsat/MODIS runs (`{_linked.get('sev_landsat','—')}`, `{_linked.get('sev_modis','—')}`) are separate sensors/resolutions."
+    )
+
     arts = active.get("artifacts") or {}
     b_wgs = active.get("bounds_wgs84")
     overlays = []
-    for k, lbl, op in [("severity_png", "S2 dNBR Severity (USGS ref)", 0.78), ("refined_mask_png", "Refined Burned Mask (M1)", 0.85), ("pred_mask_png", "Zero-Shot Pred Mask", 0.80)]:
+    for k, lbl, op in [
+        ("severity_png", "S2 dNBR Severity (USGS ref)", 0.78),
+        ("refined_mask_png", "Refined Burned Mask (M1)", 0.85),
+        ("pred_mask_png", "Zero-Shot Pred Mask", 0.80),
+        ("refinement_diff_png", "Refinement Diff (Added/Removed)", 0.85),
+    ]:
         p = arts.get(k)
         if p and Path(p).exists() and b_wgs:
             overlays.append({"image": np.array(Image.open(p)), "bounds_wgs84": b_wgs, "name": lbl, "opacity": op, "show": (k == "severity_png")})
@@ -801,11 +1087,24 @@ elif page == "Similipal Hub (2021 vs 2023)":
     if b_wgs:
         st_folium(make_folium_map(bounds_wgs84=b_wgs, overlays=overlays, geojson_layers=gj_layers), width=None, height=480, returned_objects=[])
 
+    if arts.get("refinement_accounting_csv") and Path(arts["refinement_accounting_csv"]).exists():
+        with st.expander("Phase 1 Refinement Accounting Table (by Severity Class)", expanded=False):
+            st.dataframe(pd.read_csv(arts["refinement_accounting_csv"]), width="stretch", hide_index=True)
+
     st.markdown(f"**Exports for `{active['id']}` ({active['season_id']}):**")
-    dcols = st.columns(5)
-    for col, (k, lbl, mime) in zip(dcols, [("report_pdf", "PDF Report", "application/pdf"), ("assessment_csv", "Summary CSV", "text/csv"), ("assessment_json", "Manifest JSON", "application/json"), ("refined_mask_tif", "Refined GeoTIFF", "image/tiff"), ("dnbr_tif", "dNBR GeoTIFF", "image/tiff")]):
-        p = arts.get(k)
-        if p and Path(p).exists():
+    export_specs = [
+        ("report_pdf", "PDF Report", "application/pdf"),
+        ("assessment_csv", "Summary CSV", "text/csv"),
+        ("assessment_json", "Manifest JSON", "application/json"),
+        ("refinement_accounting_csv", "Refinement CSV", "text/csv"),
+        ("refined_mask_tif", "Refined GeoTIFF", "image/tiff"),
+        ("dnbr_tif", "dNBR GeoTIFF", "image/tiff"),
+    ]
+    avail_exports = [(k, lbl, mime) for k, lbl, mime in export_specs if arts.get(k) and Path(arts[k]).exists()]
+    if avail_exports:
+        dcols = st.columns(len(avail_exports))
+        for col, (k, lbl, mime) in zip(dcols, avail_exports):
+            p = arts[k]
             col.download_button(lbl, Path(p).read_bytes(), file_name=f"{active['id']}_{Path(p).name}", mime=mime, width="stretch")
 
 
@@ -817,6 +1116,7 @@ elif page == "Benchmarks & Cloud Guide":
         "Model Benchmarks & Deployment Architecture",
         "Verified CaBuAr Harmonized V1 validation-cohort comparison (never locked test split) and Streamlit Community Cloud resource constraints.",
     )
+    render_demo_banner()
 
     b_dir = BENCHMARKS_DIR / "cabuar_val_a1_a3_a5_a7"
     rank_csv = b_dir / "model_ranking.csv"
@@ -831,6 +1131,11 @@ elif page == "Benchmarks & Cloud Guide":
                 fcols[idx % 2].image(str(fp), caption=fp.name, width="stretch")
     else:
         st.info("Local benchmark artifacts not mounted on this host.")
+
+    ref_csv = BENCHMARKS_DIR / "refinement_val_cohort" / "config_summary.csv"
+    if ref_csv.exists():
+        with st.expander("Module 1 Full-Cohort Boundary Refinement Summary (CaBuAr Val)", expanded=False):
+            st.dataframe(pd.read_csv(ref_csv), width="stretch", hide_index=True)
 
     st.divider()
     st.subheader("GPU, Memory & Storage Reality Check (Streamlit Community Cloud)")

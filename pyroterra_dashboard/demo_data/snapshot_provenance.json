@@ -1,0 +1,12 @@
+{
+  "2021": {
+    "workflow_id": "sim_9dfa10d473",
+    "source_manifest_sha256": "8324d09524a6b7f518bce16b1774161f39f63218d68d7e580bb7c81d4e1bff76",
+    "source_summary_csv_sha256": "3d790dcc9709a6ff893ef9a69a7168521c2db8702cdc9bb895f63b918fe0a0b0"
+  },
+  "2023": {
+    "workflow_id": "sim_a814822679",
+    "source_manifest_sha256": "31444ef96cc13d0f4cab655d22fd9dd5e251a7f9e7a3f4a5a8b6aa6701674b3d",
+    "source_summary_csv_sha256": "78b1956fe8c8e6c107424b82e07904ca040f2770ed42392e309c9fcf87ea16f2"
+  }
+}

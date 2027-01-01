@@ -1,0 +1,294 @@
+{
+  "schema_version": "pyroterra-demo-v1",
+  "source_workflows": {
+    "2021": "sim_9dfa10d473",
+    "2023": "sim_a814822679"
+  },
+  "canonical_s2_9": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "models": {
+    "mtu_net": {
+      "id": "mtu_net",
+      "name": "MTU-Net",
+      "architecture": "MTUNet",
+      "description": "Shared-encoder U-Net baseline expecting 18-channel concatenated pre/post Sentinel-2 L2A input.",
+      "input_channels": 18,
+      "requires_terrain": false,
+      "requires_watershed": false,
+      "required_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "checkpoints": {
+        "42": {
+          "filename": "mtu_net_seed_42_best_inference.pt",
+          "locked_threshold": 0.45,
+          "reference_size_mb": 29.98
+        },
+        "123": {
+          "filename": "mtu_net_seed_123_best_inference.pt",
+          "locked_threshold": 0.5,
+          "reference_size_mb": 29.98
+        },
+        "2024": {
+          "filename": "mtu_net_seed_2024_best_inference.pt",
+          "locked_threshold": 0.6,
+          "reference_size_mb": 29.98
+        }
+      }
+    },
+    "siamese_unet": {
+      "id": "siamese_unet",
+      "name": "Siamese U-Net (A1)",
+      "architecture": "SiameseUNet",
+      "description": "Shared-weight dual-branch temporal Siamese encoder with concat_diff fusion.",
+      "input_channels": 9,
+      "requires_terrain": false,
+      "requires_watershed": false,
+      "required_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "checkpoints": {
+        "42": {
+          "filename": "siamese_unet_seed_42_best_inference.pt",
+          "locked_threshold": 0.75,
+          "reference_size_mb": 33.98
+        },
+        "123": {
+          "filename": "siamese_unet_seed_123_best_inference.pt",
+          "locked_threshold": 0.6,
+          "reference_size_mb": 33.98
+        },
+        "2024": {
+          "filename": "siamese_unet_seed_2024_best_inference.pt",
+          "locked_threshold": 0.6,
+          "reference_size_mb": 33.98
+        }
+      }
+    },
+    "wst_mtunet": {
+      "id": "wst_mtunet",
+      "name": "WST-MTUNet (A5)",
+      "architecture": "WSTMTUNet",
+      "description": "Watershed-aware Siamese Temporal U-Net with 5-channel terrain FiLM & HydroBASINS L12 pooling.",
+      "input_channels": 9,
+      "requires_terrain": true,
+      "requires_watershed": true,
+      "required_bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "checkpoints": {
+        "42": {
+          "filename": "wst_mtunet_seed_42_best_inference.pt",
+          "locked_threshold": 0.45,
+          "reference_size_mb": 58.66
+        },
+        "123": {
+          "filename": "wst_mtunet_seed_123_best_inference.pt",
+          "locked_threshold": 0.4,
+          "reference_size_mb": 58.66
+        },
+        "2024": {
+          "filename": "wst_mtunet_seed_2024_best_inference.pt",
+          "locked_threshold": 0.8,
+          "reference_size_mb": 58.66
+        }
+      }
+    }
+  },
+  "scientific_disclaimer": "Threshold-based dNBR burn severity is a spectral surface-change assessment, NOT independently field-validated ecological burn severity (e.g., CBI/GeoCBI). USGS-style breakpoints are initial reference thresholds and can be affected by pre-fire phenology, dry-season leaf drop, atmospheric/solar geometry, sensor bandpasses, and ecosystem structure.",
+  "reference_label_audit": {
+    "bitemporal_severity_ground_truth_available": false,
+    "supervised_severity_evaluation_enabled": false,
+    "verdict": "No genuine, field-validated ecological burn-severity reference labels (e.g., CBI/GeoCBI plots) exist locally for bi-temporal dNBR validation. Module 3 therefore operates strictly as a spectral burn-severity assessment tool without fabricated accuracy, F1, or confidence scores.",
+    "datasets": [
+      {
+        "id": "cabuar_harmonized_v1",
+        "label_type": "Binary burned-area mask ({0,1})",
+        "is_severity_truth": false,
+        "note": "NOT severity ground truth. Validation split only (locked test split never accessed)."
+      },
+      {
+        "id": "floga_v2",
+        "label_type": "Binary burned-area annotation ({0,1}, 2=ignore)",
+        "is_severity_truth": false,
+        "note": "NOT severity ground truth. Prior audits also documented raw PB N0500 +1000 DN offset."
+      },
+      {
+        "id": "modis_mcd64a1",
+        "label_type": "Burned-area product (BurnDate DOY 1\u2013366)",
+        "is_severity_truth": false,
+        "note": "Burned-area reference product ONLY; used strictly for optional spatial context comparison."
+      },
+      {
+        "id": "burn2scar",
+        "label_type": "Scar-age classes (fresh / old / older; 4\u2013300 days post-fire)",
+        "is_severity_truth": false,
+        "note": "Scar age is NOT burn severity; dataset also lacks pre-fire imagery."
+      },
+      {
+        "id": "wildfires_cems",
+        "label_type": "Copernicus EMS Rapid Mapping DEL (433) & GRA damage grading (312 scenes, uint8 {0..4})",
+        "is_severity_truth": false,
+        "note": "Verified on disk: 433 S2L2A.tif (float32 unit reflectance, EPSG:4326, ~10 m resampled), 433 DEL.tif, 433 CM.tif, and 312 GRA.tif (0=No visible damage, 1=Negligible-slight, 2=Moderate, 3=High, 4=Destroyed). GRA is rapid satellite damage grading (not field CBI ecological severity) and Wildfires-CEMS has 0/433 pre-fire scenes, so it CANNOT validate bi-temporal dNBR/RdNBR/RBR classes."
+      }
+    ]
+  },
+  "severity_classes": [
+    {
+      "code": 1,
+      "key": "enhanced_regrowth",
+      "label": "Enhanced regrowth / post-fire greening",
+      "short": "Regrowth",
+      "is_burned_severity": false,
+      "rgba": [
+        22,
+        163,
+        74,
+        220
+      ]
+    },
+    {
+      "code": 2,
+      "key": "unburned_low_change",
+      "label": "Unburned to low change",
+      "short": "Low change",
+      "is_burned_severity": false,
+      "rgba": [
+        101,
+        163,
+        13,
+        175
+      ]
+    },
+    {
+      "code": 3,
+      "key": "unburned",
+      "label": "Unburned",
+      "short": "Unburned",
+      "is_burned_severity": false,
+      "rgba": [
+        148,
+        163,
+        184,
+        110
+      ]
+    },
+    {
+      "code": 4,
+      "key": "low_severity",
+      "label": "Low severity",
+      "short": "Low",
+      "is_burned_severity": true,
+      "rgba": [
+        250,
+        204,
+        21,
+        215
+      ]
+    },
+    {
+      "code": 5,
+      "key": "moderate_low",
+      "label": "Moderate-low severity",
+      "short": "Mod-Low",
+      "is_burned_severity": true,
+      "rgba": [
+        251,
+        146,
+        60,
+        225
+      ]
+    },
+    {
+      "code": 6,
+      "key": "moderate_high",
+      "label": "Moderate-high severity",
+      "short": "Mod-High",
+      "is_burned_severity": true,
+      "rgba": [
+        234,
+        88,
+        12,
+        235
+      ]
+    },
+    {
+      "code": 7,
+      "key": "high_severity",
+      "label": "High severity",
+      "short": "High",
+      "is_burned_severity": true,
+      "rgba": [
+        153,
+        27,
+        27,
+        245
+      ]
+    }
+  ],
+  "threshold_presets": {
+    "usgs_reference": {
+      "name": "USGS-style dNBR Reference (Key & Benson, 2006)",
+      "description": "Widely cited initial spectral reference thresholds developed for temperate conifer forests (Landsat). Not universally calibrated across tropical/dry deciduous or shrubland biomes.",
+      "t_regrowth": -0.25,
+      "t_low_change": -0.1,
+      "t_unburned_upper": 0.1,
+      "t_low_upper": 0.27,
+      "t_mod_low_upper": 0.44,
+      "t_mod_high_upper": 0.66
+    },
+    "sensitive_tropical": {
+      "name": "Sensitive / Lower-Threshold Preset (Exploratory)",
+      "description": "Exploratory shifted thresholds for dry-deciduous / savanna canopies where baseline NBR is lower. Uncalibrated \u2014 requires local field CBI verification before operational use.",
+      "t_regrowth": -0.2,
+      "t_low_change": -0.08,
+      "t_unburned_upper": 0.08,
+      "t_low_upper": 0.22,
+      "t_mod_low_upper": 0.36,
+      "t_mod_high_upper": 0.54
+    },
+    "conservative_high": {
+      "name": "Conservative High-Severity Preset (Exploratory)",
+      "description": "Stricter upper breakpoints intended to suppress commission errors from dry-season senescence. Uncalibrated exploratory configuration.",
+      "t_regrowth": -0.3,
+      "t_low_change": -0.12,
+      "t_unburned_upper": 0.15,
+      "t_low_upper": 0.33,
+      "t_mod_low_upper": 0.5,
+      "t_mod_high_upper": 0.72
+    }
+  }
+}

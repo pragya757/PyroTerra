@@ -1,0 +1,10 @@
+class_code,spectral_label,total_class_px,pred_in_px,ref_in_px,retained_px,removed_px,added_px,net_px,net_ha,share_of_added_pct,share_of_removed_pct
+1,Enhanced regrowth / post-fire greening,1281,0,0,0,0,0,0,0.0,0.0,0.0
+2,Unburned to low change,4844,1,2,1,0,1,1,0.04,0.06,0.0
+3,Unburned,674668,2240,2580,2236,4,344,340,13.6,19.26,0.72
+4,Low severity,1497928,45121,46167,45034,87,1133,1046,41.84,63.44,15.7
+5,Moderate-low severity,483284,116339,116334,116055,284,279,-5,-0.2,15.62,51.26
+6,Moderate-high severity,69747,53670,53525,53496,174,29,-145,-5.8,1.62,31.41
+7,High severity,815,741,736,736,5,0,-5,-0.2,0.0,0.9
+255,NoData / Masked,34653,0,0,0,0,0,0,0.0,0.0,0.0
+TOTAL,ALL CLASSES + NODATA,2767220,218112,219344,217558,554,1786,1232,49.28,100.0,99.99
